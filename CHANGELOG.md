@@ -1,4 +1,32 @@
 # Changelog
+## Research — MNF17-P2-D computed equivalence: reuse PROVEN + performance-closed; SIMD shape exact (2026-12-04, research only; production HOLD)
+
+- Protocol pre-registered (docs/mnf17-p2d-protocol.md); candidate work
+  restricted to the two previously authorized classes; HP8-E E2
+  preserved as the negative in-loop prior.
+- P2D-1 backend-search vector reuse (fused BACKEND6+BACKEND7 lockstep):
+  equivalence PROVEN — per-arm payload byte-identity on the 4-file
+  census, every claimed reuse hit independently re-derived and
+  bit-compared (65,922 verified hits, 0 vector mismatches); the exact
+  divergence gate is context + parent (a class-1 byte steps b6's base
+  and its shared parent while b7 steps only the fresh lane child; the
+  warm window mixes the parent's probs — the falsifying boundary case
+  recorded, ctx 19 sym 5 of screenshot). Yield and performance: reuse
+  collapses on lane-heavy streams (3 of 257,000 on screenshot; 904 on
+  forest; 23 on repeat), fused-pair wall vs incumbent −0.6% to +11.2%
+  (never a consistent win; peak RSS 31.6 MB matched). CLOSED as a
+  promotion candidate per the pre-registered rule — the HP8-I/R
+  authorized-only item is now measured and dispositioned negative
+  (docs/mnf17-p2d-record.md).
+- P2D-2 SIMD-shaped reformulation (one-pass argmax+zeros fusion of the
+  trailing 256-entry passes): exact (differential asserted on
+  shape-realistic corpus vectors), isolated ~3% scan signal
+  (8,682 vs 8,950 µs / 48 rounds × 256 vectors) — microbench only, no
+  in-loop carry; recorded promotion-authorized-only, unproven-in-loop,
+  no further work under P2-D. Production HOLD unchanged; composition
+  frontier (65.348% vs 41.5%) remains separately gated; MNF-LTCB
+  unchanged.
+
 ## Research — MNF17-P2-C admissible bounds: certificate SATURATED; frontier is composition (2026-12-04, research only; production HOLD)
 
 - Protocol pre-registered (docs/mnf17-p2c-protocol.md): bound classes per

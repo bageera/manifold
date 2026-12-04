@@ -5971,3 +5971,430 @@ mod mnf17_p2ab {
         println!("p2ab ctx dump -> {out_dir}");
     }
 }
+
+// ==== MNF17-P2-D: computational equivalence instruments ====
+// (docs/mnf17-p2d-protocol.md — pre-registered; env-gated #[ignore];
+// production HOLD). P2D-1 = fused BACKEND6+BACKEND7 lockstep encoder:
+// one stream walk, per-ctx divergence-gated vector reuse, every claimed
+// hit verified bit-exactly (false hit = fatal). P2D-2 = the one
+// unmeasured SIMD-shape candidate (fused argmax+zeros scan) as an
+// isolated differential + wall A/B on shape-realistic inputs; the E2
+// slower-in-situ prior applies.
+#[cfg(test)]
+mod mnf17_p2d {
+    use super::{
+        build_parent_tree, mix_ctx_key, mix_encode_with, mix_encode_with_lane, share_step, Geom,
+        LaneWalk, MixCtx, MixParams, NO_PARENT,
+    };
+    use crate::mnf8::{build_record_stream, channel_diff_relabel, PredKind};
+    use constriction::stream::{queue::DefaultRangeEncoder, Encode};
+    use std::time::Instant;
+
+    #[derive(Default)]
+    pub(crate) struct P2dStats {
+        pub wall_us: u64,
+        pub class1_bytes: u64,
+        pub class0_bytes: u64,
+        pub reuse_hits: u64,
+        pub hits_verified: u64,
+        pub vec_mismatch: u64,
+        pub diverged_ctxs: u64,
+        pub derives6: u64,
+        pub derives7: u64,
+    }
+
+    /// Fused BACKEND6+BACKEND7 encode of the same byte stream. Returns
+    /// both arms' wires (byte-identical to the production forms when the
+    /// equivalence holds — asserted by the caller's differential) plus the
+    /// reuse bookkeeping.
+    ///
+    /// `verify_every_hit` = full independent derivation + bit-compare on
+    /// every reuse hit (differential mode); otherwise a
+    /// `verify_stride`-th sample of hits is verified.
+    pub(crate) fn fused_b67_encode(
+        data: &[u8],
+        geom: Option<Geom>,
+        verify_every_hit: bool,
+        verify_stride: usize,
+    ) -> (Vec<u8>, Vec<u8>, P2dStats) {
+        let t0 = Instant::now();
+        let p6 = MixParams::BACKEND6;
+        let p7 = MixParams::BACKEND7;
+        let mut enc6 = DefaultRangeEncoder::new();
+        let mut enc7 = DefaultRangeEncoder::new();
+        let mut ctxs6: Vec<MixCtx> = (0..p6.nctx)
+            .map(|_| MixCtx::new(p6.cap_fast, p6.cap_slow))
+            .collect();
+        let mut ctxs7: Vec<MixCtx> = (0..p7.nctx)
+            .map(|_| MixCtx::new(p7.cap_fast, p7.cap_slow))
+            .collect();
+        build_parent_tree(&mut ctxs6, &p6);
+        build_parent_tree(&mut ctxs7, &p7);
+        let mut walk = geom
+            .map(|g| LaneWalk::new(g.width, g.height, g.tile_count, g.planar).expect("p2d walk"));
+        // divergence gate per base context: once the arms' histories for
+        // context c differ (a class-1 byte steps b6's base but not b7's
+        // base), they can only be treated as unequal.
+        let mut diverged = [false; 20];
+        let mut st = P2dStats::default();
+        let mut hit_counter = 0usize;
+        let mut prev = 0u8;
+        let mut prev2 = 0u8;
+        let mut prev3 = 0u8;
+        for &b in data.iter() {
+            let c_base = mix_ctx_key(&p6, prev, prev2, prev3);
+            match &mut walk {
+                Some(w) => {
+                    let cls = w.peek_class().expect("p2d record grammar");
+                    w.consume(b).expect("p2d well-formed stream");
+                    if cls == 1 {
+                        st.class1_bytes += 1;
+                        let child = c_base + 20;
+                        let m6 = ctxs6[c_base].model(&ctxs6, &p6).expect("p2d m6");
+                        let m7 = ctxs7[child].model(&ctxs7, &p7).expect("p2d m7");
+                        st.derives6 += 1;
+                        st.derives7 += 1;
+                        enc6.encode_symbols(std::iter::once((usize::from(b), &m6)))
+                            .expect("p2d enc6");
+                        enc7.encode_symbols(std::iter::once((usize::from(b), &m7)))
+                            .expect("p2d enc7");
+                        ctxs6[c_base].step(b);
+                        ctxs7[child].step(b);
+                        share_step(&mut ctxs6, &p6, c_base, b);
+                        // the child is fresh: no ancestors (X1L L1 form).
+                        // DIVERGENCE: b6 stepped c_base (b7 didn't) AND
+                        // b6's share_step touched c_base's parent (b7's
+                        // walk didn't) — flag both, conservatively.
+                        if !diverged[c_base] {
+                            diverged[c_base] = true;
+                            st.diverged_ctxs += 1;
+                        }
+                        let parent = ctxs6[c_base].parent;
+                        if parent != NO_PARENT {
+                            let p = usize::from(parent);
+                            if !diverged[p] {
+                                diverged[p] = true;
+                                st.diverged_ctxs += 1;
+                            }
+                        }
+                        prev3 = prev2;
+                        prev2 = prev;
+                        prev = b;
+                        continue;
+                    }
+                    st.class0_bytes += 1;
+                }
+                None => {
+                    st.class0_bytes += 1;
+                }
+            }
+            let m6 = ctxs6[c_base].model(&ctxs6, &p6).expect("p2d m6");
+            st.derives6 += 1;
+            // reuse claim gate: the arms' states are provably coincident
+            // AND the warm window reads the parent's probs — so BOTH the
+            // self and the parent flags must be clear. Verify bit-exactly
+            // (full differential mode or the sampling stride). A false
+            // hit is fatal.
+            let p_idx = ctxs7[c_base].parent;
+            let parent_clear = p_idx == NO_PARENT || !diverged[usize::from(p_idx)];
+            let m7_owned = if diverged[c_base] || !parent_clear {
+                let m = ctxs7[c_base].model(&ctxs7, &p7).expect("p2d m7");
+                st.derives7 += 1;
+                Some(m)
+            } else {
+                hit_counter += 1;
+                let verify = verify_every_hit || (hit_counter.is_multiple_of(verify_stride.max(1)));
+                if verify {
+                    let pv6 = ctxs6[c_base].probs_with(&ctxs6, &p6);
+                    let pv7 = ctxs7[c_base].probs_with(&ctxs7, &p7);
+                    st.hits_verified += 1;
+                    if pv6 != pv7 {
+                        st.vec_mismatch += 1;
+                        let diffs: Vec<String> = (0..256)
+                            .filter(|&k| pv6[k] != pv7[k])
+                            .take(4)
+                            .map(|k| format!("{k}:{p6}/{p7}", p6 = pv6[k], p7 = pv7[k]))
+                            .collect();
+                        eprintln!(
+                            "P2D mismatch sym {n}: b={b} c={c} diverged={d} parent={p} cls-state n6(s6/sl/lw/nl)={s6}/{sl6}/{lw6}/{n6} n7={s7}/{sl7}/{lw7}/{n7} diffs {diffs}",
+                            n = st.class0_bytes + st.class1_bytes,
+                            c = c_base,
+                            d = diverged[c_base],
+                            p = ctxs6[c_base].parent,
+                            s6 = ctxs6[c_base].sf,
+                            sl6 = ctxs6[c_base].ss,
+                            lw6 = ctxs6[c_base].get_log_w().to_bits(),
+                            n6 = ctxs6[c_base].get_nlocal(),
+                            s7 = ctxs7[c_base].sf,
+                            sl7 = ctxs7[c_base].ss,
+                            lw7 = ctxs7[c_base].get_log_w().to_bits(),
+                            n7 = ctxs7[c_base].get_nlocal(),
+                            diffs = diffs.join(","),
+                        );
+                    }
+                }
+                st.reuse_hits += 1;
+                None
+            };
+            if let Some(ref m7) = m7_owned {
+                enc7.encode_symbols(std::iter::once((usize::from(b), m7)))
+                    .expect("p2d enc7");
+            } else {
+                enc7.encode_symbols(std::iter::once((usize::from(b), &m6)))
+                    .expect("p2d enc7 reuse");
+            }
+            enc6.encode_symbols(std::iter::once((usize::from(b), &m6)))
+                .expect("p2d enc6");
+            ctxs6[c_base].step(b);
+            ctxs7[c_base].step(b);
+            share_step(&mut ctxs6, &p6, c_base, b);
+            share_step(&mut ctxs7, &p7, c_base, b);
+            prev3 = prev2;
+            prev2 = prev;
+            prev = b;
+        }
+        st.wall_us = t0.elapsed().as_micros() as u64;
+        let w6 = {
+            let compressed = enc6.into_compressed().expect("p2d seal6");
+            let mut out = Vec::with_capacity(compressed.len() * 4 + 4);
+            out.extend_from_slice(
+                &u32::try_from(data.len())
+                    .expect("len fits u32")
+                    .to_le_bytes(),
+            );
+            for w in compressed {
+                out.extend_from_slice(&w.to_le_bytes());
+            }
+            out
+        };
+        let w7 = {
+            let compressed = enc7.into_compressed().expect("p2d seal7");
+            let mut out = Vec::with_capacity(compressed.len() * 4 + 4);
+            out.extend_from_slice(
+                &u32::try_from(data.len())
+                    .expect("len fits u32")
+                    .to_le_bytes(),
+            );
+            for w in compressed {
+                out.extend_from_slice(&w.to_le_bytes());
+            }
+            out
+        };
+        (w6, w7, st)
+    }
+
+    /// The one unmeasured SIMD-shape candidate (P2D-2): the trailing
+    /// three passes of `mix_vecs` (argmax scan, zeros count, floor fixup)
+    /// with the argmax+zeros fused into ONE scan. Identical integer
+    /// semantics: strict-greater argmax keeps the first maximum; zeros
+    /// are counted on the pre-floor vector; the dense slot is bumped
+    /// BEFORE the zeros become 1.
+    pub(crate) fn mix_trailing_fused(p: &mut [u64]) {
+        let mut dense = 0usize;
+        let mut zeros = 0usize;
+        for (i, &v) in p.iter().enumerate() {
+            if v > p[dense] {
+                dense = i;
+            }
+            if v == 0 {
+                zeros += 1;
+            }
+        }
+        p[dense] = p[dense].max(1 + zeros as u64);
+        for v in p.iter_mut() {
+            if *v == 0 {
+                *v = 1;
+            }
+        }
+    }
+
+    /// The production form's trailing passes, copied verbatim for A/B.
+    pub(crate) fn mix_trailing_production(p: &mut [u64]) {
+        let mut dense = 0usize;
+        for (i, &v) in p.iter().enumerate() {
+            if v > p[dense] {
+                dense = i;
+            }
+        }
+        let zeros = p.iter().filter(|&&v| v == 0).count();
+        p[dense] = p[dense].max(1 + zeros as u64);
+        for v in p.iter_mut() {
+            if *v == 0 {
+                *v = 1;
+            }
+        }
+    }
+
+    #[test]
+    #[ignore]
+    fn p2d_census() {
+        let out = std::env::var("MNF_P2D_OUT").expect("MNF_P2D_OUT");
+        let verify_every = std::env::var("MNF_P2D_VERIFY_ALL")
+            .map(|v| v != "0")
+            .unwrap_or(true);
+        let files: Vec<String> = vec![
+            "testdata/solid_256x256.png".into(),
+            "testdata/screenshot_640x400.png".into(),
+            "testdata/photos/forest_224x160_s900002.png".into(),
+            "testdata/repeat_256x256.png".into(),
+        ];
+        let mut report = String::from(
+            "file,n,class0,class1,reuse_hits,hits_verified,vec_mismatch,diverged_ctxs,derives6,derives7,fused_wall_us,separate_wall_us,pay_eq6,pay_eq7\n",
+        );
+        for f in &files {
+            let img = image::open(f).expect("p2d png").to_rgb8();
+            let (w0, h0) = (img.width(), img.height());
+            let dims = crate::codec::Dims {
+                width: w0,
+                height: h0,
+            };
+            let pixels = img.into_raw();
+            let cache = crate::mnf6::ProbeCache::new(crate::mnf6::PROBE_CACHE_BUDGET_BYTES);
+            let (kind, planar, reference, coder) = if f.contains("forest") {
+                (PredKind::Left, true, 1u8, crate::mnf6::Coder::Zstd(19))
+            } else if f.contains("screenshot") {
+                (PredKind::Plane, false, 3u8, crate::mnf6::Coder::Zlib)
+            } else {
+                (PredKind::None, false, 0u8, crate::mnf6::Coder::Zstd(19))
+            };
+            let (raw0, st) = build_record_stream(
+                &pixels,
+                dims,
+                true,
+                true,
+                planar,
+                kind == PredKind::Med,
+                kind,
+                &coder,
+                &cache,
+            )
+            .expect("p2d build");
+            let raw = if reference == 0 {
+                raw0
+            } else {
+                channel_diff_relabel(&raw0, planar, false, dims.width, dims.height, reference)
+            };
+            let geom = Geom {
+                width: dims.width,
+                height: dims.height,
+                tile_count: st.modes.len() as u32,
+                planar,
+            };
+            let t0 = Instant::now();
+            let ref6 = mix_encode_with(&MixParams::BACKEND6, &raw);
+            let ref7 = mix_encode_with_lane(&MixParams::BACKEND7, &raw, geom);
+            let separate_us = t0.elapsed().as_micros() as u64;
+            let (w6, w7, stats) = fused_b67_encode(&raw, Some(geom), verify_every, 11);
+            let pay_eq6 = if w6 == ref6 { 1 } else { 0 };
+            let pay_eq7 = if w7 == ref7 { 1 } else { 0 };
+            assert_eq!(pay_eq6, 1, "P2D-1 payload identity b6 {f}");
+            assert_eq!(pay_eq7, 1, "P2D-1 payload identity b7 {f}");
+            assert_eq!(stats.vec_mismatch, 0, "P2D-1 vector mismatch {f}");
+            report.push_str(&format!(
+                "{f},{n},{c0},{c1},{rh},{hv},{vm},{dv},{d6},{d7},{fwu},{sepu},{p6eq},{p7eq}\n",
+                f = f,
+                n = raw.len(),
+                c0 = stats.class0_bytes,
+                c1 = stats.class1_bytes,
+                rh = stats.reuse_hits,
+                hv = stats.hits_verified,
+                vm = stats.vec_mismatch,
+                dv = stats.diverged_ctxs,
+                d6 = stats.derives6,
+                d7 = stats.derives7,
+                fwu = stats.wall_us,
+                sepu = separate_us,
+                p6eq = pay_eq6,
+                p7eq = pay_eq7,
+            ));
+        }
+        std::fs::write(&out, &report).expect("p2d report");
+        println!("P2D-WRITTEN {out}");
+    }
+
+    #[test]
+    fn p2d_shape_ab() {
+        // P2D-2 isolated A/B on shape-realistic inputs: real 2^24 vectors
+        // from the corpus vec prefixes (the HP1 emission); differential
+        // asserted, then per-form timing loops. Microbench only —
+        // attribution evidence, never a promotion score (memo).
+        let corpus: Vec<Vec<u64>> = read_vec_rows();
+        assert!(corpus.len() >= 32, "need vec rows for the A/B");
+        for (k, a) in corpus.iter().enumerate().take(64) {
+            let b = &corpus[(k * 7 + 401) % corpus.len()];
+            let lam = if k % 3 == 0 { 0.5 } else { 0.2 };
+            let mid: Vec<u64> = a
+                .iter()
+                .zip(b)
+                .map(|(&x, &y)| ((1.0 - lam) * x as f64 + lam * y as f64) as u64)
+                .collect();
+            let mut prod = mid.clone();
+            mix_trailing_production(&mut prod);
+            let mut fused = mid.clone();
+            mix_trailing_fused(&mut fused);
+            assert_eq!(fused, prod, "P2D-2 shape differential {k}");
+        }
+        const ROUNDS: u32 = 48;
+        let t0 = Instant::now();
+        for _ in 0..ROUNDS {
+            for (k, a) in corpus.iter().enumerate() {
+                let b = &corpus[(k * 7 + 401) % corpus.len()];
+                let lam = if k % 3 == 0 { 0.5 } else { 0.2 };
+                let mut p: Vec<u64> = a
+                    .iter()
+                    .zip(b)
+                    .map(|(&x, &y)| ((1.0 - lam) * x as f64 + lam * y as f64) as u64)
+                    .collect();
+                mix_trailing_production(&mut p);
+                let _ = p[k & 255];
+            }
+        }
+        let prod_us = t0.elapsed().as_micros();
+        let t1 = Instant::now();
+        for _ in 0..ROUNDS {
+            for (k, a) in corpus.iter().enumerate() {
+                let b = &corpus[(k * 7 + 401) % corpus.len()];
+                let lam = if k % 3 == 0 { 0.5 } else { 0.2 };
+                let mut p: Vec<u64> = a
+                    .iter()
+                    .zip(b)
+                    .map(|(&x, &y)| ((1.0 - lam) * x as f64 + lam * y as f64) as u64)
+                    .collect();
+                mix_trailing_fused(&mut p);
+                let _ = p[k & 255];
+            }
+        }
+        let fused_us = t1.elapsed().as_micros();
+        println!(
+            "P2D-2 shape A/B: production {prod_us} us vs fused {fused_us} us over {ROUNDS} rounds x {} vectors (differential asserted; attribution evidence only)",
+            corpus.len()
+        );
+    }
+
+    /// Read a sample of real 2^24 fixed-point rows from the corpus vec
+    /// prefixes (the HP1 trace emission) for the shape A/B inputs.
+    fn read_vec_rows() -> Vec<Vec<u64>> {
+        let mut rows = Vec::new();
+        for stem in [
+            "screenshot_640x400",
+            "forest_224x160_s900002",
+            "repeat_256x256",
+            "solid_256x256",
+        ] {
+            let path = format!("research/results/hp1-native-traces/{stem}.vec");
+            if let Ok(bytes) = std::fs::read(&path) {
+                // 3-byte LE fixed point per row (256 cells = 768 B/row)
+                for row in bytes.chunks(768).take(64) {
+                    if row.len() == 768 {
+                        rows.push(
+                            row.chunks(3)
+                                .map(|c| c[0] as u64 | ((c[1] as u64) << 8) | ((c[2] as u64) << 16))
+                                .collect(),
+                        );
+                    }
+                }
+            }
+        }
+        rows
+    }
+}
