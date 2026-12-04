@@ -79,6 +79,38 @@ segmentation, 6 discrete Hodge decomposition. Any codec experiment:
 separate authorization + explicit distinction from measured
 mechanisms.
 
+### XM-0 standing verdicts after two implementations (accepted 2026-12-04)
+
+| Branch | Original probe | Independent probe | Standing verdict |
+| --- | --- | --- | --- |
+| Tropical geometry | 1/14 wins | 0/14 wins | Positive witness UNREPLICATED; empirical confidence downgraded (the memo witness stays external); open subject = inverse tropical geometry / polynomial DISCOVERY, not greedy fitting variations |
+| Substitution theory | 3/14 wins | 3/14 wins | Structured positive REPRODUCED — the strongest reproducible witness of the three |
+| DEC spanning-tree | 0/14 wins | 0/14 wins | Mechanism CLOSED (reproduced negative); broader DEC mathematics (discrete harmonic reconstruction, Hodge decomposition, cellular cohomology, boundary-conditioned generation) remains open and unexplored |
+| Reference-image transfer | 0/6 | 0/6 | No demonstrated generalization in either implementation |
+| Exact reconstruction | 98/98 | 98/98 | Reproduced |
+
+Mathematical redirection (accepted memo): the subject worth exploring
+is the relationship between SUBSTITUTION SYSTEMS, SYMBOLIC DYNAMICS
+and RECURSIVE SPATIAL ALIGNMENT — combinatorics on words; automatic
+and morphic sequences; substitution matrices; formal language theory;
+aperiodic tiling theory — structures admitting short recursive
+descriptions independently of a particular spatial partition. The
+dyadic-alignment limitation (Fibonacci negative in BOTH
+implementations) is the measured boundary of the tested grammar.
+Tropical's three-way split: representing a surface with a tropical
+polynomial is mathematically established; DISCOVERING the polynomial
+from observations is unresolved for these probes; a shorter lossless
+serialized representation is not reproducibly established. DEC:
+discrete harmonic reconstruction is the most interesting unexplored
+mechanism (generating interior values from mathematical constraints
+rather than transmitting individual gradient relationships).
+
+Revised exploration priorities (LITERATURE ORDER, not an experimental
+backlog; levels 1–2 only): 1 symbolic dynamics and substitution
+theory, 2 combinatorics on words, 3 discrete harmonic analysis,
+4 inverse tropical geometry, 5 finite group representation theory,
+6 algebraic topology.
+
 - **A — Evidence-driven compression** (ACTIVE, image-focused
   Manifold development): further codec work only under separate
   authorization with the explicit-distinction account above; strict

@@ -210,3 +210,33 @@ crate contents, and codec surface. This authorization covers artifact
 preservation only: no further mathematical experiments, no Rust
 migration, no production promotion.
 
+## 8. Acceptance and standing verdicts (2026-12-04, two implementations)
+
+MNF-XM-0 accepted with the preservation authorization. The evidence now
+spans two independent implementations; the standing verdicts:
+
+| Branch | Original | Independent | Standing |
+| --- | --- | --- | --- |
+| Tropical geometry | 1/14 wins | 0/14 wins | Positive witness UNREPLICATED; empirical confidence downgraded; subject of interest = inverse tropical geometry / polynomial discovery |
+| Substitution theory | 3/14 wins | 3/14 wins | Structured positive REPRODUCED (strongest reproducible witness) |
+| DEC spanning-tree | 0/14 wins | 0/14 wins | CLOSED; broader DEC mathematics open (discrete harmonic reconstruction is the highlighted unexplored mechanism) |
+| Reference transfer | 0/6 | 0/6 | None |
+| Exact reconstruction | 98/98 | 98/98 | Reproduced |
+
+- Independent implementations strengthen the QUALITATIVE findings
+  without implying numerical reproduction; provenance separation
+  (§2 external vs §7 independent) is permanent in this record.
+- Substitution redirection: symbolic dynamics, combinatorics on
+  words (addressing non-dyadic recursive structures), automatic/morphic
+  sequences, substitution matrices, formal language theory, aperiodic
+  tiling theory — how short recursive descriptions can exist without
+  conventional repetition, independently of a spatial partition.
+- Revised literature-exploration order (not an experimental backlog):
+  1 symbolic dynamics & substitution theory, 2 combinatorics on words,
+  3 discrete harmonic analysis, 4 inverse tropical geometry, 5 finite
+  group representation theory, 6 algebraic topology.
+- Repository disposition: preservation pattern complete (probe +
+  manifests + provenance + crate-content exclusion); no further
+  repository work designated. Research-only; production HOLD; v1.17.2
+  wire compatibility, all previous closures and the
+  separate-authorization requirement unchanged.

@@ -1,4 +1,29 @@
 # Changelog
+## Research — MNF-XM-0 accepted: two-implementation corroboration; substitution theory the strongest reproducible witness; standing verdicts frozen (2026-12-04)
+
+- XM-0 standing verdicts after the original and independent probes:
+  tropical 1/14 -> 0/14 (positive witness UNREPLICATED; confidence
+  downgraded; interest shifts to inverse tropical geometry / polynomial
+  discovery); substitution 3/14 -> 3/14 (structured positive
+  REPRODUCED — Thue-Morse aperiodic advantage is the mathematically
+  significant witness; the Fibonacci dyadic-alignment failure
+  reproduces in both implementations); DEC spanning-tree 0/14 -> 0/14
+  (mechanism CLOSED; discrete harmonic reconstruction highlighted as
+  the most interesting unexplored direction); reference transfer 0/6
+  -> 0/6; exact reconstruction 98/98 -> 98/98.
+- Mathematical redirection: substitution systems, symbolic dynamics
+  and recursive spatial alignment (combinatorics on words, automatic
+  and morphic sequences, formal language theory, aperiodic tilings) —
+  short recursive descriptions without conventional periodicity.
+- Revised literature-exploration order (levels 1-2, not an
+  experimental backlog): symbolic dynamics/substitutions,
+  combinatorics on words, discrete harmonic analysis, inverse tropical
+  geometry, finite group representation theory, algebraic topology.
+- Repository disposition: preservation pattern complete; no further
+  repository work designated. Production HOLD; v1.17.2 wire
+  compatibility; all closures; separate-authorization requirement
+  unchanged.
+
 ## Research — MNF-XM-0 designated: alternative mathematical representations (tropical / substitution / DEC) measured outside the repo; production untouched (2026-12-04)
 
 - Operator-designated exploratory Python experiment (14 fixtures,
