@@ -809,6 +809,48 @@ the refine-package/children accounting decomposition showing
 per-child accounting recorded. S4/S5 conditional; no wire changes, no
 new backend identifiers; the 810,816-byte anchor stands.
 
+## v1.17.2 — Research records: MNF17-P2/P3 closures and the MNF-LTCB text study (wire unchanged; 2026-12-04)
+
+Research-records release. No wire-format, entropy-mathematics,
+public-API, decoder or encoder-path change — the release carries the
+committed research instruments (env-gated `#[ignore]` test-only modules,
+zero production overhead) and the pre-registered protocol/verdict
+records of the closed experiments. Production wire and byte outputs
+are byte-for-byte the v1.17.1 baseline (corpus 768,303 B, Hubble
+1,438,848 B).
+
+- **MNF17-P2 series closed**: P2-A/B audit EMPTY (best causal net
+  +373.99 B < the 1,000 B floor; the tensor probability hypothesis
+  closed for the measured image scope; mode-column instrumentation
+  limitation disclosed); P2-C bounds measured-SATURATED (D0 certificate
+  65.348% of cohort mix work; stride 256→64 +0.041%; conservative B2
+  −0.003%); P2-D fused backend reuse PROVEN but performance-closed
+  (65,922 verified hits, 0 mismatches; wall −0.6%..+11.2%); the P2D-2
+  SIMD-shape recorded exact-but-unproven-in-loop, promotion-authorized-only.
+- **MNF17-P3 closed**: matched-population composition evidence —
+  full-corpus certification 30.04% → 34.76% (+4.72pp), mix wall
+  224.35 s → 209.17 s (−6.8%), exact winner/wire identity and zero
+  false eliminations; the 65.348%↔41.5% cross-population pair retired
+  as a fixture artifact; D3 ordering = qualified native-performance
+  candidate, production promotion separately gated.
+- **MNF-LTCB study complete and CLOSED** (isolated, test-only,
+  `tests/ltcb_{0,1,2,3}_*.rs` + docs/mnf-{ltcb,research}-*): the exact
+  queue/range idiom is portable to text streams (wire = prequential
+  ≤ +0.05 b/sym); plain KT at order-1 qualified over +1 Laplace
+  (654,105 vs 680,140 dev bits; held-out −11.5%…−24.3% on fresh CPython
+  fixtures); conditional-information census measured a concentrated,
+  stationary adaptation surplus (mean 0.5374 b/sym; top-20 contexts
+  cover 73.8–87.0% of visits); causal selective o2 row allocation
+  measured-NEGATIVE on actual serialized bytes (C0 wins; best
+  selective arm +2.79%). Shared-parameter allocation = unresolved
+  mathematical hypothesis; no further LTCB rung planned
+  (docs/mnf-research-ledger.md).
+- Research frontier discipline frozen: frontiers A (image-focused
+  development) / B / C (literature, theory, discussion) with uniform
+  MDL acceptance; any future codec experiment requires separate
+  authorization and an explicit distinction from the measured
+  mechanisms.
+
 ## v1.17.1 — Certified computational optimization: same wire, 38.0% less encoding CPU (MNF17-P1 promoted; 2026-11-17)
 
 The first release of the MNF17-P1 program ("discover the optimal
