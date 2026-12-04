@@ -1,4 +1,26 @@
 # Changelog
+## Research — MNF-XM-1 CLOSED (accepted at GH 0147d2b / GL 4e8f304): substitution family the strongest mathematical candidate; harmonic + DEC tested mechanisms closed; no successor gauntlet (2026-12-04)
+
+- Acceptance records the final gate table (G1 PASS, G2 PASS, G3 PASS, G4
+  PASS 7/14, G5 scoped PASS, G6 CLOSED NEGATIVE, G7 PASS, G8 NOT TRIGGERED,
+  XM1-14/15 PASS), the symbolic-dynamics framing (generative description
+  L(X) = L(sigma)+L(k)+L(S)+L(omega)+L(E)), the symbolic-generation vs
+  byte-domain-correction separation, the Peano dispatch slip as an
+  instrumentation limitation (byte-exact evidence stands, not an arm
+  execution), and the consolidated external-mathematics ledger
+  (substitution theory = strongest mathematical candidate; DEC = tested
+  mechanisms closed; hybrid deferred; natural-image transfer open).
+- Deferred theoretical subjects (literature, NOT an authorized XM-2):
+  recognizability theory, numeration coordinate systems, morphic
+  complexity, local substitution structure, mixed symbolic systems.
+- Perturbation aggregates accepted (64.17%/51.99%/21.71% at 0.5/2/8%,
+  crossover UNMEASURED; per-fixture values in xm1_results.json remain
+  authoritative). Inverse tropical: discovery-positive, applicability
+  unqualified. Harmonic closure preserved with the sampler correction kept
+  visible (constant 4910 -> 58 B).
+- Production HOLD, v1.17.2 wire compatibility, P3 promotion gate, LTCB
+  closure and all prior negative dispositions unchanged.
+
 ## Research — MNF-XM-1 gauntlet complete: substitution mechanisms qualified (G1/G2/G3/G4/G7 PASS), tropical discovery-positive, harmonic negative preserved (2026-12-04)
 
 - Pre-registered at e286a9e and executed as a stdlib-only Python gauntlet

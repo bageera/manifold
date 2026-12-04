@@ -153,3 +153,48 @@ e286a9e). No Rust migration, no production integration, no release
 authorization, no successor gauntlet. Serialized savings are this
 implementation's own measurements; XM-0's externally reported memorandum
 numbers remain external and separate.
+
+## 9. Closure acceptance (2026-12-04, per the final authorization)
+
+MNF-XM-1 accepted as CLOSED at GH 0147d2b / GL 4e8f304 on the supplied
+evidence. Final dispositions exactly as reported: G1 PASS, G2 PASS,
+G3 PASS, G4 PASS (7/14), G5 PASS (scoped), G6 CLOSED NEGATIVE, G7 PASS,
+G8 NOT TRIGGERED, XM1-14 PASS, XM1-15 PASS against tested controls.
+
+- The qualification is stronger than XM-0's because it includes bounded
+  discovery, transformed observations, perturbations, held-out mathematical
+  structures, scale testing and the pre-registered protocol.
+- Standing mathematical framing (accepted): the substitution description
+  L(X) = L(sigma) + L(k) + L(S) + L(omega) + L(E) describes a PROCESS
+  generating the observations rather than individually predicting them;
+  this distinction produced the tested savings and should anchor future
+  theoretical discussion of generative representations.
+- Perturbation aggregates as accepted: 0.5% 64.17%, 2% 51.99%, 8% 21.71%;
+  crossover UNMEASURED. Per-fixture serialized values in xm1_results.json
+  remain the authoritative primary measurements.
+- The symbolic-dynamics/symbolic-generation vs byte-domain-correction
+  separation (S-adic salt path) is part of the standing model.
+- Inverse tropical classification: discovery-positive, compression
+  applicability UNQUALIFIED (0/6 references; no conventional-control
+  superiority claimed).
+- Harmonic: closure PRESERVED. The disclosed coarse-boundary sampler
+  correction must remain visible (it materially changed the constant
+  fixture: 4910 -> 58 B) but is NOT conflated with the original interim
+  measurement; the negative disposition stands.
+- Peano numeration dispatch slip: classified as an INSTRUMENTATION
+  LIMITATION. Its byte-exact result remains evidence; its discovery-path
+  execution must not be represented as an independently executed
+  designated arm.
+- Scale witness (chair-256: 34 B vs MED 2103, 98.38% vs MED): a structured
+  synthetic witness with a known canonical generator — NOT a natural-image
+  compression ratio.
+- Unrestricted rule inference, natural-image applicability and native
+  Manifold competitiveness remain UNRESOLVED/UNMEASURED.
+- Remaining symbolic-dynamics subjects are literature/theoretical interests,
+  NOT an authorized XM-2: recognizability theory, numeration coordinate
+  systems, morphic complexity, local substitution structure, mixed symbolic
+  systems.
+- Preserved unchanged: production HOLD, v1.17.2 wire compatibility, P3's
+  promotion gate, LTCB closure, XM-0 provenance separation, all prior
+  negative dispositions, separate authorization for any further codec
+  experiment. No successor gauntlet authorized by this closure.

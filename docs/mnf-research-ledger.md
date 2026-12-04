@@ -130,6 +130,35 @@ manifest — stdlib-only, research-only, outside the published crate
 contents). No production changes; wire compatibility intact; no successor
 gauntlet.
 
+### MNF-XM-1 CLOSED (accepted 2026-12-04)
+
+Final: G1 PASS, G2 PASS, G3 PASS, G4 PASS (7/14), G5 PASS (scoped),
+G6 CLOSED NEGATIVE, G7 PASS, G8 NOT TRIGGERED, XM1-14/15 PASS.
+
+Consolidated external-mathematics ledger (XM-0 vs XM-1):
+
+| Branch | XM-0 | XM-1 | Standing |
+| --- | --- | --- | --- |
+| Substitution theory | structured positive reproduced | structured qualification positive | strongest mathematical candidate |
+| Symbolic dynamics | initial applicability | alignment + discovery positive | preserve evidence |
+| Inverse tropical geometry | positive unreplicated | discovery improvement | scoped positive (discovery YES, applicability unqualified) |
+| Discrete exterior calculus | spanning-tree negative | harmonic negative | tested mechanisms CLOSED (Hodge/cohomology untested) |
+| Hybrid representations | untested | entry not triggered | deferred |
+| Natural-image transfer | unestablished | unestablished | open question |
+
+Proven mathematical properties: uniform + nonuniform substitution, tested
+observation-window alignment, automatic/numeration witnesses, S-adic exact
+reconstruction, sparse exceptions within tested densities. Open: unrestricted
+rule discovery, natural-image applicability, native Manifold competitiveness.
+Theoretical interests (literature, NOT an authorized XM-2): recognizability
+theory, numeration coordinate systems, morphic complexity, local substitution
+structure, mixed symbolic systems. Standing framing accepted: generative
+descriptions L(X) = L(sigma)+L(k)+L(S)+L(omega)+L(E) vs per-observation
+prediction; symbolic generation and byte-domain correction stay separate.
+Peano dispatch slip = instrumentation limitation (byte-exact evidence stands;
+not an independently executed designated arm). Harmonic sampler correction
+stays visible (4910 -> 58 B on constant) without conflating measurements.
+
 - **A — Evidence-driven compression** (ACTIVE, image-focused
   Manifold development): further codec work only under separate
   authorization with the explicit-distinction account above; strict
