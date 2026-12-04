@@ -1,4 +1,24 @@
 # Changelog
+## Research — MNF-XM-2 executed and CLOSED: complexity census + blind-discovery re-qualifications + distinctness/equivalence evidence; mixed verdict with instrumented rungs disclosed (2026-12-04)
+
+- Executed 0eaf0ef's protocol under the authorized gates/budgets: measured
+  XM2-00..15 (reconstruction map EMPTY, single ~162 s run inside budget).
+- PASS: census (46 × 5 complexity definitions), numeration route-only
+  exposure (num5 41 B base-5 table), recognizability census, algebraic
+  DISTINCT verdict on the pinned pair (machine-checked), false-discovery
+  resistance (0 accepted on LCG/shuffled controls), qualification transfer
+  3/5 (u2-b 27 B, nu-b 27 B, num5 41 B), plus blind re-discovery of the
+  XM-1 family (u2-a 28 B, chair 34, thue-morse 29, fib 27, peano3 24 …).
+- NOT MET as coded (with disclosures): return-word→map conversion (the
+  measured 2-3-word regular signature stands), gate mis-count on qual keys
+  (corrected enumeration stated), automaton/grammar correlation ρ = 0.432 <
+  0.6 (empirical), extrapolation 50% exact-continuation (fib/fib-strong
+  100% right-half), local census seed bug (mix naive selector NEGATIVE:
+  15,826 B).
+- Evidence classes separated; no K-complexity claims. Artifacts:
+  research/xm2/ manifest with digests. Production HOLD; wire unchanged; all
+  closures intact.
+
 ## Research — MNF-XM-1 final closure accepted (GH 71f68be / GL 6e04281): consolidated mathematical position frozen; theory agenda extended to algebraic representation theory (2026-12-04)
 
 - Standing dispositions frozen: uniform/nonuniform substitutions and

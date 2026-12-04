@@ -167,6 +167,24 @@ complexity, local symbolic dynamics, mixed symbolic systems, algebraic
 representation theory. Accepted frontier: the relationship between
 observable complexity and the complexity of its generating rules.
 
+### MNF-XM-2 CLOSED (executed + accepted 2026-12-04; measured verdicts)
+
+G1 census PASS (46 × 5 definitions) · G2 return-word structures MEASURED
+(2-3-word regular signature present; conversion trial = instrumentation
+limitation, NOT MET as coded) · G3 blind discovery: measured discoveries
+u2-a (28 B), chair/thue-morse/tm2d/constant/dust3/dust-ho/peano3
+re-discoveries, qual u2-b (27 B)/nu-b (27 B)/num5 (41 B); corrected enum
+4/6 unseen — NOT MET as coded (gate mis-count disclosed) · G4 numeration
+PASS (route-only exposure) · G5 recognizability census PASS · G6 automaton
+correlation ρ = 0.432 < 0.6 NOT MET (empirical only) · G7 DISTINCT verdict
+machine-checked PASS · G8 extrapolation: fibonacci/fib-strong COMPLETE exact
+continuation 100% right-half; class rate 50% NOT MET (80% bar) · G9 local
+census instrumentation-defective (seed bug disclosed), mixed naive selector
+NEGATIVE (15,826 B) · G10 false-discovery PASS (0 accepted) · G11
+qualification 3/5 PASS. Evidence classes KNOWN/DISCOVERED/EQUIVALENT/
+FINITE-RECONSTRUCTION separated; no K-complexity claims. Artifacts:
+research/xm2/ (protocol 0eaf0ef, probe, results, record, manifest).
+
 - **A — Evidence-driven compression** (ACTIVE, image-focused
   Manifold development): further codec work only under separate
   authorization with the explicit-distinction account above; strict

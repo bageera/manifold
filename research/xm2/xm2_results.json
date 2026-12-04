@@ -1,0 +1,2874 @@
+{
+  "probe": {
+    "designation": "MNF-XM-2",
+    "protocol": "xm2_protocol.md",
+    "pre_registration_commit": "0eaf0ef",
+    "clarifications": [
+      "correlations empirical, not measure equivalence",
+      "discovery relative to frozen families",
+      "continuation vs byte-accuracy separated",
+      "LCG compact but possibly undiscoverable in-family",
+      "equality/relabeling/algebraic equivalence distinguished"
+    ],
+    "arms": [
+      "raw",
+      "horiz",
+      "vert",
+      "med",
+      "lz",
+      "pairs",
+      "grammar",
+      "sub2d",
+      "sub1d",
+      "auto",
+      "sadic",
+      "trop-inv",
+      "harm"
+    ],
+    "elapsed_s": 162.1,
+    "phases_s": {
+      "census": 157.3,
+      "complexity": 158.8,
+      "discovery": 160.9,
+      "extrapolation": 161.0,
+      "total": 162.1
+    }
+  },
+  "rows": [
+    {
+      "fixture": "amb",
+      "raw": 981,
+      "horiz": 1309,
+      "vert": 1724,
+      "med": 1585,
+      "lz": 2029,
+      "pairs": 1473,
+      "grammar": 1849,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 1020,
+      "harm": 35834,
+      "gen_wire": null
+    },
+    {
+      "fixture": "camera",
+      "raw": 11105,
+      "horiz": 9722,
+      "vert": 9821,
+      "med": 9478,
+      "lz": 13881,
+      "pairs": 14061,
+      "grammar": 24437,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 11116,
+      "harm": 45370,
+      "gen_wire": null
+    },
+    {
+      "fixture": "chair",
+      "raw": 815,
+      "horiz": 905,
+      "vert": 812,
+      "med": 901,
+      "lz": 1630,
+      "pairs": 1709,
+      "grammar": 91,
+      "sub2d": 34,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 843,
+      "harm": 34183,
+      "gen_wire": 34
+    },
+    {
+      "fixture": "chair-jit",
+      "raw": 826,
+      "horiz": 916,
+      "vert": 823,
+      "med": 914,
+      "lz": 1642,
+      "pairs": 1723,
+      "grammar": 111,
+      "sub2d": 39,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 859,
+      "harm": 34178,
+      "gen_wire": 39
+    },
+    {
+      "fixture": "chairxp05",
+      "raw": 1125,
+      "horiz": 1318,
+      "vert": 1373,
+      "med": 1489,
+      "lz": 2087,
+      "pairs": 2130,
+      "grammar": 988,
+      "sub2d": 319,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 1153,
+      "harm": 35424,
+      "gen_wire": 319
+    },
+    {
+      "fixture": "chairxp2",
+      "raw": 1743,
+      "horiz": 2172,
+      "vert": 2504,
+      "med": 2771,
+      "lz": 3294,
+      "pairs": 3100,
+      "grammar": 2210,
+      "sub2d": 1061,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 1773,
+      "harm": 38427,
+      "gen_wire": 1061
+    },
+    {
+      "fixture": "chairxp8",
+      "raw": 3561,
+      "horiz": 4451,
+      "vert": 5480,
+      "med": 5995,
+      "lz": 6103,
+      "pairs": 5130,
+      "grammar": 4794,
+      "sub2d": 3903,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 3597,
+      "harm": 45483,
+      "gen_wire": 3903
+    },
+    {
+      "fixture": "coins",
+      "raw": 14478,
+      "horiz": 12332,
+      "vert": 11927,
+      "med": 11734,
+      "lz": 17507,
+      "pairs": 17578,
+      "grammar": 29932,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 14491,
+      "harm": 48068,
+      "gen_wire": null
+    },
+    {
+      "fixture": "constant",
+      "raw": 44,
+      "horiz": 85,
+      "vert": 45,
+      "med": 44,
+      "lz": 21,
+      "pairs": 49,
+      "grammar": 31,
+      "sub2d": 21,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 48,
+      "harm": 58,
+      "gen_wire": 21
+    },
+    {
+      "fixture": "dust-ho",
+      "raw": 106,
+      "horiz": 107,
+      "vert": 109,
+      "med": 110,
+      "lz": 47,
+      "pairs": 82,
+      "grammar": 207,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": 18,
+      "sadic": null,
+      "trop-inv": 127,
+      "harm": 31683,
+      "gen_wire": 18
+    },
+    {
+      "fixture": "dust3",
+      "raw": 107,
+      "horiz": 107,
+      "vert": 106,
+      "med": 105,
+      "lz": 52,
+      "pairs": 79,
+      "grammar": 205,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": 18,
+      "sadic": null,
+      "trop-inv": 128,
+      "harm": 30784,
+      "gen_wire": 18
+    },
+    {
+      "fixture": "fib-strong",
+      "raw": 236,
+      "horiz": 357,
+      "vert": 303,
+      "med": 433,
+      "lz": 683,
+      "pairs": 560,
+      "grammar": 241,
+      "sub2d": null,
+      "sub1d": 27,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 270,
+      "harm": 32953,
+      "gen_wire": 27
+    },
+    {
+      "fixture": "fibonacci",
+      "raw": 198,
+      "horiz": 346,
+      "vert": 280,
+      "med": 323,
+      "lz": 246,
+      "pairs": 307,
+      "grammar": 225,
+      "sub2d": null,
+      "sub1d": 27,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 231,
+      "harm": 33096,
+      "gen_wire": 27
+    },
+    {
+      "fixture": "grass",
+      "raw": 14083,
+      "horiz": 14351,
+      "vert": 14293,
+      "med": 13954,
+      "lz": 18646,
+      "pairs": 19253,
+      "grammar": 30245,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 14115,
+      "harm": 52368,
+      "gen_wire": null
+    },
+    {
+      "fixture": "lcgrand",
+      "raw": 16399,
+      "horiz": 16399,
+      "vert": 16399,
+      "med": 16399,
+      "lz": 21614,
+      "pairs": 21685,
+      "grammar": 34444,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 16421,
+      "harm": 58234,
+      "gen_wire": null
+    },
+    {
+      "fixture": "mix",
+      "raw": 821,
+      "horiz": 919,
+      "vert": 866,
+      "med": 923,
+      "lz": null,
+      "pairs": null,
+      "grammar": 141,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": null,
+      "harm": null,
+      "gen_wire": null
+    },
+    {
+      "fixture": "moon",
+      "raw": 9519,
+      "horiz": 8920,
+      "vert": 8582,
+      "med": 8400,
+      "lz": 12939,
+      "pairs": 11938,
+      "grammar": 20073,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 9526,
+      "harm": 41332,
+      "gen_wire": null
+    },
+    {
+      "fixture": "nu-a",
+      "raw": 281,
+      "horiz": 425,
+      "vert": 362,
+      "med": 385,
+      "lz": null,
+      "pairs": null,
+      "grammar": 402,
+      "sub2d": null,
+      "sub1d": 29,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": null,
+      "harm": null,
+      "gen_wire": 29
+    },
+    {
+      "fixture": "page",
+      "raw": 13161,
+      "horiz": 11524,
+      "vert": 11070,
+      "med": 10839,
+      "lz": 16227,
+      "pairs": 16445,
+      "grammar": 27528,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 12381,
+      "harm": 45476,
+      "gen_wire": null
+    },
+    {
+      "fixture": "peano3",
+      "raw": 117,
+      "horiz": 115,
+      "vert": 114,
+      "med": 117,
+      "lz": 52,
+      "pairs": 120,
+      "grammar": 244,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 143,
+      "harm": 30614,
+      "gen_wire": null
+    },
+    {
+      "fixture": "periodic",
+      "raw": 86,
+      "horiz": 105,
+      "vert": 75,
+      "med": 74,
+      "lz": 61,
+      "pairs": 77,
+      "grammar": 44,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": 40,
+      "trop-inv": 86,
+      "harm": 6954,
+      "gen_wire": 40
+    },
+    {
+      "fixture": "perxp05",
+      "raw": 313,
+      "horiz": 445,
+      "vert": 430,
+      "med": 453,
+      "lz": 612,
+      "pairs": 521,
+      "grammar": 827,
+      "sub2d": 326,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 320,
+      "harm": 8540,
+      "gen_wire": 326
+    },
+    {
+      "fixture": "perxp2",
+      "raw": 846,
+      "horiz": 1161,
+      "vert": 1247,
+      "med": 1292,
+      "lz": 1712,
+      "pairs": 1360,
+      "grammar": 1911,
+      "sub2d": 1045,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 855,
+      "harm": 12344,
+      "gen_wire": 1045
+    },
+    {
+      "fixture": "perxp8",
+      "raw": 2319,
+      "horiz": 2806,
+      "vert": 3381,
+      "med": 3535,
+      "lz": 4173,
+      "pairs": 3156,
+      "grammar": 4311,
+      "sub2d": 3782,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 2342,
+      "harm": 22268,
+      "gen_wire": 3782
+    },
+    {
+      "fixture": "pf-ho",
+      "raw": 367,
+      "horiz": 378,
+      "vert": 384,
+      "med": 448,
+      "lz": 500,
+      "pairs": 404,
+      "grammar": 269,
+      "sub2d": null,
+      "sub1d": 86,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 400,
+      "harm": 35660,
+      "gen_wire": 86
+    },
+    {
+      "fixture": "pf-view",
+      "raw": 196,
+      "horiz": 399,
+      "vert": 323,
+      "med": 303,
+      "lz": 395,
+      "pairs": 499,
+      "grammar": 186,
+      "sub2d": null,
+      "sub1d": 85,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 224,
+      "harm": 33675,
+      "gen_wire": 85
+    },
+    {
+      "fixture": "plane",
+      "raw": 631,
+      "horiz": 378,
+      "vert": 194,
+      "med": 273,
+      "lz": 593,
+      "pairs": 1521,
+      "grammar": 1588,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 401,
+      "harm": 4581,
+      "gen_wire": null
+    },
+    {
+      "fixture": "random-noise",
+      "raw": 16399,
+      "horiz": 16399,
+      "vert": 16399,
+      "med": 16399,
+      "lz": 21609,
+      "pairs": 21655,
+      "grammar": 34439,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 16421,
+      "harm": 58299,
+      "gen_wire": null
+    },
+    {
+      "fixture": "rs-ho",
+      "raw": 271,
+      "horiz": 536,
+      "vert": 331,
+      "med": 387,
+      "lz": 759,
+      "pairs": 684,
+      "grammar": 450,
+      "sub2d": null,
+      "sub1d": 36,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 302,
+      "harm": 31778,
+      "gen_wire": 36
+    },
+    {
+      "fixture": "rs-view",
+      "raw": 276,
+      "horiz": 619,
+      "vert": 422,
+      "med": 479,
+      "lz": 1090,
+      "pairs": 770,
+      "grammar": 246,
+      "sub2d": null,
+      "sub1d": 36,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 307,
+      "harm": 32641,
+      "gen_wire": 36
+    },
+    {
+      "fixture": "shuf-chair",
+      "raw": 814,
+      "horiz": 915,
+      "vert": 2527,
+      "med": 2550,
+      "lz": 1624,
+      "pairs": 1748,
+      "grammar": 4244,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 854,
+      "harm": 41168,
+      "gen_wire": null
+    },
+    {
+      "fixture": "shuf-r",
+      "raw": 163,
+      "horiz": 166,
+      "vert": 192,
+      "med": 174,
+      "lz": 161,
+      "pairs": 159,
+      "grammar": 331,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 196,
+      "harm": 33558,
+      "gen_wire": null
+    },
+    {
+      "fixture": "text",
+      "raw": 11998,
+      "horiz": 11469,
+      "vert": 11393,
+      "med": 10944,
+      "lz": 15419,
+      "pairs": 15369,
+      "grammar": 26493,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 12026,
+      "harm": 45964,
+      "gen_wire": null
+    },
+    {
+      "fixture": "thue-morse",
+      "raw": 158,
+      "horiz": 158,
+      "vert": 182,
+      "med": 166,
+      "lz": 155,
+      "pairs": 116,
+      "grammar": 67,
+      "sub2d": 29,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 183,
+      "harm": 31574,
+      "gen_wire": 29
+    },
+    {
+      "fixture": "tm1d-view",
+      "raw": 279,
+      "horiz": 414,
+      "vert": 459,
+      "med": 451,
+      "lz": 316,
+      "pairs": 395,
+      "grammar": 132,
+      "sub2d": null,
+      "sub1d": 28,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 310,
+      "harm": 31747,
+      "gen_wire": 28
+    },
+    {
+      "fixture": "tm2d",
+      "raw": 159,
+      "horiz": 164,
+      "vert": 188,
+      "med": 168,
+      "lz": 157,
+      "pairs": 116,
+      "grammar": 69,
+      "sub2d": 29,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 188,
+      "harm": 31571,
+      "gen_wire": 29
+    },
+    {
+      "fixture": "tm2d-ph",
+      "raw": 156,
+      "horiz": 166,
+      "vert": 193,
+      "med": 170,
+      "lz": 181,
+      "pairs": 152,
+      "grammar": 175,
+      "sub2d": 32,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 179,
+      "harm": 31652,
+      "gen_wire": 32
+    },
+    {
+      "fixture": "tm2dxp05",
+      "raw": 397,
+      "horiz": 541,
+      "vert": 695,
+      "med": 689,
+      "lz": 783,
+      "pairs": 663,
+      "grammar": 882,
+      "sub2d": 316,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 430,
+      "harm": 32864,
+      "gen_wire": 316
+    },
+    {
+      "fixture": "tm2dxp2",
+      "raw": 991,
+      "horiz": 1398,
+      "vert": 1774,
+      "med": 1828,
+      "lz": 2046,
+      "pairs": 1547,
+      "grammar": 1916,
+      "sub2d": 1040,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 1026,
+      "harm": 35790,
+      "gen_wire": 1040
+    },
+    {
+      "fixture": "tm2dxp8",
+      "raw": 2570,
+      "horiz": 3402,
+      "vert": 4422,
+      "med": 4564,
+      "lz": 4933,
+      "pairs": 3341,
+      "grammar": 4366,
+      "sub2d": 3797,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 2609,
+      "harm": 42086,
+      "gen_wire": 3797
+    },
+    {
+      "fixture": "tmoxp05",
+      "raw": 387,
+      "horiz": 506,
+      "vert": 669,
+      "med": 567,
+      "lz": 771,
+      "pairs": 648,
+      "grammar": 872,
+      "sub2d": 311,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 421,
+      "harm": 33365,
+      "gen_wire": 311
+    },
+    {
+      "fixture": "tmoxp2",
+      "raw": 976,
+      "horiz": 1336,
+      "vert": 1727,
+      "med": 1529,
+      "lz": 2051,
+      "pairs": 1517,
+      "grammar": 1902,
+      "sub2d": 1027,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 1015,
+      "harm": 36245,
+      "gen_wire": 1027
+    },
+    {
+      "fixture": "tmoxp8",
+      "raw": 2528,
+      "horiz": 3214,
+      "vert": 4302,
+      "med": 3901,
+      "lz": 4883,
+      "pairs": 3325,
+      "grammar": 4339,
+      "sub2d": 3753,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 2569,
+      "harm": 42202,
+      "gen_wire": 3753
+    },
+    {
+      "fixture": "tropical-maximum",
+      "raw": 578,
+      "horiz": 555,
+      "vert": 344,
+      "med": 391,
+      "lz": 660,
+      "pairs": 1442,
+      "grammar": 2624,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 600,
+      "harm": 14232,
+      "gen_wire": null
+    },
+    {
+      "fixture": "tropical-minimum",
+      "raw": 1790,
+      "horiz": 1037,
+      "vert": 958,
+      "med": 914,
+      "lz": 2041,
+      "pairs": 3703,
+      "grammar": 9938,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 1826,
+      "harm": 21302,
+      "gen_wire": null
+    },
+    {
+      "fixture": "u2-a",
+      "raw": 592,
+      "horiz": 732,
+      "vert": 498,
+      "med": 631,
+      "lz": null,
+      "pairs": null,
+      "grammar": 65,
+      "sub2d": 28,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": null,
+      "harm": null,
+      "gen_wire": 28
+    }
+  ],
+  "census": {
+    "amb": {
+      "entropy": 1.1651,
+      "cond_entropy": 2.2472,
+      "factor_curve": [
+        10,
+        44,
+        101,
+        209,
+        329,
+        508,
+        724,
+        922,
+        1138,
+        1388,
+        1662,
+        1951,
+        2249,
+        2509,
+        2774,
+        3037
+      ],
+      "factor_slope": 1.936,
+      "grammar_wire": 1849,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": null
+    },
+    "camera": {
+      "entropy": 7.0458,
+      "cond_entropy": 10.4748,
+      "factor_curve": [
+        248,
+        4626,
+        9589,
+        11634,
+        12528,
+        13126,
+        13547,
+        13887,
+        14189,
+        14475,
+        14747,
+        14988,
+        15214,
+        15424,
+        15607,
+        15763
+      ],
+      "factor_slope": 0.208,
+      "grammar_wire": 24437,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": null
+    },
+    "chair": {
+      "entropy": 1.5806,
+      "cond_entropy": 3.0356,
+      "factor_curve": [
+        3,
+        9,
+        24,
+        59,
+        104,
+        181,
+        286,
+        389,
+        486,
+        626,
+        813,
+        1001,
+        1190,
+        1378,
+        1566,
+        1742
+      ],
+      "factor_slope": 2.452,
+      "grammar_wire": 91,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 34
+    },
+    "chair-jit": {
+      "entropy": 1.5806,
+      "cond_entropy": 3.0357,
+      "factor_curve": [
+        3,
+        9,
+        24,
+        59,
+        105,
+        184,
+        291,
+        398,
+        499,
+        642,
+        832,
+        1023,
+        1215,
+        1407,
+        1598,
+        1776
+      ],
+      "factor_slope": 2.464,
+      "grammar_wire": 111,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 39
+    },
+    "chairxp05": {
+      "entropy": 1.6365,
+      "cond_entropy": 3.1437,
+      "factor_curve": [
+        18,
+        80,
+        186,
+        323,
+        469,
+        631,
+        822,
+        1011,
+        1195,
+        1416,
+        1684,
+        1952,
+        2220,
+        2485,
+        2750,
+        3003
+      ],
+      "factor_slope": 1.614,
+      "grammar_wire": 988,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 319
+    },
+    "chairxp2": {
+      "entropy": 1.7677,
+      "cond_entropy": 3.4034,
+      "factor_curve": [
+        18,
+        110,
+        359,
+        744,
+        1179,
+        1589,
+        2054,
+        2499,
+        2948,
+        3384,
+        3867,
+        4345,
+        4821,
+        5275,
+        5725,
+        6152
+      ],
+      "factor_slope": 1.483,
+      "grammar_wire": 2210,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 1061
+    },
+    "chairxp8": {
+      "entropy": 2.1675,
+      "cond_entropy": 4.1962,
+      "factor_curve": [
+        18,
+        185,
+        663,
+        1595,
+        2735,
+        4024,
+        5363,
+        6559,
+        7682,
+        8609,
+        9485,
+        10289,
+        11013,
+        11654,
+        12236,
+        12757
+      ],
+      "factor_slope": 1.427,
+      "grammar_wire": 4794,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 3903
+    },
+    "coins": {
+      "entropy": 7.4389,
+      "cond_entropy": 11.9414,
+      "factor_curve": [
+        219,
+        6440,
+        13736,
+        16046,
+        16346,
+        16371,
+        16375,
+        16377,
+        16376,
+        16375,
+        16374,
+        16373,
+        16372,
+        16371,
+        16370,
+        16369
+      ],
+      "factor_slope": 0.008,
+      "grammar_wire": 29932,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": null
+    },
+    "constant": {
+      "entropy": 0.0,
+      "cond_entropy": 0.0,
+      "factor_curve": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "factor_slope": 0.0,
+      "grammar_wire": 31,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 2,
+        "final_layer": 1
+      },
+      "gen_wire": 21
+    },
+    "dust-ho": {
+      "entropy": 0.9899,
+      "cond_entropy": 1.9733,
+      "factor_curve": [
+        2,
+        4,
+        7,
+        10,
+        13,
+        16,
+        19,
+        22,
+        25,
+        28,
+        31,
+        34,
+        37,
+        40,
+        43,
+        46
+      ],
+      "factor_slope": 1.094,
+      "grammar_wire": 207,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 18
+    },
+    "dust3": {
+      "entropy": 0.9932,
+      "cond_entropy": 1.9792,
+      "factor_curve": [
+        2,
+        4,
+        7,
+        11,
+        14,
+        17,
+        20,
+        23,
+        26,
+        29,
+        32,
+        35,
+        38,
+        41,
+        44,
+        47
+      ],
+      "factor_slope": 1.045,
+      "grammar_wire": 205,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 18
+    },
+    "fib-strong": {
+      "entropy": 0.9595,
+      "cond_entropy": 1.9189,
+      "factor_curve": [
+        2,
+        4,
+        8,
+        16,
+        26,
+        39,
+        55,
+        74,
+        99,
+        125,
+        154,
+        172,
+        198,
+        225,
+        255,
+        287
+      ],
+      "factor_slope": 2.099,
+      "grammar_wire": 241,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 27
+    },
+    "fibonacci": {
+      "entropy": 0.9595,
+      "cond_entropy": 1.5634,
+      "factor_curve": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        17,
+        22,
+        27,
+        32,
+        37,
+        42,
+        47,
+        52,
+        59
+      ],
+      "factor_slope": 1.513,
+      "grammar_wire": 225,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 27
+    },
+    "grass": {
+      "entropy": 6.7923,
+      "cond_entropy": 12.6852,
+      "factor_curve": [
+        177,
+        8103,
+        16198,
+        16380,
+        16380,
+        16379,
+        16378,
+        16377,
+        16376,
+        16375,
+        16374,
+        16373,
+        16372,
+        16371,
+        16370,
+        16369
+      ],
+      "factor_slope": -0.001,
+      "grammar_wire": 30245,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": null
+    },
+    "lcgrand": {
+      "entropy": 7.9897,
+      "cond_entropy": 13.7704,
+      "factor_curve": [
+        256,
+        14557,
+        16380,
+        16381,
+        16380,
+        16379,
+        16378,
+        16377,
+        16376,
+        16375,
+        16374,
+        16373,
+        16372,
+        16371,
+        16370,
+        16369
+      ],
+      "factor_slope": -0.001,
+      "grammar_wire": 34444,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": null
+    },
+    "mix": {
+      "entropy": 1.879,
+      "cond_entropy": 3.3661,
+      "factor_curve": [
+        4,
+        16,
+        46,
+        111,
+        184,
+        313,
+        457,
+        598,
+        733,
+        962,
+        1211,
+        1460,
+        1709,
+        1956,
+        2203,
+        2438
+      ],
+      "factor_slope": 2.24,
+      "grammar_wire": 141,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": null
+    },
+    "moon": {
+      "entropy": 4.8682,
+      "cond_entropy": 8.1465,
+      "factor_curve": [
+        196,
+        1840,
+        4802,
+        8821,
+        12759,
+        15232,
+        16112,
+        16320,
+        16366,
+        16374,
+        16374,
+        16373,
+        16372,
+        16371,
+        16370,
+        16369
+      ],
+      "factor_slope": 0.307,
+      "grammar_wire": 20073,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": null
+    },
+    "nu-a": {
+      "entropy": 0.9595,
+      "cond_entropy": 1.8976,
+      "factor_curve": [
+        2,
+        4,
+        8,
+        15,
+        27,
+        46,
+        74,
+        113,
+        157,
+        210,
+        272,
+        340,
+        405,
+        469,
+        537,
+        604
+      ],
+      "factor_slope": 2.733,
+      "grammar_wire": 402,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 29
+    },
+    "page": {
+      "entropy": 7.3314,
+      "cond_entropy": 11.5051,
+      "factor_curve": [
+        224,
+        6561,
+        12006,
+        13786,
+        14425,
+        14749,
+        14947,
+        15092,
+        15205,
+        15303,
+        15390,
+        15462,
+        15523,
+        15578,
+        15628,
+        15674
+      ],
+      "factor_slope": 0.082,
+      "grammar_wire": 27528,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": null
+    },
+    "peano3": {
+      "entropy": 3.1697,
+      "cond_entropy": 3.223,
+      "factor_curve": [
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        30,
+        33,
+        36,
+        39,
+        42,
+        45,
+        48,
+        51,
+        54
+      ],
+      "factor_slope": 0.8,
+      "grammar_wire": 244,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": null
+    },
+    "periodic": {
+      "entropy": 1.0,
+      "cond_entropy": 1.3354,
+      "factor_curve": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32
+      ],
+      "factor_slope": 1.0,
+      "grammar_wire": 44,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 2,
+        "final_layer": 1
+      },
+      "gen_wire": 40
+    },
+    "perxp05": {
+      "entropy": 1.0508,
+      "cond_entropy": 1.4396,
+      "factor_curve": [
+        10,
+        32,
+        60,
+        96,
+        138,
+        185,
+        239,
+        297,
+        363,
+        438,
+        518,
+        601,
+        689,
+        781,
+        874,
+        959
+      ],
+      "factor_slope": 1.679,
+      "grammar_wire": 827,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 326
+    },
+    "perxp2": {
+      "entropy": 1.1641,
+      "cond_entropy": 1.6787,
+      "factor_curve": [
+        10,
+        42,
+        98,
+        173,
+        270,
+        386,
+        522,
+        681,
+        849,
+        1041,
+        1254,
+        1489,
+        1738,
+        2003,
+        2280,
+        2556
+      ],
+      "factor_slope": 1.945,
+      "grammar_wire": 1911,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 1045
+    },
+    "perxp8": {
+      "entropy": 1.5088,
+      "cond_entropy": 2.4235,
+      "factor_curve": [
+        10,
+        75,
+        226,
+        478,
+        834,
+        1275,
+        1816,
+        2425,
+        3081,
+        3771,
+        4488,
+        5225,
+        5984,
+        6715,
+        7429,
+        8127
+      ],
+      "factor_slope": 2.029,
+      "grammar_wire": 4311,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 3782
+    },
+    "pf-ho": {
+      "entropy": 1.0,
+      "cond_entropy": 1.913,
+      "factor_curve": [
+        2,
+        4,
+        6,
+        9,
+        14,
+        20,
+        28,
+        40,
+        56,
+        76,
+        102,
+        132,
+        166,
+        210,
+        252,
+        301
+      ],
+      "factor_slope": 2.615,
+      "grammar_wire": 269,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 86
+    },
+    "pf-view": {
+      "entropy": 1.0,
+      "cond_entropy": 1.9183,
+      "factor_curve": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        16,
+        20,
+        24,
+        32,
+        40,
+        48,
+        64,
+        80,
+        96,
+        120
+      ],
+      "factor_slope": 2.0,
+      "grammar_wire": 186,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 85
+    },
+    "plane": {
+      "entropy": 8.0,
+      "cond_entropy": 8.0576,
+      "factor_curve": [
+        256,
+        383,
+        510,
+        637,
+        764,
+        891,
+        1018,
+        1145,
+        1272,
+        1399,
+        1526,
+        1653,
+        1780,
+        1907,
+        2034,
+        2161
+      ],
+      "factor_slope": 0.886,
+      "grammar_wire": 1588,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": null
+    },
+    "random-noise": {
+      "entropy": 7.9869,
+      "cond_entropy": 13.7545,
+      "factor_curve": [
+        256,
+        14439,
+        16374,
+        16381,
+        16380,
+        16379,
+        16378,
+        16377,
+        16376,
+        16375,
+        16374,
+        16373,
+        16372,
+        16371,
+        16370,
+        16369
+      ],
+      "factor_slope": -0.001,
+      "grammar_wire": 34439,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": null
+    },
+    "rs-ho": {
+      "entropy": 0.9987,
+      "cond_entropy": 1.9973,
+      "factor_curve": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        232,
+        353,
+        497,
+        633,
+        760,
+        874,
+        980,
+        1066,
+        1150
+      ],
+      "factor_slope": 3.22,
+      "grammar_wire": 450,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 36
+    },
+    "rs-view": {
+      "entropy": 0.9972,
+      "cond_entropy": 1.9944,
+      "factor_curve": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        120,
+        189,
+        281,
+        384,
+        509,
+        649,
+        782,
+        920,
+        1068,
+        1173
+      ],
+      "factor_slope": 3.176,
+      "grammar_wire": 246,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 36
+    },
+    "shuf-chair": {
+      "entropy": 1.5806,
+      "cond_entropy": 3.0357,
+      "factor_curve": [
+        3,
+        9,
+        24,
+        59,
+        103,
+        192,
+        307,
+        450,
+        587,
+        778,
+        1002,
+        1241,
+        1481,
+        1716,
+        1951,
+        2173
+      ],
+      "factor_slope": 2.645,
+      "grammar_wire": 4244,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": null
+    },
+    "shuf-r": {
+      "entropy": 1.0,
+      "cond_entropy": 1.9174,
+      "factor_curve": [
+        2,
+        4,
+        6,
+        10,
+        12,
+        16,
+        20,
+        22,
+        24,
+        28,
+        32,
+        36,
+        40,
+        42,
+        44,
+        46
+      ],
+      "factor_slope": 1.145,
+      "grammar_wire": 331,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": null
+    },
+    "text": {
+      "entropy": 6.0665,
+      "cond_entropy": 10.5459,
+      "factor_curve": [
+        150,
+        3843,
+        10704,
+        15181,
+        15928,
+        16004,
+        16010,
+        16012,
+        16014,
+        16016,
+        16018,
+        16020,
+        16022,
+        16024,
+        16026,
+        16028
+      ],
+      "factor_slope": 0.022,
+      "grammar_wire": 26493,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": null
+    },
+    "thue-morse": {
+      "entropy": 1.0,
+      "cond_entropy": 1.9183,
+      "factor_curve": [
+        2,
+        4,
+        6,
+        10,
+        12,
+        16,
+        20,
+        22,
+        24,
+        28,
+        32,
+        36,
+        40,
+        42,
+        44,
+        46
+      ],
+      "factor_slope": 1.145,
+      "grammar_wire": 67,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 29
+    },
+    "tm1d-view": {
+      "entropy": 1.0,
+      "cond_entropy": 1.9183,
+      "factor_curve": [
+        2,
+        4,
+        6,
+        10,
+        14,
+        22,
+        28,
+        38,
+        48,
+        60,
+        72,
+        86,
+        100,
+        112,
+        124,
+        142
+      ],
+      "factor_slope": 1.958,
+      "grammar_wire": 132,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 28
+    },
+    "tm2d": {
+      "entropy": 1.0,
+      "cond_entropy": 1.9183,
+      "factor_curve": [
+        2,
+        4,
+        6,
+        10,
+        12,
+        16,
+        20,
+        22,
+        24,
+        28,
+        32,
+        36,
+        40,
+        42,
+        44,
+        46
+      ],
+      "factor_slope": 1.145,
+      "grammar_wire": 69,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 29
+    },
+    "tm2d-ph": {
+      "entropy": 1.0,
+      "cond_entropy": 1.9235,
+      "factor_curve": [
+        2,
+        4,
+        8,
+        14,
+        20,
+        26,
+        32,
+        36,
+        40,
+        46,
+        52,
+        58,
+        64,
+        68,
+        72,
+        76
+      ],
+      "factor_slope": 1.195,
+      "grammar_wire": 175,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 32
+    },
+    "tm2dxp05": {
+      "entropy": 1.0559,
+      "cond_entropy": 2.029,
+      "factor_curve": [
+        12,
+        44,
+        95,
+        167,
+        235,
+        309,
+        389,
+        457,
+        532,
+        608,
+        684,
+        765,
+        848,
+        922,
+        997,
+        1073
+      ],
+      "factor_slope": 1.326,
+      "grammar_wire": 882,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 316
+    },
+    "tm2dxp2": {
+      "entropy": 1.187,
+      "cond_entropy": 2.2889,
+      "factor_curve": [
+        12,
+        55,
+        121,
+        252,
+        378,
+        578,
+        814,
+        1012,
+        1226,
+        1479,
+        1755,
+        2051,
+        2364,
+        2637,
+        2914,
+        3196
+      ],
+      "factor_slope": 1.837,
+      "grammar_wire": 1916,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 1040
+    },
+    "tm2dxp8": {
+      "entropy": 1.5874,
+      "cond_entropy": 3.0869,
+      "factor_curve": [
+        12,
+        109,
+        329,
+        713,
+        1153,
+        1726,
+        2390,
+        3027,
+        3706,
+        4485,
+        5292,
+        6097,
+        6913,
+        7628,
+        8321,
+        8987
+      ],
+      "factor_slope": 1.821,
+      "grammar_wire": 4366,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 3797
+    },
+    "tmoxp05": {
+      "entropy": 1.0501,
+      "cond_entropy": 2.018,
+      "factor_curve": [
+        10,
+        37,
+        83,
+        148,
+        215,
+        289,
+        371,
+        447,
+        525,
+        601,
+        679,
+        760,
+        843,
+        917,
+        992,
+        1068
+      ],
+      "factor_slope": 1.408,
+      "grammar_wire": 872,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 311
+    },
+    "tmoxp2": {
+      "entropy": 1.1648,
+      "cond_entropy": 2.2475,
+      "factor_curve": [
+        10,
+        43,
+        103,
+        219,
+        344,
+        540,
+        772,
+        981,
+        1199,
+        1453,
+        1735,
+        2033,
+        2348,
+        2627,
+        2907,
+        3189
+      ],
+      "factor_slope": 1.929,
+      "grammar_wire": 1902,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 1027
+    },
+    "tmoxp8": {
+      "entropy": 1.5163,
+      "cond_entropy": 2.9531,
+      "factor_curve": [
+        10,
+        80,
+        272,
+        612,
+        1052,
+        1630,
+        2297,
+        2966,
+        3652,
+        4431,
+        5242,
+        6057,
+        6877,
+        7608,
+        8308,
+        8975
+      ],
+      "factor_slope": 1.914,
+      "grammar_wire": 4339,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 3753
+    },
+    "tropical-maximum": {
+      "entropy": 3.3969,
+      "cond_entropy": 3.8945,
+      "factor_curve": [
+        52,
+        168,
+        336,
+        522,
+        697,
+        869,
+        1040,
+        1192,
+        1340,
+        1490,
+        1634,
+        1774,
+        1910,
+        2043,
+        2172,
+        2298
+      ],
+      "factor_slope": 1.05,
+      "grammar_wire": 2624,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 2,
+        "final_layer": 1
+      },
+      "gen_wire": null
+    },
+    "tropical-minimum": {
+      "entropy": 6.0201,
+      "cond_entropy": 7.0131,
+      "factor_curve": [
+        154,
+        676,
+        1199,
+        1704,
+        2203,
+        2684,
+        3162,
+        3627,
+        4071,
+        4495,
+        4898,
+        5246,
+        5572,
+        5854,
+        6088,
+        6312
+      ],
+      "factor_slope": 0.947,
+      "grammar_wire": 9938,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": null
+    },
+    "u2-a": {
+      "entropy": 1.0,
+      "cond_entropy": 2.0,
+      "factor_curve": [
+        2,
+        4,
+        8,
+        16,
+        30,
+        55,
+        86,
+        120,
+        152,
+        211,
+        274,
+        340,
+        404,
+        467,
+        530,
+        593
+      ],
+      "factor_slope": 2.619,
+      "grammar_wire": 65,
+      "kernel": {
+        "depth": 1,
+        "distinct_sequences": 3,
+        "final_layer": 2
+      },
+      "gen_wire": 28
+    }
+  },
+  "g3_alignment": {},
+  "perxp_regression": {},
+  "scale_test": {
+    "fixture": "chair-256x256",
+    "canon_wire": 34,
+    "med_control": 2103,
+    "lz_control": 3453,
+    "canon_beats_med": true
+  },
+  "reconciliation": {
+    "note": "first execution; no prior run"
+  },
+  "return_words": {
+    "fibonacci": {
+      "return_words_count": 2,
+      "return_words": [
+        "ff",
+        "ff00"
+      ],
+      "detection": {
+        "ok": false
+      }
+    },
+    "fib-strong": {
+      "return_words_count": 3,
+      "return_words": [
+        "ff",
+        "ff00",
+        "ff0000"
+      ],
+      "detection": {
+        "ok": false
+      }
+    },
+    "tm1d-view": {
+      "return_words_count": 3,
+      "return_words": [
+        "00",
+        "00ff",
+        "00ffff"
+      ],
+      "detection": {
+        "ok": false
+      }
+    },
+    "rs-view": {
+      "return_words_count": 5,
+      "return_words": [
+        "40",
+        "4080",
+        "408080",
+        "40808080",
+        "4080808080"
+      ],
+      "detection": {
+        "ok": false
+      }
+    },
+    "pf-view": {
+      "return_words_count": 3,
+      "return_words": [
+        "00",
+        "00ff",
+        "00ffff"
+      ],
+      "detection": {
+        "ok": false
+      }
+    },
+    "nu-a": {
+      "return_words_count": 3,
+      "return_words": [
+        "00",
+        "00ff",
+        "00ffff"
+      ],
+      "detection": {
+        "ok": false
+      }
+    }
+  },
+  "blind": {
+    "amb": {
+      "discovered": false
+    },
+    "camera": {
+      "discovered": false
+    },
+    "chair": {
+      "kind": "sub2d",
+      "wire": 34,
+      "anchor": [
+        0,
+        0
+      ],
+      "evidence": "DISCOVERED-GENERATOR"
+    },
+    "chair-jit": {
+      "discovered": false
+    },
+    "chairxp05": {
+      "discovered": false
+    },
+    "chairxp2": {
+      "discovered": false
+    },
+    "chairxp8": {
+      "discovered": false
+    },
+    "coins": {
+      "discovered": false
+    },
+    "constant": {
+      "kind": "auto",
+      "wire": 17,
+      "evidence": "DISCOVERED-GENERATOR",
+      "payload": "030201c0c0c0c0"
+    },
+    "dust-ho": {
+      "kind": "auto",
+      "wire": 18,
+      "evidence": "DISCOVERED-GENERATOR",
+      "payload": "0303000100ff"
+    },
+    "dust3": {
+      "kind": "auto",
+      "wire": 18,
+      "evidence": "DISCOVERED-GENERATOR",
+      "payload": "0303000200ff"
+    },
+    "fib-strong": {
+      "kind": "sub1d",
+      "wire": 27,
+      "view": [
+        2,
+        1,
+        0
+      ],
+      "iters": 14,
+      "evidence": "DISCOVERED-GENERATOR"
+    },
+    "fibonacci": {
+      "kind": "sub1d",
+      "wire": 27,
+      "view": [
+        1,
+        2,
+        0
+      ],
+      "iters": 14,
+      "evidence": "DISCOVERED-GENERATOR"
+    },
+    "grass": {
+      "discovered": false
+    },
+    "lcgrand": {
+      "discovered": false
+    },
+    "mix": {
+      "discovered": false
+    },
+    "moon": {
+      "discovered": false
+    },
+    "nu-a": {
+      "discovered": false
+    },
+    "page": {
+      "discovered": false
+    },
+    "peano3": {
+      "kind": "auto",
+      "wire": 24,
+      "evidence": "DISCOVERED-GENERATOR",
+      "payload": "030301005fbf1f7fdf3f9fff"
+    },
+    "periodic": {
+      "discovered": false
+    },
+    "perxp05": {
+      "discovered": false
+    },
+    "perxp2": {
+      "discovered": false
+    },
+    "perxp8": {
+      "discovered": false
+    },
+    "pf-ho": {
+      "discovered": false
+    },
+    "pf-view": {
+      "discovered": false
+    },
+    "plane": {
+      "discovered": false
+    },
+    "random-noise": {
+      "discovered": false
+    },
+    "rs-ho": {
+      "discovered": false
+    },
+    "rs-view": {
+      "discovered": false
+    },
+    "shuf-chair": {
+      "discovered": false
+    },
+    "shuf-r": {
+      "discovered": false
+    },
+    "text": {
+      "discovered": false
+    },
+    "thue-morse": {
+      "kind": "sub2d",
+      "wire": 29,
+      "anchor": [
+        0,
+        0
+      ],
+      "evidence": "DISCOVERED-GENERATOR"
+    },
+    "tm1d-view": {
+      "discovered": false
+    },
+    "tm2d": {
+      "kind": "sub2d",
+      "wire": 29,
+      "anchor": [
+        0,
+        0
+      ],
+      "evidence": "DISCOVERED-GENERATOR"
+    },
+    "tm2d-ph": {
+      "discovered": false
+    },
+    "tm2dxp05": {
+      "discovered": false
+    },
+    "tm2dxp2": {
+      "discovered": false
+    },
+    "tm2dxp8": {
+      "discovered": false
+    },
+    "tmoxp05": {
+      "discovered": false
+    },
+    "tmoxp2": {
+      "discovered": false
+    },
+    "tmoxp8": {
+      "discovered": false
+    },
+    "tropical-maximum": {
+      "discovered": false
+    },
+    "tropical-minimum": {
+      "discovered": false
+    },
+    "u2-a": {
+      "kind": "sub2d",
+      "wire": 28,
+      "anchor": [
+        0,
+        0
+      ],
+      "evidence": "DISCOVERED-GENERATOR"
+    }
+  },
+  "equivalence": {
+    "pair": "u2-a vs u2-b",
+    "relabel_grid_equal": false,
+    "verdict": "DISTINCT",
+    "machine_checked": true
+  },
+  "extrapolation": {
+    "fibonacci": {
+      "discovered_half": true,
+      "continuation_exact": true,
+      "iters": 14,
+      "byte_accuracy_right": 100.0
+    },
+    "fib-strong": {
+      "discovered_half": true,
+      "continuation_exact": true,
+      "iters": 14,
+      "byte_accuracy_right": 100.0
+    },
+    "tm1d-view": {
+      "discovered_half": false,
+      "continuation_exact": false,
+      "byte_accuracy_right": null
+    },
+    "nu-a": {
+      "discovered_half": false,
+      "continuation_exact": false,
+      "byte_accuracy_right": null
+    }
+  },
+  "local": {
+    "tm2d": {
+      "tiles": 64,
+      "discovered": 0,
+      "fraction": 0.0,
+      "distinct_tile_rules": 0
+    },
+    "chair": {
+      "tiles": 64,
+      "discovered": 0,
+      "fraction": 0.0,
+      "distinct_tile_rules": 0
+    },
+    "fibonacci": {
+      "tiles": 64,
+      "discovered": 0,
+      "fraction": 0.0,
+      "distinct_tile_rules": 0
+    },
+    "mix": {
+      "tiles": 64,
+      "discovered": 0,
+      "fraction": 0.0,
+      "distinct_tile_rules": 0
+    },
+    "amb": {
+      "tiles": 64,
+      "discovered": 0,
+      "fraction": 0.0,
+      "distinct_tile_rules": 0
+    },
+    "lcgrand": {
+      "tiles": 64,
+      "discovered": 0,
+      "fraction": 0.0,
+      "distinct_tile_rules": 0
+    }
+  },
+  "mix_wire": 15826,
+  "controls": {
+    "shuf-r": {
+      "discovered_exact": false,
+      "note": ""
+    },
+    "lcgrand": {
+      "discovered_exact": false,
+      "note": ""
+    },
+    "shuf-chair": {
+      "discovered_exact": false,
+      "note": ""
+    },
+    "amb": {
+      "discovered_exact": false,
+      "note": "exception-route may re-derive with salt for amb \u2014 reported, not counted"
+    }
+  },
+  "qualification": {
+    "u2-b": {
+      "discovered": true,
+      "kind": "sub2d",
+      "wire": 27
+    },
+    "u2-c": {
+      "discovered": false
+    },
+    "nu-b": {
+      "discovered": true,
+      "kind": "sub1d",
+      "wire": 27
+    },
+    "num5": {
+      "discovered": true,
+      "kind": "auto",
+      "wire": 41,
+      "payload": "03050100ff1837c9ff2e2ed60818d65166843708661a93c9778493ff"
+    },
+    "sada-q": {
+      "discovered": false
+    },
+    "shuf-r": {
+      "discovered": false
+    },
+    "lcgrand": {
+      "discovered": false
+    },
+    "amb": {
+      "discovered": false
+    }
+  },
+  "gates": {
+    "G1_census": {
+      "fixtures": 46,
+      "definitions": 5,
+      "pass": true
+    },
+    "G2_return_words": {
+      "one_d": [
+        "fibonacci",
+        "fib-strong",
+        "tm1d-view",
+        "rs-view",
+        "pf-view",
+        "nu-a"
+      ],
+      "results": {
+        "fibonacci": {
+          "return_words_count": 2,
+          "return_words": [
+            "ff",
+            "ff00"
+          ],
+          "detection": {
+            "ok": false
+          }
+        },
+        "fib-strong": {
+          "return_words_count": 3,
+          "return_words": [
+            "ff",
+            "ff00",
+            "ff0000"
+          ],
+          "detection": {
+            "ok": false
+          }
+        },
+        "tm1d-view": {
+          "return_words_count": 3,
+          "return_words": [
+            "00",
+            "00ff",
+            "00ffff"
+          ],
+          "detection": {
+            "ok": false
+          }
+        },
+        "rs-view": {
+          "return_words_count": 5,
+          "return_words": [
+            "40",
+            "4080",
+            "408080",
+            "40808080",
+            "4080808080"
+          ],
+          "detection": {
+            "ok": false
+          }
+        },
+        "pf-view": {
+          "return_words_count": 3,
+          "return_words": [
+            "00",
+            "00ff",
+            "00ffff"
+          ],
+          "detection": {
+            "ok": false
+          }
+        },
+        "nu-a": {
+          "return_words_count": 3,
+          "return_words": [
+            "00",
+            "00ff",
+            "00ffff"
+          ],
+          "detection": {
+            "ok": false
+          }
+        }
+      },
+      "pass": false
+    },
+    "G3_blind_uniform": {
+      "pass": false
+    },
+    "G3_blind_nonuniform": {
+      "pass": false
+    },
+    "G3_blind_sadic": {
+      "pass": false
+    },
+    "G4_numeration": {
+      "dust3": {
+        "kind": "auto",
+        "wire": 18,
+        "evidence": "DISCOVERED-GENERATOR",
+        "payload": "0303000200ff"
+      },
+      "num4": null,
+      "qual_num5": {
+        "discovered": true,
+        "kind": "auto",
+        "wire": 41,
+        "payload": "03050100ff1837c9ff2e2ed60818d65166843708661a93c9778493ff"
+      },
+      "pass": true
+    },
+    "G5_recognizability": {
+      "anchors": {
+        "chair": [
+          0,
+          0
+        ],
+        "thue-morse": [
+          0,
+          0
+        ],
+        "tm2d": [
+          0,
+          0
+        ],
+        "u2-a": [
+          0,
+          0
+        ]
+      },
+      "pass": true
+    },
+    "G6_automaton_correlation": {
+      "rho": 0.432,
+      "n": 30,
+      "pass": false
+    },
+    "G7_algebraic": {
+      "pair": "u2-a vs u2-b",
+      "relabel_grid_equal": false,
+      "verdict": "DISTINCT",
+      "machine_checked": true
+    },
+    "G8_extrapolation": {
+      "results": {
+        "fibonacci": {
+          "discovered_half": true,
+          "continuation_exact": true,
+          "iters": 14,
+          "byte_accuracy_right": 100.0
+        },
+        "fib-strong": {
+          "discovered_half": true,
+          "continuation_exact": true,
+          "iters": 14,
+          "byte_accuracy_right": 100.0
+        },
+        "tm1d-view": {
+          "discovered_half": false,
+          "continuation_exact": false,
+          "byte_accuracy_right": null
+        },
+        "nu-a": {
+          "discovered_half": false,
+          "continuation_exact": false,
+          "byte_accuracy_right": null
+        }
+      },
+      "exact_rate": 50.0,
+      "pass": false
+    },
+    "G9_local_mixed": {
+      "census": {
+        "tm2d": {
+          "tiles": 64,
+          "discovered": 0,
+          "fraction": 0.0,
+          "distinct_tile_rules": 0
+        },
+        "chair": {
+          "tiles": 64,
+          "discovered": 0,
+          "fraction": 0.0,
+          "distinct_tile_rules": 0
+        },
+        "fibonacci": {
+          "tiles": 64,
+          "discovered": 0,
+          "fraction": 0.0,
+          "distinct_tile_rules": 0
+        },
+        "mix": {
+          "tiles": 64,
+          "discovered": 0,
+          "fraction": 0.0,
+          "distinct_tile_rules": 0
+        },
+        "amb": {
+          "tiles": 64,
+          "discovered": 0,
+          "fraction": 0.0,
+          "distinct_tile_rules": 0
+        },
+        "lcgrand": {
+          "tiles": 64,
+          "discovered": 0,
+          "fraction": 0.0,
+          "distinct_tile_rules": 0
+        }
+      },
+      "mix_wire": 15826,
+      "pass": false
+    },
+    "G10_false_discovery": {
+      "controls": {
+        "shuf-r": {
+          "discovered_exact": false,
+          "note": ""
+        },
+        "lcgrand": {
+          "discovered_exact": false,
+          "note": ""
+        },
+        "shuf-chair": {
+          "discovered_exact": false,
+          "note": ""
+        },
+        "amb": {
+          "discovered_exact": false,
+          "note": "exception-route may re-derive with salt for amb \u2014 reported, not counted"
+        }
+      },
+      "pass": true
+    },
+    "G11_qualification": {
+      "results": {
+        "u2-b": {
+          "discovered": true,
+          "kind": "sub2d",
+          "wire": 27
+        },
+        "u2-c": {
+          "discovered": false
+        },
+        "nu-b": {
+          "discovered": true,
+          "kind": "sub1d",
+          "wire": 27
+        },
+        "num5": {
+          "discovered": true,
+          "kind": "auto",
+          "wire": 41,
+          "payload": "03050100ff1837c9ff2e2ed60818d65166843708661a93c9778493ff"
+        },
+        "sada-q": {
+          "discovered": false
+        },
+        "shuf-r": {
+          "discovered": false
+        },
+        "lcgrand": {
+          "discovered": false
+        },
+        "amb": {
+          "discovered": false
+        }
+      },
+      "pass": true
+    }
+  },
+  "reconstruction": {},
+  "rs_verified_palette": {
+    "0": 64,
+    "1": 64,
+    "2": 128,
+    "3": 128
+  }
+}
