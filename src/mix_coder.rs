@@ -5645,3 +5645,167 @@ mod mnf_hp8_e {
         let _ = (ns_prod, ns_fused, BACKEND_MIX);
     }
 }
+
+// ==== MNF17-P2: conditional-deficit audit context mirror ====
+// Env-gated dump of the PRODUCTION mix context the model sees at every
+// coded byte: the byte-context key and the backend-7 lane-child context.
+// Exactness mirror for the Python audit (research/p2ab/deficit_audit.py;
+// protocol: docs/mnf17-p2ab-entry-protocol.md — agreement must be 1.0).
+//
+//   MNF_P2AB_OUT=<dir> [MNF_P2AB_FILES=<comma-separated png paths>]
+//
+#[cfg(test)]
+mod mnf17_p2ab {
+    use super::{mix_ctx_key, LaneWalk, MixParams};
+    use crate::mnf6::{Coder, ProbeCache, FLAG_PLANAR, PROBE_CACHE_BUDGET_BYTES};
+    use crate::mnf8::{
+        assemble_mnf8, backend_compress, build_record_stream, channel_diff_relabel,
+        encode_mnf8_metrics, PredKind, Profile, BACKEND_MIX, BACKEND_MIX5, BACKEND_MIX6,
+        BACKEND_MIX7, BACKEND_ZLIB, FLAG_PRED_LEFT, FLAG_PRED_MED, FLAG_PRED_PLANE, FLAG_TOKENS,
+    };
+    use std::io::Write;
+
+    #[test]
+    #[ignore]
+    fn p2ab_ctx_dump() {
+        let out_dir =
+            std::env::var("MNF_P2AB_OUT").unwrap_or_else(|_| "research/results/p2ab".to_string());
+        std::fs::create_dir_all(&out_dir).expect("p2ab out dir");
+        let files: Vec<String> = match std::env::var("MNF_P2AB_FILES") {
+            Ok(list) => list.split(',').map(|p| p.trim().to_string()).collect(),
+            Err(_) => vec![
+                "testdata/screenshot_640x400.png".into(),
+                "testdata/photos/forest_224x160_s900002.png".into(),
+                "testdata/solid_256x256.png".into(),
+            ],
+        };
+        for f in &files {
+            let img = image::open(f).expect("p2ab png").to_rgb8();
+            let (w, h) = (img.width(), img.height());
+            let dims = crate::codec::Dims {
+                width: w,
+                height: h,
+            };
+            let pixels = img.into_raw();
+            let (res, _pm) = encode_mnf8_metrics(&pixels, dims, true, Profile::Maximum);
+            let (pick_payload, _, pick_backend) = &res;
+            let pick_be = *pick_backend;
+            let flags = u32::from_le_bytes(pick_payload[24..28].try_into().expect("flags"));
+            let be_field = u32::from_le_bytes(pick_payload[28..32].try_into().expect("backend"));
+            assert_eq!(be_field, pick_be, "pick header backend {f}");
+            if flags & FLAG_TOKENS != 0 {
+                println!("p2ab {f}: token-picked wire, no record grammar, skipped");
+                continue;
+            }
+            let kind = if flags & FLAG_PRED_MED != 0 {
+                PredKind::Med
+            } else if flags & FLAG_PRED_PLANE != 0 {
+                PredKind::Plane
+            } else if flags & FLAG_PRED_LEFT != 0 {
+                PredKind::Left
+            } else {
+                PredKind::None
+            };
+            let planar = flags & FLAG_PLANAR != 0;
+            let reference = (flags >> 6) & 3;
+            let pick_coder = match pick_be {
+                BACKEND_ZLIB => Coder::Zlib,
+                _ => Coder::Zstd(19),
+            };
+            let cache = ProbeCache::new(PROBE_CACHE_BUDGET_BYTES);
+            let (mut raw, st) = build_record_stream(
+                &pixels,
+                dims,
+                true,
+                true,
+                planar,
+                kind == PredKind::Med,
+                kind,
+                &pick_coder,
+                &cache,
+            )
+            .expect("p2ab build");
+            if reference != 0 {
+                raw = channel_diff_relabel(
+                    &raw,
+                    planar,
+                    false,
+                    dims.width,
+                    dims.height,
+                    reference as u8,
+                );
+            }
+            let geom = super::Geom {
+                width: dims.width,
+                height: dims.height,
+                tile_count: st.modes.len() as u32,
+                planar,
+            };
+            let payload = backend_compress(pick_be, &raw, Some(geom)).expect("p2ab encode");
+            let recon = assemble_mnf8(&payload, dims, geom.tile_count, flags, pick_be)
+                .map(|a| a == *pick_payload)
+                .unwrap_or(false);
+            assert!(recon, "pick reconstruction failed for {f}");
+            // The census replay's params (ledger replay_params): the pick's
+            // own mix backend, else the backend-7 statistical-family control.
+            let params = match pick_be {
+                BACKEND_MIX => MixParams::BACKEND4,
+                BACKEND_MIX5 => MixParams::BACKEND5,
+                BACKEND_MIX6 => MixParams::BACKEND6,
+                BACKEND_MIX7 => MixParams::BACKEND7,
+                _ => MixParams::BACKEND7,
+            };
+            let stem = f
+                .split('/')
+                .next_back()
+                .unwrap_or(f)
+                .trim_end_matches(".png")
+                .to_string();
+            let mut walk =
+                LaneWalk::new(dims.width, dims.height, geom.tile_count, planar).expect("p2ab walk");
+            let gzip = std::fs::File::create(format!("{out_dir}/{stem}-ctx.csv.gz"))
+                .expect("p2ab out file");
+            let mut gz = flate2::write::GzEncoder::new(gzip, flate2::Compression::fast());
+            gz.write_all(b"pos,y,cls,bctx,ctx\n").expect("p2ab header");
+            let mut prev = 0u8;
+            let mut prev2 = 0u8;
+            let mut prev3 = 0u8;
+            let mut rows = 0usize;
+            let mut dead = false;
+            let mut walk_done = false;
+            for (pos, &b) in raw.iter().enumerate() {
+                let Some(cls) = walk.peek_class() else {
+                    dead = true;
+                    println!("p2ab {f}: class walk ended at {pos}/{len}", len = raw.len());
+                    break;
+                };
+                let base_key = mix_ctx_key(&params, prev, prev2, prev3);
+                let ctx = if params.lane_child && cls == 1 {
+                    base_key + 20
+                } else {
+                    base_key
+                };
+                let row = format!("{pos},{b},{cls},{base_key},{ctx}\n", pos = pos);
+                gz.write_all(row.as_bytes()).expect("p2ab row");
+                rows += 1;
+                if walk.consume(b).is_none() {
+                    dead = true;
+                    println!("p2ab {f}: consume failed at {pos}");
+                    break;
+                }
+                if walk.complete() {
+                    walk_done = true;
+                }
+                prev3 = std::mem::replace(&mut prev2, prev);
+                prev = b;
+            }
+            gz.finish().expect("p2ab gz finish");
+            println!(
+                "p2ab {f}: be{pick_be} {len} rows {rows} walk {walk_done} dead {dead}",
+                len = raw.len(),
+            );
+            assert!(!dead, "p2ab incomplete dump {f}");
+        }
+        println!("p2ab ctx dump -> {out_dir}");
+    }
+}

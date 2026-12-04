@@ -1,4 +1,35 @@
 # Changelog
+## Research — MNF17-P2-A/B conditional-deficit audit: firing surface EMPTY; tensor probability CLOSED for measured scope (2026-12-04, research only; production HOLD)
+
+- Protocol pre-registered (docs/mnf17-p2ab-entry-protocol.md) BEFORE the
+  audit: folded MNF-TG dispositions (TG1 closed by the dimensional-fold
+  record; TG2/TG3 gated by the subspace record; TG4/TG5 entry-gated here;
+  TG6 deferred) and the discovery-first entry contract; MNF-LTCB recorded
+  as a separate deferred text-portability track (image negatives do not
+  transfer).
+- Context mirror (docs/mnf17-p2ab-audit-record.md): Python recomputation of
+  the production mix context validated against the in-crate production walk
+  (mnf17_p2ab::p2ab_ctx_dump, env-gated #[ignore]) — agreement exactly 1.0
+  over 1,073,524 rows; ledger ideal-bit replay drift 0.000 bits over all 29
+  audited files; mix P0 anchor 561,477.0 B / 2,653,682 coded bytes.
+- Conditional-deficit audit (prequential, oracle-separated, mutually
+  exclusive attribution) over the pre-registered families — backend-7 class
+  composition, lane-child interactions, within-class transition sharing:
+  best causal NET pool +373.99 B (class-run position shared corrector,
+  λ=0.05) = 0.067% of the anchor, under the 1,000 B pre-registered entry
+  floor; every other family/λ net NEGATIVE on the production population;
+  the zero-information control corrector reproduces the phantom-gain
+  signature (positive-only grows with λ while net collapses). Production's
+  40-table class partition measured locally optimal among the audited
+  regroupings.
+- Verdict per the pre-registered closure rule: the tensor probability
+  hypothesis is CLOSED for the measured production scope; no
+  tensor-factorized arm is authorized; no mathematical family expansion.
+  Oracle-vs-prequential gap demonstrated at partition scale (O_ctx_flat
+  +9.6 kB in-sample surplus → −2.6 to −27 kB prequential). P2-C/P2-D are
+  the next eligible rungs. No new experiments in this entry beyond the
+  audit itself; no production change.
+
 ## Research — MNF-HP8-I/R dispositions: CLOSED (NOT MET) (2026-11-19, research only; production HOLD)
 
 HP8-I (incremental representation) and HP8-R (redundant mathematical
