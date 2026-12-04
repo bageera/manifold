@@ -1,4 +1,29 @@
 # Changelog
+## Research — MNF-LTCB-1 closed: KT at order-1 qualified and held-out-confirmed; order-2 family measured out at text scale (2026-12-04, isolated track; production HOLD)
+
+- LTCB-0 closure accepted (c25f4cf / 4faa268); engine portability
+  recorded POSITIVE. LTCB-1 executed under its pre-registered protocol
+  (docs/mnf-ltcb-1-protocol.md) and CLOSED on measured evidence.
+- Census (LTCB-1-0): order-1 occupancy 23–50% of the 256 context
+  slots; order-2 ≤ 4.2% of 65,536 even at 128 KB; every fresh context
+  costs EXACTLY 8 bits under the +1 grid (by construction); prior
+  mass decays αK/(Σ+αK) — KT holds 0.28 of the grid where LAP still
+  holds 0.44 (README o1, Σ≈331).
+- Arms (closed-form, exact, causal, all identity-gated): dev winner =
+  plain KT at order-1 (654,105 bits; LAP-o1 680,140); the H8/H32
+  mixtures beat LAP but not plain KT; no order-2 arm beats the best
+  order-1 arm (census sparsity explains it). FROZEN selection KT-o1;
+  held-out (CPython stdlib fixtures, committed, never consulted
+  before freezing): 3.865/3.234/3.963 b/sym vs LAP-o0
+  4.550/4.272/4.480 — −11.5%…−24.3% on every file (held-out
+  improvement PASS).
+- External references (never attribution): gzip/zstd/xz 2.05–5.58
+  b/sym. All gates PASS (identity, accounting, exclusivity,
+  held-out, resources). Empirical entropy not treated as an
+  achievable bound. Higher orders and enwik8 remain UNAUTHORIZED; no
+  production/wire/release changes; image closures and P3's gate
+  untouched. Artifacts research/results/ltcb1/ (gitignored).
+
 ## Research — MNF-LTCB-0 closed: exact entropy-engine idiom measured portable to text; empirical-vs-prequential divergence quantified (2026-12-04, isolated track; production HOLD)
 
 - MNF17-P3 closure accepted (e6191c2 / 9e3e6a3); the 65.348%↔41.5%
