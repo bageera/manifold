@@ -181,9 +181,38 @@ machine-checked PASS · G8 extrapolation: fibonacci/fib-strong COMPLETE exact
 continuation 100% right-half; class rate 50% NOT MET (80% bar) · G9 local
 census instrumentation-defective (seed bug disclosed), mixed naive selector
 NEGATIVE (15,826 B) · G10 false-discovery PASS (0 accepted) · G11
-qualification 3/5 PASS. Evidence classes KNOWN/DISCOVERED/EQUIVALENT/
-FINITE-RECONSTRUCTION separated; no K-complexity claims. Artifacts:
-research/xm2/ (protocol 0eaf0ef, probe, results, record, manifest).
+qualification 3/5 PASS. 
+
+### MNF-XM-2 FINAL CLOSURE (accepted 2026-12-04; CLOSED MIXED at GH a1829f9 / GL 82b97cb)
+
+Four-way classification adopted permanently in this ledger — MEASURED
+NEGATIVE / INSTRUMENTATION-LIMITED / NOT MET / UNRESOLVED (coexistent per
+gate):
+
+- Measured negative: automaton-correlation (ρ = 0.432 < 0.6, n = 30);
+  mixed-selector economics (15,826 B naive selector).
+- Instrumentation-limited: G3 gate enumeration (qual keyed through dev
+  dict; corrected enumeration 4/6 kept SEPARATE — no retroactive PASS on
+  the five-fixture criterion); G8 extrapolation coverage (fixtures not
+  discovered in the half-restricted search; the two COMPLETE exact
+  continuation witnesses — fibonacci, fib-strong at 100% unseen half —
+  stand as the strongest scientific finding); G9 local tile census
+  (hardcoded seed).
+- Positives preserved: base-5 numeration route-only discovery (41 B,
+  byte-exact) = representation-choice determines discoverability;
+  recognizability census; algebraic DISTINCT on the pinned pair;
+  false-discovery resistance (0 accepted); qualification 3/5.
+- Five-part complexity framework adopted as standing vocabulary: observable
+  / generative / discovery complexity, identifiability, and
+  REPRESENTATIONAL DEPENDENCE under K_{R,B}(X) = min L(G) — a bounded
+  comparison framework, explicitly not unrestricted Kolmogorov complexity.
+- Priority order 1-8 recorded (generalized numeration systems first;
+  instrumentation repair before family expansion for return-word, blind
+  discovery, local discovery revisits); literature interests, NOT an XM-3.
+- Coherent external chain: XM-0 → XM-1 → XM-2 ("the mathematical
+  representation affects discoverability; some discovered rules predict
+  unseen observations exactly"). Preserved: production HOLD, v1.17.2 wire,
+  P3 gate, LTCB closure, all prior dispositions; no successor gauntlet.
 
 - **A — Evidence-driven compression** (ACTIVE, image-focused
   Manifold development): further codec work only under separate

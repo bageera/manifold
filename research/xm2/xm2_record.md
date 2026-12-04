@@ -78,3 +78,69 @@ authorization or successor gauntlet. Per the XM-2 authorization: CLOSED on
 measured evidence — mixed verdict, with the substitution family re-confirmed
 blind and the false-discovery resistance established; failed/instrumented
 rungs closed without family expansion.
+
+## 11. FINAL closure (2026-12-04, accepted as reported at GH a1829f9 / GL 82b97cb) — CLOSED MIXED
+
+Accepted verdicts with the four-way classification (MEASURED NEGATIVE /
+INSTRUMENTATION-LIMITED / NOT MET / UNRESOLVED) — classifications can
+coexist; a gate can be NOT MET while its hypothesis remains unresolved:
+
+| Investigation | Verdict | Classification |
+| --- | --- | --- |
+| Complexity census | PASS | — |
+| Return-word analysis | NOT MET as coded | Signature finding POSITIVE; conversion INSTRUMENTATION-LIMITED; discovery-mechanism status UNRESOLVED |
+| Blind generator discovery | NOT MET as coded | Positive discoveries preserved; gate enumeration INSTRUMENTATION-LIMITED |
+| Alternative numeration | PASS | Base-5 table route = the strongest NEW mechanism witness (41 B, byte-exact, route-only) |
+| Recognizability | PASS | Within tested candidate families |
+| Automaton correlation | NOT MET | MEASURED NEGATIVE (ρ = 0.432 < 0.6, n = 30; informative negative — automaton states do not predict generative cost) |
+| Algebraic equivalence | PASS | Pinned generators DISTINCT under the tested relation |
+| Generative extrapolation | NOT MET | COMPLETE exact continuation witnessed on fibonacci/fib-strong (100% unseen half, 50% class coverage — instrument-limited coverage NOT silently excluded) |
+| Local symbolic dynamics | NOT MET | INSTRUMENTATION-LIMITED (hardcoded tile seed) |
+| Mixed symbolic systems | MEASURED NEGATIVE (tested selector does not earn its cost: 15,826 B) | Selector closed; the broader question unresolved |
+| False discovery / qualification | PASS / PASS 3/5 | — |
+
+Corrected-enumeration discipline (preserved, per the acceptance): the
+corrected G3 enumeration (4/6) REMAINS SEPARATE from the original gate —
+the original NOT MET disposition is not retroactively converted; the
+corrected denominator (6) differs from the pre-registered five-fixture
+criterion and is reported as bookkeeping evidence only.
+
+Accepted highlights:
+- Base-5 discovered representation 41 B, byte-exact, base-5-only route →
+  experimental support that the choice of mathematical coordinate
+  representation can determine whether a generating structure is
+  discoverable (generalized-numeration hypothesis; does NOT reopen the
+  dimensional-folding negatives — different mechanism).
+- Exact generative continuation on two witnesses: prediction of unseen
+  observations (stronger than compact reconstruction of observed data) —
+  with the 50% class rate held against the pre-registered bar.
+- Informative automaton negative: supports maintaining separate complexity
+  measures; the five-part framework (observable / generative /
+  discovery complexity, identifiability, representational dependence with
+  the bounded K_{R,B}(X) = min L(G) formulation) is adopted as the standing
+  vocabulary — explicitly a bounded, practical comparison framework, NOT
+  unrestricted Kolmogorov complexity.
+- Return-word status separated into four question rows (signature detection
+  positive; candidate identification diagnostic; exact reconstruction and
+  serialized-advantage not established) — insufficient evidence to reject
+  return-word mathematics as a discovery mechanism.
+
+Research priorities after XM-2 (accepted order; literature interests, NOT
+an authorized XM-3): 1 generalized numeration systems, 2 symbolic dynamics,
+3 return-word theory, 4 automata over numeration systems, 5 algebraic
+combinatorics on generators, 6 information geometry of representations, 7
+local symbolic dynamics (instrumentation repair first), 8 mixed symbolic
+systems (selector closed).
+
+Consolidated external chain: XM-0 (recursive substitution outperforms fixed
+conventional descriptions on structured fixtures) → XM-1 (nonuniform
+substitutions overcome the tested dyadic-alignment limitation) → XM-2 (the
+mathematical representation affects discoverability; some discovered rules
+predict unseen observations exactly) — a coherent progression toward the
+representational-blind-spot question.
+
+Preserved unchanged: production HOLD, v1.17.2 wire compatibility, P3's
+separate promotion gate, LTCB closure, all prior image-track dispositions.
+No automatic successor gauntlet; any future revisiting of the incomplete
+return-word, blind-discovery or local-discovery mechanisms must explicitly
+separate instrumentation repair from mathematical-family expansion.

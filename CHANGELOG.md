@@ -1,4 +1,26 @@
 # Changelog
+## Research — MNF-XM-2 CLOSED MIXED accepted: instrumentation-vs-mathematics classification adopted; base-5 numeration + exact continuation witnesses preserved; no XM-3 (2026-12-04)
+
+- Final closure records the four-way ledger classification (measured
+  negative / instrumentation-limited / not met / unresolved) and the final
+  verdict table: census, numeration (base-5 41 B route-only witness —
+  representation choice determines discoverability), recognizability,
+  algebraic DISTINCT, false discovery, qualification 3/5 = PASS;
+  return-word conversion, blind-discovery enumeration, extrapolation
+  coverage, local census = instrumentation-limited or not met; automaton
+  correlation ρ = 0.432 and the mix selector (15,826 B) = measured
+  negatives.
+- Corrected G3 enumeration (4/6) kept separate — no retroactive PASS.
+- Extrapolation: two COMPLETE exact-continuation witnesses
+  (fibonacci/fib-strong, 100% unseen half) preserved with the 50% class
+  rate held against the bar; instrument-limited fixtures not excluded.
+- Five-part complexity framework adopted (observable/generative/discovery/
+  identifiability/representational dependence, K_{R,B}(X) = min L(G),
+  bounded — no K-complexity claim).
+- Priority order frozen (generalized numeration first; instrumentation
+  repair precedes family expansion on revisit); no XM-3; production HOLD;
+  closures intact.
+
 ## Research — MNF-XM-2 executed and CLOSED: complexity census + blind-discovery re-qualifications + distinctness/equivalence evidence; mixed verdict with instrumented rungs disclosed (2026-12-04)
 
 - Executed 0eaf0ef's protocol under the authorized gates/budgets: measured
