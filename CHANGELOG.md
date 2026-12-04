@@ -1,4 +1,40 @@
 # Changelog
+## Research — MNF-LTCB-3 closed measured-NEGATIVE: causal selective o2 row allocation does not serialize savings; KT-o1 incumbent stands (2026-12-04, isolated track; production HOLD)
+
+- Ledger frozen (docs/mnf-research-ledger.md): three deficits +
+  subcategories, three frontiers (A evidence-driven, B
+  cross-disciplinary, C exploratory) with uniform MDL/serialized-bytes
+  acceptance. LTCB-3 pre-registered under its own protocol
+  (docs/mnf-ltcb-3-protocol.md) with the economic threshold (<= -0.5%
+  dev wire, held-out hold, control regressions) and selective o2
+  refinement explicitly permitted, zero side-channel triggers.
+- Arms (one walker, triggers as shared-state functions): C0 KT-o1 =
+  83,588 dev wire; C2 gain-triggered 85,916 (+2.79%); C4 budget
+  86,288 (+3.23%); C3 interpolation 88,276 (+5.61%); C1 population
+  89,412 (+6.97%). FROZEN WINNER = C0; held-out skipped per the
+  protocol (winner did not beat the baseline). G-identity byte-asserted
+  on every symbol (encode/decode state-identical; trigger sync
+  asserted); resources and per-arm model bytes reported.
+- Controls: random 64 KiB C0 8.261 vs arms 8.003–8.033 b/sym (arms
+  cheaper on noise = KT node-overhead structure, NOT information;
+  no regression beyond tolerances); constant 0.020–0.023. Mechanisms
+  do not mistake adaptation noise for conditional structure.
+- Falsifying pattern: per-(context, prev2) rows at text scale sit at
+  Sigma 1–7, pricing near-uniform — the LTCB-1 8-bit cold geometry
+  duplicated inside selected parents; C2's warm continuity rows still
+  lose, so the loss is dilution of the o2 partition, not cold start
+  alone. The C5 oracle (LICENSE 5.3345 / CHANGELOG 3.5310 b/sym)
+  remains a hindsight quantity; none of the surplus was causally
+  claimable as wire bytes by row allocation.
+- Disposition: LTCB-3 CLOSED measured-negative for per-pair row
+  allocation at text scale; the refinement opportunity returns to
+  diagnostic-only; shared-parameter allocation across context
+  combinations is a new mechanism needing a new pre-registered
+  protocol; higher orders, dictionaries, transforms, tensors and
+  enwik8 unauthorized; production HOLD. Artifacts
+  research/results/ltcb3/ (gitignored); held-out fixtures committed
+  with SHAs in the record.
+
 ## Research — MNF-LTCB-2 closed POSITIVE: conditional deficit measured and generalizable; LTCB-3 authorized as a design rung (2026-12-04, isolated track; production HOLD)
 
 - LTCB-1 closure accepted (0ca9336 / 4ff1c37); KT-o1 confirmed the
