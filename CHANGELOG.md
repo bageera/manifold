@@ -1,4 +1,31 @@
 # Changelog
+## Research — MNF-XM-0 designated: alternative mathematical representations (tropical / substitution / DEC) measured outside the repo; production untouched (2026-12-04)
+
+- Operator-designated exploratory Python experiment (14 fixtures,
+  128×128 grayscale, zlib-9 common backend, fully charged
+  representations; 98/98 exact reconstruction). Record:
+  docs/mnf-xm-0-record.md. No repo files, production mechanisms or
+  wire formats modified; v1.17.2 remains the published baseline.
+- Dispositions: XM-TG narrow positive (tropical-maximum fixture
+  187 → 153 B, −18.18%; greedy fit misses generating expressions —
+  discovery is harder than encoding; reference 0/6, +15.8%); XM-QS
+  structured positive via quadtree grammar (Constant −44.4%, Periodic
+  −54.9%, Thue–Morse 159 → 39 B = −75.47%; Fibonacci negative 135 →
+  633 B — substitution-rule alignment is the named limitation; GSE/
+  shared-template distinctness not established; reference 0/6); XM-DEC
+  tested mechanism negative (MST removes 49.61% of gradient edges yet
+  loses everywhere — self-introduced redundancy + tree description
+  cost; broader DEC math — Hodge, harmonic reconstruction, cohomology,
+  boundary operators — remains open).
+- Portfolio best-of selection saves only ~0.28%, all synthetic.
+- Follow-up priorities designated (LEVELS 1–2 ONLY, not auto-
+  authorized): substitution-rule discovery, tropical polynomial
+  discovery, discrete harmonic reconstruction, substitution alignment
+  across scales, implicit tropical segmentation, Hodge decomposition.
+  Any codec experiment: separate authorization + explicit distinction
+  from measured mechanisms. Frontier A image development; production
+  HOLD; all closures and the frozen ledger discipline intact.
+
 ## Research — MNF-LTCB study CLOSED (bounded study complete, 2026-12-04; production HOLD)
 
 - LTCB-3 measured-negative closure accepted (fe90c0b / 276161e).

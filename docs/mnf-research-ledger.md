@@ -28,7 +28,7 @@ hypothesis: LTCB-2 did not test it.
 | --- | --- | --- |
 | Bayesian probability estimation | Positive, attribution confirmed | Preserve as control (KT-o1) — study incumbent, no further rung |
 | Context concentration | Positive census | Measured; diagnostic record (LTCB study closed) |
-| Context fragmentation | Observed | Measured mitigation attempts (LTCB-3) | 
+| Context fragmentation | Observed | Measured mitigation attempts (LTCB-3) |
 | Context stability | Positive on tested population | Measured (drift 0.074–0.173); diagnostic record |
 | Dense order-2 conditional information | Positive diagnostic | Diagnostic record only; no further rung |
 | Universal context allocation | Measured negative (LTCB-3) | CLOSED for per-pair rows; shared-parameter = unresolved hypothesis, not an authorized mechanism |
@@ -58,6 +58,26 @@ its distinction from the mechanisms already measured in this study
 confirmed; concentration: measured; context economics: diagnostic).**
 Production HOLD, P3's separate promotion gate and existing wire
 compatibility maintained.
+
+## 2b. XM frontier amendments (2026-12-04: MNF-XM-0 designated)
+
+Operator-designated exploratory experiment (Python, outside the
+repository; record: docs/mnf-xm-0-record.md — production v1.17.2
+untouched):
+
+| Branch | Mechanism tested | Measured disposition | Frontier |
+| --- | --- | --- | --- |
+| Tropical geometry | Global min/max affine envelopes (greedy fit) | Narrow positive (1 synthetic witness, −18.18%); reference 0/6 | B — theory/review, follow-ups ranked |
+| Quasicrystal / substitution | Discovered quadtree grammar (dyadic alignment) | Structured positive (Thue–Morse −75.47%, Periodic −54.9%, Constant −44.4%); Fibonacci negative (alignment limit); reference 0/6 | B — theory/review; distinctness from GSE/shared-template NOT established |
+| Discrete exterior calculus | MST gradient representation | Tested mechanism negative (0/8, 0/6; −49.61% edges but +30.2% reference aggregate) | B — broader DEC math (Hodge, harmonic reconstruction, cohomology) remains open |
+
+Follow-up priorities (designated, not auto-authorized; levels 1–2
+only): 1 generalized substitution-rule discovery, 2 tropical
+polynomial discovery, 3 discrete harmonic reconstruction, 4
+substitution alignment across scales, 5 implicit tropical
+segmentation, 6 discrete Hodge decomposition. Any codec experiment:
+separate authorization + explicit distinction from measured
+mechanisms.
 
 - **A — Evidence-driven compression** (ACTIVE, image-focused
   Manifold development): further codec work only under separate
