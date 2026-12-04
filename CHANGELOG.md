@@ -1,4 +1,28 @@
 # Changelog
+## Research — MNF-LTCB study CLOSED (bounded study complete, 2026-12-04; production HOLD)
+
+- LTCB-3 measured-negative closure accepted (fe90c0b / 276161e).
+  MNF-LTCB-0 through LTCB-3 recorded as a completed, bounded
+  exploratory research study; NO further LTCB rung is planned.
+- Shared-parameter allocation recorded as an unresolved mathematical
+  hypothesis, NOT the next authorized implementation mechanism.
+  Per-pair context allocation closures and all image-track negative
+  dispositions preserved.
+- Frontier A recalibrated to image-focused Manifold development.
+  Frontiers B/C open for mathematical literature review, theoretical
+  exploration and cross-disciplinary discussion (effective field
+  theory, renormalization group, representation theory, algebraic
+  topology: operators, coarse-to-fine relationships, shared
+  representations, structural invariants) WITHOUT automatic
+  experimental authorization.
+- Any future codec experiment: separate authorization + an explicit
+  account of its distinction from the measured mechanisms (per-pair
+  row allocation closed negative; KT-o1 confirmed; concentration
+  measured; context economics diagnostic). Production HOLD, P3's
+  separate promotion gate and existing wire compatibility maintained;
+  no new implementation series, no text-codec development, no release
+  authorization.
+
 ## Research — MNF-LTCB-3 closed measured-NEGATIVE: causal selective o2 row allocation does not serialize savings; KT-o1 incumbent stands (2026-12-04, isolated track; production HOLD)
 
 - Ledger frozen (docs/mnf-research-ledger.md): three deficits +

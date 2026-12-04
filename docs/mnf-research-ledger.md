@@ -26,35 +26,55 @@ hypothesis: LTCB-2 did not test it.
 
 | Research area | Evidence status | Next disposition |
 | --- | --- | --- |
-| Bayesian probability estimation | Positive, attribution confirmed | Preserve as control (KT-o1) |
-| Context concentration | Positive census | Exploit through LTCB-3 design |
-| Context fragmentation | Observed | Measure mitigation |
-| Context stability | Positive on tested population | Test causal selection (LTCB-3) |
-| Dense order-2 conditional information | Positive diagnostic | Selective investigation only if pre-registered |
-| Universal context allocation | Untested | Candidate LTCB-3 mechanism (C1–C4 arms) |
-| Tensor probability geometry | Untested in this lineage | Frontier B, separate registration |
-| Effective operator theory | Hypothesis (not an LTCB experiment) | Frontier B, separate registration |
-| Grammar inference | Unresolved | Preserve research frontier (C) |
-| Structural representation | Unresolved | Independent investigation (B/C) |
+| Bayesian probability estimation | Positive, attribution confirmed | Preserve as control (KT-o1) — study incumbent, no further rung |
+| Context concentration | Positive census | Measured; diagnostic record (LTCB study closed) |
+| Context fragmentation | Observed | Measured mitigation attempts (LTCB-3) | 
+| Context stability | Positive on tested population | Measured (drift 0.074–0.173); diagnostic record |
+| Dense order-2 conditional information | Positive diagnostic | Diagnostic record only; no further rung |
+| Universal context allocation | Measured negative (LTCB-3) | CLOSED for per-pair rows; shared-parameter = unresolved hypothesis, not an authorized mechanism |
+| Tensor probability geometry | Untested in this lineage | Frontier B: literature/theory now; experiments need separate authorization |
+| Effective operator theory | Hypothesis (not an LTCB experiment) | Frontier B: literature/theory now (effective field theory, RG); experiments need separate authorization |
+| Grammar inference | Unresolved | Frontier C: discussion/theory; experiments need separate authorization |
+| Structural representation | Unresolved | Independent investigation (B/C); not tested by LTCB-2/3 |
 | Higher-dimensional folding | Previous negative findings | Preserve closures |
-| Static universal H-mixtures (H8/H32) | Closed negative as universal o1 estimators (LTCB-1) | CLOSED; only context-gated selective interpolation (C3) is a new mechanism |
+| Static universal H-mixtures (H8/H32) | Closed negative as universal o1 estimators (LTCB-1) | CLOSED |
 | Static backoff thresholds (B4/B16) | Closed negative (LTCB-1) | Preserve closure |
 | enwik8 | Unauthorized | HOLD |
 | Production integration | Unqualified | HOLD |
 
 ## 3. Frontiers (same acceptance criteria, different discovery process)
 
-- **A — Evidence-driven compression** (ACTIVE): LTCB-3 selective
-  context modeling; strict attribution; actual serialized savings; no
-  unauthorized expansion.
+**STUDY CLOSURE (2026-12-04, operator memo): MNF-LTCB-0 through
+LTCB-3 constitute a completed, bounded exploratory research study.
+No further LTCB rung is planned. Shared-parameter allocation is an
+unresolved mathematical hypothesis, NOT the next authorized
+implementation mechanism. Frontier A is image-focused Manifold
+development. Frontiers B and C are open for mathematical literature
+review, theoretical exploration and cross-disciplinary discussion
+WITHOUT automatic experimental authorization. Any future codec
+experiment requires separate authorization and an explicit account of
+its distinction from the mechanisms already measured in this study
+(per-pair row allocation: closed negative; KT-o1 estimator gain:
+confirmed; concentration: measured; context economics: diagnostic).**
+Production HOLD, P3's separate promotion gate and existing wire
+compatibility maintained.
+
+- **A — Evidence-driven compression** (ACTIVE, image-focused
+  Manifold development): further codec work only under separate
+  authorization with the explicit-distinction account above; strict
+  attribution; actual serialized savings; no unauthorized expansion.
 - **B — Cross-disciplinary transfer**: tensor geometry, effective
   field theory / effective operators, renormalization group, operator
-  algebra — each only through independently pre-registered
-  experiments; never inside the LTCB lineage.
-- **C — Exploratory mathematics**: algebraic topology, tropical
-  geometry, alternative algebras, topological representation,
-  grammar/structural discovery — discovery-driven; may target deficits
-  not yet identified.
+  algebra, representation theory, algebraic topology — literature
+  review, coarse-to-fine relationships, shared representations and
+  structural invariants are open for study now; experiments require
+  independent pre-registration and the explicit-distinction account
+  (never inside the LTCB lineage, never by automatic authorization).
+- **C — Exploratory mathematics**: tropical geometry, alternative
+  algebras, grammar/structural discovery and unconventional
+  hypotheses — discovery-driven discussion and theory; experiments
+  require independent pre-registration and the explicit-distinction
+  account.
 
 Judged uniformly by MDL and actual serialized bytes. External
 mathematics must demonstrate contribution BEYOND the improvements
