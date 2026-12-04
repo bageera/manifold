@@ -136,12 +136,16 @@ of the gross positive pool, which is the definition of the phantom.
   warm-up effect — and 374 B cannot clear complete serialized accounting
   (any wire form charges table metadata + coder integration against a
   0.067% model-cost pool).
-- **Record-mode dimension degeneracy (disclosure)**: the trace's recorded
-  per-tile mode column is identically 0 across all 29 audited pick streams
-  in the HP1 emission, so O_ctx_mode/X_ctx_mode degenerate to the
-  production partition (they equal O_ctx exactly — used here as an
-  instrument-consistency check). A mode-carrying audit would need a new
-  emission; the audited A1–A3 families do not depend on it.
+- **Record-mode dimension degeneracy (disclosure, amended per the
+  operator memo of 2026-12-04)**: the trace's recorded per-tile mode
+  column is identically 0 across all 29 audited pick streams in the HP1
+  emission, so O_ctx_mode/X_ctx_mode degenerate to the production
+  partition (they equal O_ctx exactly — used here as an
+  instrument-consistency check). This is an INSTRUMENTATION LIMITATION of
+  the emission, NOT a negative verdict about meaningful mode
+  interactions: the emission does not expose the tile grammar state a
+  mode-carrying audit would need, so that family was never measured. A
+  mode-carrying audit requires a new emission before any disposition.
 
 ## 6. Control population (labeled; NOT production attribution)
 
