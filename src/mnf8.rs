@@ -3976,6 +3976,432 @@ mod channel_diff {
         println!("P1D23-WRITTEN {}", out);
     }
 
+    // ==== MNF17-P2-C: admissible-bound census (docs/mnf17-p2c-protocol.md).
+    // Same arm surface and pass-1 truth as the D3 census; strategies =
+    // (bound kind, check stride): D0@{256,128,64} (the shipped machine
+    // re-measured) and B2@{256,128,64} (bulk+1, sound per the seal>=1
+    // invariant). Per-elimination soundness asserts + per-file winner
+    // identity asserts. Env-gated research instrument.
+    #[test]
+    #[ignore]
+    fn p2c_bounds_census() {
+        use crate::mix_coder::p1d2::{self, mix_encode_term_p2c, P2cBound, P2cOpts};
+        use crate::mix_coder::{Geom, MixParams};
+        let out = std::env::var("MNF_P2C_OUT").expect("MNF_P2C_OUT");
+        let track7 = std::env::var("MNF_P2C_TRACK7")
+            .map(|v| v != "0")
+            .unwrap_or(true);
+        let files: Vec<String> = match std::env::var("MNF_P2C_FILES") {
+            Ok(v) => v.split(',').map(|p| p.trim().to_string()).collect(),
+            Err(_) => vec![
+                "testdata/solid_256x256.png".into(),
+                "testdata/gradient_320x240.png".into(),
+                "testdata/screenshot_640x400.png".into(),
+                "testdata/noise_256x256.png".into(),
+                "testdata/repeat_256x256.png".into(),
+                "testdata/heldout/plaid_192.png".into(),
+                "testdata/photos/forest_224x160_s900002.png".into(),
+                "testdata/photos/dusk_160x120_s900003.png".into(),
+            ],
+        };
+        let strategies: [(&str, &P2cBound, usize); 6] = [
+            ("D0_256", &P2cBound::D0, 256),
+            ("D0_128", &P2cBound::D0, 128),
+            ("D0_64", &P2cBound::D0, 64),
+            ("B2_256", &P2cBound::BulkPlusOne, 256),
+            ("B2_128", &P2cBound::BulkPlusOne, 128),
+            ("B2_64", &P2cBound::BulkPlusOne, 64),
+        ];
+        let candidates = backend_candidates();
+        let mut csv = String::from(
+            "file,strategy,backend,kidx,pidx,ref,rank,N,true_size,inc,dominated,at,wall_us,wfare\n",
+        );
+        let mut track_csv = String::from(
+            "file,rank,n,final_words,final_bulk,final_seal,s_bits,s_syms,emitted_bits,dips,mono_pre_to_act\n",
+        );
+        let mut summary = String::from(
+            "file,strategy,arms_mix,dominated,averted_syms,mix_syms,complete_us,winner_size,winner_rank\n",
+        );
+        for f in &files {
+            let img = image::open(f).expect("p2c png").to_rgb8();
+            let (w0, h0) = (img.width(), img.height());
+            let pixels = img.into_raw();
+            let dims = Dims {
+                width: w0,
+                height: h0,
+            };
+            let cache = crate::mnf6::ProbeCache::new(crate::mnf6::PROBE_CACHE_BUDGET_BYTES);
+            let pred_arms = [
+                PredKind::None,
+                PredKind::Med,
+                PredKind::Plane,
+                PredKind::Left,
+            ];
+            #[allow(clippy::type_complexity)]
+            let mut class_groups: Vec<((bool, u32), Vec<(usize, u32)>)> = Vec::new();
+            for (bidx, (backend, coder)) in candidates.iter().enumerate() {
+                let key = match coder {
+                    Coder::Zlib => (true, 0),
+                    Coder::Zstd(l) => (false, *l as u32),
+                };
+                match class_groups.iter_mut().find(|(k, _)| *k == key) {
+                    Some((_, g)) => g.push((bidx, *backend)),
+                    None => class_groups.push((key, vec![(bidx, *backend)])),
+                }
+            }
+            #[allow(clippy::type_complexity)]
+            let mut raws: std::collections::HashMap<
+                (usize, usize, bool, u8),
+                (Vec<u8>, Geom, u32),
+            > = std::collections::HashMap::new();
+            struct Rec {
+                kidx: usize,
+                pidx: usize,
+                backend: u32,
+                reference: u8,
+                rank: usize,
+                n: usize,
+                size: usize,
+                wire: Vec<u8>,
+                token: bool,
+            }
+            let mut rec: Vec<Rec> = Vec::new();
+            for (kidx, kind) in pred_arms.iter().enumerate() {
+                for (pidx, planar) in [false, true].iter().enumerate() {
+                    let med = *kind == PredKind::Med;
+                    for (class_key, group) in &class_groups {
+                        let is_zlib = class_key.0;
+                        let coder = match class_key {
+                            (true, _) => Coder::Zlib,
+                            (false, l) => Coder::Zstd(*l as i32),
+                        };
+                        let (raw0, st) = build_record_stream(
+                            &pixels, dims, true, true, *planar, med, *kind, &coder, &cache,
+                        )
+                        .expect("p2c build");
+                        let tile_count = st.modes.len() as u32;
+                        for reference in 0u8..=3u8 {
+                            let raw = if reference == 0 {
+                                raw0.clone()
+                            } else {
+                                channel_diff_relabel(
+                                    &raw0,
+                                    *planar,
+                                    false,
+                                    dims.width,
+                                    dims.height,
+                                    reference,
+                                )
+                            };
+                            let geom = Geom {
+                                width: dims.width,
+                                height: dims.height,
+                                tile_count,
+                                planar: *planar,
+                            };
+                            raws.entry((kidx, pidx, is_zlib, reference)).or_insert((
+                                raw.clone(),
+                                geom,
+                                tile_count,
+                            ));
+                            let flags = kind.flag_bit()
+                                | if *planar { FLAG_PLANAR } else { 0 }
+                                | (u32::from(reference) << 6);
+                            for &(bidx, backend) in group {
+                                let arm =
+                                    8u32 * kidx as u32 + 2u32 * pidx as u32 + u32::from(reference);
+                                let rank = bidx * 40 + arm as usize;
+                                let is_mix = backend >= BACKEND_MIX;
+                                let (_payload, full) = if is_mix {
+                                    let params = match backend {
+                                        BACKEND_MIX => MixParams::BACKEND4,
+                                        BACKEND_MIX5 => MixParams::BACKEND5,
+                                        BACKEND_MIX6 => MixParams::BACKEND6,
+                                        _ => MixParams::BACKEND7,
+                                    };
+                                    let pay = if backend == BACKEND_MIX7 {
+                                        crate::mix_coder::mix_encode_with_lane(&params, &raw, geom)
+                                    } else {
+                                        crate::mix_coder::mix_encode_with(&params, &raw)
+                                    };
+                                    let cont =
+                                        assemble_mnf8(&pay, dims, tile_count, flags, backend)
+                                            .expect("asm");
+                                    (pay, cont)
+                                } else {
+                                    let pay = backend_compress(backend, &raw, None).expect("cheap");
+                                    let cont =
+                                        assemble_mnf8(&pay, dims, tile_count, flags, backend)
+                                            .expect("asm");
+                                    (pay, cont)
+                                };
+                                rec.push(Rec {
+                                    kidx,
+                                    pidx,
+                                    backend,
+                                    reference,
+                                    rank,
+                                    n: raw.len(),
+                                    size: full.len(),
+                                    wire: full,
+                                    token: false,
+                                });
+                            }
+                        }
+                    }
+                }
+            }
+            // token arms (production pick-loop semantics; incumbents only)
+            let token_backends: Vec<(usize, u32)> = candidates
+                .iter()
+                .enumerate()
+                .filter(|(_, (b, _))| *b != BACKEND_MIX7)
+                .map(|(i, (b, _))| (i, *b))
+                .collect();
+            for (cidx, cap) in [(0usize, 16usize), (1usize, tokens::MAX_CANDIDATES)] {
+                let (wire0, _ts) = build_token_wire(&pixels, dims, cap).expect("tok");
+                for reference in 0u8..=3u8 {
+                    let arm = 32u32 + (cidx as u32) * 4 + u32::from(reference);
+                    let wire = if reference == 0 {
+                        wire0.clone()
+                    } else {
+                        channel_diff_relabel(
+                            &wire0,
+                            false,
+                            true,
+                            dims.width,
+                            dims.height,
+                            reference,
+                        )
+                    };
+                    let cols = crate::codec::div_ceil(dims.width, crate::codec::TILE_SIZE);
+                    let rows_n = crate::codec::div_ceil(dims.height, crate::codec::TILE_SIZE);
+                    let tc: u32 = cols.checked_mul(rows_n).expect("tiles");
+                    for (fb, backend) in &token_backends {
+                        let rank = fb * 40 + arm as usize;
+                        let payload = backend_compress(*backend, &wire, None).expect("tok cheap");
+                        let full = assemble_mnf8(
+                            &payload,
+                            dims,
+                            tc,
+                            FLAG_PRED_MED | FLAG_TOKENS | (u32::from(reference) << 6),
+                            *backend,
+                        )
+                        .expect("tok asm");
+                        rec.push(Rec {
+                            kidx: 9,
+                            pidx: 9,
+                            backend: *backend,
+                            reference,
+                            rank,
+                            n: wire.len(),
+                            size: full.len(),
+                            wire: full,
+                            token: true,
+                        });
+                    }
+                }
+            }
+            let winner: (usize, usize) =
+                rec.iter().map(|r| (r.size, r.rank)).min().expect("winner");
+            let mix_arms_total = rec
+                .iter()
+                .filter(|r| r.backend >= BACKEND_MIX && !r.token)
+                .count();
+            let mut wires: std::collections::HashMap<usize, Vec<u8>> =
+                std::collections::HashMap::new();
+            for r in &rec {
+                wires.insert(r.rank, r.wire.clone());
+            }
+            // pass-1 exhaustive truth for the mix arms is `rec` itself.
+            // ---- track pass: backend-7 arms (dips + Shannon audit)
+            if track7 {
+                for r in rec.iter().filter(|r| r.backend == BACKEND_MIX7) {
+                    let (raw, geom, _tc) = raws
+                        .get(&(r.kidx, r.pidx, false, r.reference))
+                        .expect("raw for b7 track")
+                        .clone();
+                    let params = MixParams::BACKEND7;
+                    let opts = P2cOpts {
+                        incumbent: usize::MAX,
+                        stride: usize::MAX / 2,
+                        bound: &P2cBound::D0,
+                        track: true,
+                    };
+                    let (term, st) = mix_encode_term_p2c(&params, &raw, Some(geom), &opts);
+                    match term {
+                        p1d2::TermOut::Complete { wire, .. } => {
+                            assert_eq!(
+                                wire,
+                                &r.wire[32..],
+                                "p2c track payload identity rank {}",
+                                r.rank
+                            );
+                            let emitted_words = (wire.len() - 4) / 4;
+                            let mono = if st.final_words <= emitted_words {
+                                1
+                            } else {
+                                0
+                            };
+                            track_csv.push_str(&format!(
+                                "{f},{rank},{n},{fw},{fb},{fs},{s:.2},{ss},{eb},{dp},{mono}\n",
+                                f = f,
+                                rank = r.rank,
+                                n = r.n,
+                                fw = st.final_words,
+                                fb = st.final_bulk,
+                                fs = st.final_seal,
+                                s = st.s_bits,
+                                ss = st.s_syms,
+                                eb = emitted_words * 32,
+                                dp = st.dips,
+                                mono = mono,
+                            ));
+                        }
+                        p1d2::TermOut::Dominated { at } => {
+                            panic!("track pass dominated at {at} (incumbent infinite)")
+                        }
+                    }
+                }
+            }
+            // ---- strategy passes
+            let mut order: Vec<usize> = (0..rec.len()).collect();
+            order.sort_by_key(|&i| {
+                let r = &rec[i];
+                (
+                    if r.backend == BACKEND_ZLIB || r.backend == BACKEND_ZSTD19 {
+                        0u8
+                    } else if r.token {
+                        2
+                    } else {
+                        1
+                    },
+                    r.kidx,
+                    r.backend,
+                    r.reference,
+                    r.rank,
+                )
+            });
+            for (sname, bound, stride) in strategies {
+                let mut best: Option<(usize, usize)> = None;
+                let mut best_wire: Vec<u8> = Vec::new();
+                let mut false_elim = 0usize;
+                let mut dominated_arms = 0usize;
+                let mut averted = 0usize;
+                let mut mix_syms = 0usize;
+                let mut complete_us = 0u64;
+                let mut rows_buf: Vec<String> = Vec::new();
+                for &ri in &order {
+                    let r = &rec[ri];
+                    let inc = best.map(|b| b.0).unwrap_or(usize::MAX);
+                    let is_mix = r.backend >= BACKEND_MIX && !r.token;
+                    let (dominated, at, wfare, wall_us) = if is_mix {
+                        let (raw, geom, _tc) = raws
+                            .get(&(r.kidx, r.pidx, false, r.reference))
+                            .expect("raw for mix arm")
+                            .clone();
+                        let params = match r.backend {
+                            BACKEND_MIX => MixParams::BACKEND4,
+                            BACKEND_MIX5 => MixParams::BACKEND5,
+                            BACKEND_MIX6 => MixParams::BACKEND6,
+                            _ => MixParams::BACKEND7,
+                        };
+                        let g7 = if r.backend == BACKEND_MIX7 {
+                            Some(geom)
+                        } else {
+                            None::<Geom>
+                        };
+                        let opts = P2cOpts {
+                            incumbent: inc,
+                            stride,
+                            bound,
+                            track: false,
+                        };
+                        let (term, st) = mix_encode_term_p2c(&params, &raw, g7, &opts);
+                        match term {
+                            p1d2::TermOut::Complete { wire, encode_us } => {
+                                assert_eq!(
+                                    wire,
+                                    &r.wire[32..],
+                                    "p2c completed payload identity rank {} strategy {}",
+                                    r.rank,
+                                    sname
+                                );
+                                complete_us += encode_us;
+                                (0usize, 0usize, 0usize, st.wall_us)
+                            }
+                            p1d2::TermOut::Dominated { at } => {
+                                // soundness vs pass-1 truth (strict >)
+                                if !(r.size > inc && inc != usize::MAX) {
+                                    false_elim += 1;
+                                }
+                                averted += r.n.saturating_sub(at);
+                                (1usize, at, st.words_at_fire, st.wall_us)
+                            }
+                        }
+                    } else {
+                        if !(r.token || r.backend == BACKEND_ZLIB || r.backend == BACKEND_ZSTD19) {
+                            false_elim += 1;
+                        }
+                        (0usize, 0usize, 0usize, 0u64)
+                    };
+                    if r.backend >= BACKEND_MIX && !r.token {
+                        mix_syms += r.n;
+                        dominated_arms += dominated;
+                    }
+                    if dominated == 0 || !is_mix {
+                        let (sn, rn) = (r.size, r.rank);
+                        if best.is_none() || (sn, rn) < best.expect("best") {
+                            best = Some((sn, rn));
+                            best_wire = wires.get(&rn).cloned().expect("winner wire");
+                        }
+                    }
+                    rows_buf.push(format!(
+                        "{f},{sname},{backend},{kidx},{pidx},{reference},{rank},{n},{true_size},{inc},{dominated},{at_str},{wall_us},{wfare}\n",
+                        pidx = r.pidx,
+                        at_str = if dominated == 0 { "-".to_string() } else { at.to_string() },
+                        wall_us = wall_us,
+                        backend = r.backend,
+                        kidx = r.kidx,
+                        reference = r.reference,
+                        rank = r.rank,
+                        n = r.n,
+                        true_size = r.size,
+                        sname = sname,
+                        f = f,
+                    ));
+                }
+                assert_eq!(best, Some(winner), "p2c winner identity {sname} {f}");
+                assert_eq!(
+                    best_wire,
+                    *wires.get(&winner.1).expect("wire"),
+                    "p2c winner bytes {sname} {f}"
+                );
+                assert_eq!(false_elim, 0, "p2c false eliminations {sname} {f}");
+                summary.push_str(&format!(
+                    "{f},{sname},{mixarms},{dom},{av},{syms},{cw},{ws},{wr}\n",
+                    f = f,
+                    sname = sname,
+                    mixarms = mix_arms_total,
+                    dom = dominated_arms,
+                    av = averted,
+                    syms = mix_syms,
+                    cw = complete_us,
+                    ws = winner.0,
+                    wr = winner.1,
+                ));
+                for line in rows_buf {
+                    csv.push_str(&line);
+                }
+            }
+            println!("p2c flush {f}");
+        }
+        std::fs::write(&out, &summary).expect("p2c summary");
+        std::fs::write(format!("{out}-arms.csv"), &csv).expect("p2c arms csv");
+        std::fs::write(format!("{out}-track.csv"), &track_csv).expect("p2c track csv");
+        println!("P2C-WRITTEN {out}");
+    }
+
     // ==== MNF17-P1-D5: full-portfolio virtual selector. Enabled =
     // current candidates; Disabled = backend 7 excluded (phase A).
     // Virtual selection = D3 order (cheap first) + certified

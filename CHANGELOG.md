@@ -1,4 +1,31 @@
 # Changelog
+## Research — MNF17-P2-C admissible bounds: certificate SATURATED; frontier is composition (2026-12-04, research only; production HOLD)
+
+- Protocol pre-registered (docs/mnf17-p2c-protocol.md): bound classes per
+  the operator memo (discrete optimization, approximation theory, exact
+  probability arithmetic, universal coding bounds), scoped to the explicit
+  production model families (mix backends 4-7 arms).
+- Census (mnf8::channel_diff::p2c_bounds_census env-gated #[ignore] +
+  p1d2::mix_encode_term_p2c bound policies; 8-file cohort, 128 mix
+  arms/file, six bound/stride strategies, pass-1 truth, live incumbents):
+  every cell green (0 false eliminations, per-file winner+wire identity)
+  — docs/mnf17-p2c-bounds-record.md.
+- Findings: certificate strength SATURATED — D0@256 65.348% of cohort mix
+  symbol work; stride 256→64 +0.041% at 4× checks; the strictly provable
+  conservative bound B2 (bulk+1, seal ≥ 1 proof) 0.003% below D0. C2
+  audit: constriction queue surface pinned (num_words = bulk + seal 1-2
+  + inverted); monotonicity 0 per-symbol dips over 256 tracked backend-7
+  arms; emitted ≥ Shannon sum on every arm (min slack +9.7 bits) — a
+  Shannon-rate floor coincides with D0 within ≤ 1 word, so the P1
+  Shannon-exclusion refines to "measured redundant". C3 closed by the
+  all-cells-nonzero floor (~1.5e-5 bits/symbol); C4 inapplicable
+  direction (upper bounds), retained as negative-control role.
+- The measured remainder is COMPOSITION: this census's incumbent regime
+  certifies 65.35% vs the shipped per-pair loop's 41.5% (D6 counters) —
+  the same D0 bound; production promotion of any order change is OUT OF
+  SCOPE per the memo. P2-D eligible to open next under its standing
+  native qualification gates. Production HOLD.
+
 ## Research — MNF17-P2-A/B conditional-deficit audit: firing surface EMPTY; tensor probability CLOSED for measured scope (2026-12-04, research only; production HOLD)
 
 - Protocol pre-registered (docs/mnf17-p2ab-entry-protocol.md) BEFORE the

@@ -3266,6 +3266,168 @@ pub(crate) mod p1d2 {
     }
 
     pub(crate) const HEADER8_SIZE: usize = 32;
+
+    // ---- MNF17-P2-C bound-family instrument (docs/mnf17-p2c-protocol.md):
+    // same byte-exact loop as `mix_encode_with_term` with selectable bound
+    // kinds and queue-state/entropy tracking. Research only; env-gated
+    // census drives it.
+    pub(crate) enum P2cBound {
+        /// Shipped D0: HEADER8 + 4 + 4*num_words (num_words = bulk + seal).
+        D0,
+        /// B2: HEADER8 + 4 + 4*(bulk words + 1). Sound: the bulk queue is
+        /// append-only (words are pushed, never withdrawn) and the seal
+        /// emits >= 1 word for any non-empty coder (all 256 model cells
+        /// are nonzero, so p <= 2^24-255 strictly and the final interval
+        /// span stays below 2^32).
+        BulkPlusOne,
+    }
+
+    #[derive(Default)]
+    pub(crate) struct P2cStats {
+        pub wall_us: u64,
+        pub words_at_fire: usize,
+        pub bulk_at_fire: usize,
+        pub seal_at_fire: usize,
+        pub final_words: usize,
+        pub final_bulk: usize,
+        pub final_seal: usize,
+        /// Shannon sum Σ log2(2^24/p[y]) over the coded prefix (tracked).
+        pub s_bits: f64,
+        /// num_words decreases seen (monotonicity audit, when tracked).
+        pub dips: usize,
+        /// Symbols encoded when tracking the model sum.
+        pub s_syms: usize,
+    }
+
+    pub(crate) struct P2cOpts<'a> {
+        pub incumbent: usize,
+        pub stride: usize,
+        pub bound: &'a P2cBound,
+        pub track: bool,
+    }
+
+    /// The P1-D2 loop with a P2-C bound policy and queue-state audit.
+    pub(crate) fn mix_encode_term_p2c(
+        params: &MixParams,
+        data: &[u8],
+        geom: Option<Geom>,
+        opts: &P2cOpts,
+    ) -> (TermOut, P2cStats) {
+        let t0 = Instant::now();
+        let mut st = P2cStats::default();
+        let mut enc = DefaultRangeEncoder::new();
+        let mut prev_nw = 0usize;
+        let fire = |enc: &DefaultRangeEncoder, i: usize| -> Option<usize> {
+            if (i + 1).is_multiple_of(opts.stride) {
+                let bound = match opts.bound {
+                    P2cBound::D0 => HEADER8_SIZE
+                        .checked_add(4)
+                        .and_then(|b| 4usize.checked_mul(enc.num_words()).map(|w| b + w))?,
+                    P2cBound::BulkPlusOne => {
+                        let bulk = enc.bulk().len();
+                        HEADER8_SIZE
+                            .checked_add(4)
+                            .and_then(|b| 4usize.checked_mul(bulk.checked_add(1)?).map(|w| b + w))?
+                    }
+                };
+                if bound > opts.incumbent {
+                    return Some(i + 1);
+                }
+            }
+            None
+        };
+        let mut s_bits = 0f64;
+        let mut dips = 0usize;
+        let mut s_syms = 0usize;
+        let mut prev = 0u8;
+        let mut prev2 = 0u8;
+        let mut prev3 = 0u8;
+        let mut ctxs: Vec<MixCtx> = (0..params.nctx)
+            .map(|_| MixCtx::new(params.cap_fast, params.cap_slow))
+            .collect();
+        build_parent_tree(&mut ctxs, params);
+        let mut walk = geom.map(|g| {
+            LaneWalk::new(g.width, g.height, g.tile_count, g.planar).expect("p2c lane walk")
+        });
+        for (i, &b) in data.iter().enumerate() {
+            let c = match &mut walk {
+                Some(w) => {
+                    let cls = w.peek_class().expect("p2c record grammar");
+                    w.consume(b).expect("p2c well-formed stream");
+                    let base = mix_ctx_key(params, prev, prev2, prev3);
+                    if params.lane_child && cls == 1 {
+                        base + 20
+                    } else {
+                        base
+                    }
+                }
+                None => mix_ctx_key(params, prev, prev2, prev3),
+            };
+            let m = ctxs[c].model(&ctxs, params).expect("p2c model buildable");
+            if opts.track {
+                // prediction-state sum: the model's own probabilities for
+                // this symbol, read BEFORE the update.
+                let pv = ctxs[c].probs_with(&ctxs, params);
+                let py = pv[usize::from(b)];
+                if py > 0 {
+                    s_bits += (SCALE as f64 / py as f64).log2();
+                    s_syms += 1;
+                }
+            }
+            enc.encode_symbols(std::iter::once((usize::from(b), &m)))
+                .expect("p2c encode symbol");
+            ctxs[c].step(b);
+            share_step(&mut ctxs, params, c, b);
+            if opts.track {
+                let nw = enc.num_words();
+                if nw < prev_nw {
+                    dips += 1;
+                }
+                prev_nw = nw;
+            }
+            prev3 = prev2;
+            prev2 = prev;
+            prev = b;
+            if let Some(at) = fire(&enc, i) {
+                let bulk1: usize = enc.bulk().len();
+                st.wall_us = t0.elapsed().as_micros() as u64;
+                st.words_at_fire = enc.num_words();
+                st.bulk_at_fire = bulk1;
+                st.seal_at_fire = st.words_at_fire - st.bulk_at_fire;
+                st.s_bits = s_bits;
+                st.dips = dips;
+                st.s_syms = s_syms;
+                return (TermOut::Dominated { at }, st);
+            }
+        }
+        // completion: seal via into_compressed (exact production seal)
+        let bulk1: usize = enc.bulk().len();
+        let pre_final_words = enc.num_words();
+        let compressed = enc.into_compressed().expect("p2c seal");
+        let mut out = Vec::with_capacity(compressed.len() * 4 + 4);
+        out.extend_from_slice(
+            &u32::try_from(data.len())
+                .expect("stream len fits u32")
+                .to_le_bytes(),
+        );
+        for w in compressed {
+            out.extend_from_slice(&w.to_le_bytes());
+        }
+        st.wall_us = t0.elapsed().as_micros() as u64;
+        st.final_words = pre_final_words;
+        st.final_bulk = bulk1;
+        st.final_seal = st.final_words - st.final_bulk;
+        st.s_bits = s_bits;
+        st.dips = dips;
+        st.s_syms = s_syms;
+        (
+            TermOut::Complete {
+                wire: out,
+                encode_us: st.wall_us,
+            },
+            st,
+        )
+    }
 }
 
 // ==== MNF17-N2/N3: native probability replay + cost harness ============
