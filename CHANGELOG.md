@@ -1,4 +1,31 @@
 # Changelog
+## Research — MNF17-P3 composition qualified: +4.72pp corpus-scale certified share, −6.8% mix wall; census cohort artifact characterized (2026-12-04, research only; production HOLD)
+
+- Program pre-registered (docs/mnf17-p3-protocol.md; composition only,
+  no probability/wire/winner-semantics change) and executed on the
+  matched cohorts plus the full corpus. All gates green: winner
+  (size, rank) + winner-file identity across pass-1 truth and both
+  regimes on every file, zero false eliminations, determinism, RSS
+  matched (31.7–31.8 MB).
+- Reproduction: the P2-C census bit-reproduced (D0@256 share 65.348%,
+  239,260,400 mix symbols). Matched-cohort order gap = +1.6pp
+  (63.90% shipped → 65.53% D3); corpus-scale (22 corpus.lock traces,
+  326,484,096 would-be mix symbols) = 30.04% → 34.76% (+4.72pp) with
+  mix-phase wall −6.8% (224.35 → 209.17 s). The cross-population
+  41.5%↔65.3% pair does not reproduce as a matched gap at any scale:
+  the 65.3% belongs to the census-cohort population. No 1.6×
+  composition claim survives this record.
+- Disposition: P3 CLOSED, gates green, NO production promotion (the
+  qualified D3 research order would be a separately-authorized
+  future pick-loop ordering change); further composition research
+  requires a genuinely new firing surface. MNF-LTCB-0 authorized for
+  consideration, pre-registered (docs/mnf-ltcb-0-protocol.md) as a
+  fully isolated entropy-engine portability consideration with
+  image-verdict non-transferability preserved. Structural/generative
+  research deferred. Production HOLD unchanged.
+- Artifacts: research/results/p3/ (gitignored; instruments env-gated
+  #[ignore] beside the D6/p1d5 machinery).
+
 ## Research — MNF17-P2-D computed equivalence: reuse PROVEN + performance-closed; SIMD shape exact (2026-12-04, research only; production HOLD)
 
 - Protocol pre-registered (docs/mnf17-p2d-protocol.md); candidate work

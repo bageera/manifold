@@ -6584,3 +6584,503 @@ mod mnf17_p1a_census {
         println!("P1C4BCD-WRITTEN {}", out);
     }
 }
+
+// ==== MNF17-P3: search-composition qualification
+// (docs/mnf17-p3-protocol.md; pre-registered before this instrument).
+// One shared pass-1 truth over the D3 census cohort; two composition
+// regimes over the SAME records:
+//   Regime A = the shipped production pick order (per (predictor,
+//     layout) pair: cheap zstd19 refs, then the zlib proxy class, then
+//     mix arms against the globally carried live incumbent; token arms
+//     last).
+//   Regime B = the committed D3 research order (tier by
+//     cheap|mix|token, then kidx, backend, reference, rank).
+// Gates enforced per file: winner (size, rank) identity truth == A ==
+// B, winner file bytes identical, zero false eliminations (strict >
+// incumbent) in both regimes, byte-identical Complete payloads. Shared
+// constructs (record-stream builds, cheap-arm encodes) are charged
+// once as setup; each regime's wall covers its mix-arm phase only
+// (certificate checks + budget encodes + incumbent maintenance) — the
+// composition-attributable delta. Env: MNF_P3_OUT=<csv>.
+#[cfg(test)]
+mod mnf17_p3 {
+    use super::*;
+    use crate::mix_coder::Geom;
+    use std::time::Instant;
+
+    struct Rec {
+        kidx: usize,
+        pidx: usize,
+        backend: u32,
+        reference: u8,
+        rank: usize,
+        size: usize,
+        payload: Vec<u8>,
+        wire: Vec<u8>,
+        raw_id: (usize, usize, bool, u8),
+        geom: Option<Geom>,
+        g7: bool,
+        token: bool,
+    }
+
+    #[test]
+    #[ignore]
+    fn p3_composition() {
+        use crate::mix_coder::MixParams;
+
+        let out = std::env::var("MNF_P3_OUT").expect("MNF_P3_OUT");
+        let fixtures: Vec<String> = match std::env::var("MNF_P3_FILES") {
+            Ok(v) => v.split(',').map(|s| s.trim().to_string()).collect(),
+            Err(v) => {
+                let _ = v;
+                if std::env::var("MNF_P3_CORPUS").is_ok() {
+                    let lock = std::fs::read_to_string("research/manifests/corpus.lock")
+                        .expect("p3 corpus lock");
+                    lock.lines()
+                        .filter_map(|l| {
+                            l.trim_start()
+                                .strip_prefix("\"file\": \"")
+                                .map(|r| r[..r.len() - 2].to_string())
+                        })
+                        .collect()
+                } else {
+                    vec![
+                        "testdata/gradient_320x240.png".into(),
+                        "testdata/heldout/blob_224x160.png".into(),
+                        "testdata/heldout/blocks_192x128.png".into(),
+                        "testdata/heldout/plaid_192.png".into(),
+                        "testdata/heldout/poster_208x144.png".into(),
+                        "testdata/noise_256x256.png".into(),
+                        "testdata/repeat_256x256.png".into(),
+                        "testdata/solid_256x256.png".into(),
+                    ]
+                }
+            }
+        };
+        let candidates = backend_candidates();
+        let pred_arms = [
+            PredKind::None,
+            PredKind::Med,
+            PredKind::Plane,
+            PredKind::Left,
+        ];
+        let cheap_zstd: Vec<(u32, u32)> = candidates
+            .iter()
+            .enumerate()
+            .filter(|(_, (b, c))| matches!(c, Coder::Zstd(19)) && *b < BACKEND_MIX)
+            .map(|(i, (b, _))| (i as u32, *b))
+            .collect();
+        let cheap_zlib: Vec<(u32, u32)> = candidates
+            .iter()
+            .enumerate()
+            .filter(|(_, (_, c))| matches!(c, Coder::Zlib))
+            .map(|(i, (b, _))| (i as u32, *b))
+            .collect();
+        let mix_backends: Vec<(u32, u32)> = candidates
+            .iter()
+            .enumerate()
+            .filter(|(_, (b, _))| *b >= BACKEND_MIX)
+            .map(|(i, (b, _))| (i as u32, *b))
+            .collect();
+        let token_backends: Vec<(u32, u32)> = candidates
+            .iter()
+            .filter(|(b, _)| *b != BACKEND_MIX7)
+            .enumerate()
+            .map(|(i, (b, _))| (i as u32, *b))
+            .collect();
+        let params_of = |backend: u32| -> &'static MixParams {
+            match backend {
+                BACKEND_MIX => &MixParams::BACKEND4,
+                BACKEND_MIX5 => &MixParams::BACKEND5,
+                BACKEND_MIX6 => &MixParams::BACKEND6,
+                _ => &MixParams::BACKEND7,
+            }
+        };
+        let mut csv = String::from(
+            "file,mix_wouldbe,a_dom,a_run,a_share,a_wall_us,b_dom,b_run,b_share,b_wall_us,win_size,win_rank,tie_ok\n",
+        );
+        let mut tot = (0u64, 0u64, 0u64, 0u64, 0u128, 0u128); // wouldbe, a_run, a_dom, b_run, a_wall, b_wall
+        for rel in fixtures {
+            let img = image::open(&rel).expect("p3 png").to_rgb8();
+            let (w0, h0) = (img.width(), img.height());
+            let pixels = img.into_raw();
+            let dims = Dims {
+                width: w0,
+                height: h0,
+            };
+            let cache = crate::mnf6::ProbeCache::new(crate::mnf6::PROBE_CACHE_BUDGET_BYTES);
+            let mut recs: Vec<Rec> = Vec::new();
+            let mut raws: std::collections::HashMap<(usize, usize, bool, u8), Vec<u8>> =
+                std::collections::HashMap::new();
+            for (kidx, kind) in pred_arms.iter().enumerate() {
+                for (pidx, planar) in [false, true].iter().enumerate() {
+                    let med = *kind == PredKind::Med;
+                    // shared stream constructs, charged once (setup)
+                    let (raw0, st) = build_record_stream(
+                        &pixels,
+                        dims,
+                        true,
+                        false,
+                        *planar,
+                        med,
+                        *kind,
+                        &Coder::Zstd(19),
+                        &cache,
+                    )
+                    .expect("p3 build");
+                    let tile_count = u32::try_from(st.modes.len()).expect("tiles");
+                    let (raw0z, stz) = build_record_stream(
+                        &pixels,
+                        dims,
+                        true,
+                        false,
+                        *planar,
+                        med,
+                        *kind,
+                        &Coder::Zlib,
+                        &cache,
+                    )
+                    .expect("p3 buildz");
+                    let tile_countz = u32::try_from(stz.modes.len()).expect("tilez");
+                    let arm_base = (kidx * 8 + pidx * 4) as u32;
+                    for reference in 0u8..=3u8 {
+                        let flags = kind.flag_bit()
+                            | if *planar { FLAG_PLANAR } else { 0 }
+                            | (u32::from(reference) << 6);
+                        let mut push_cheap =
+                            |tc: u32,
+                             group: &[(u32, u32)],
+                             raw: &Vec<u8>,
+                             raw_id: (usize, usize, bool, u8)| {
+                                for &(bidx, backend) in group {
+                                    let rank = bidx * 40 + arm_base + u32::from(reference);
+                                    let payload =
+                                        backend_compress(backend, raw, None).expect("p3 cheap");
+                                    let wire = assemble_mnf8(&payload, dims, tc, flags, backend)
+                                        .expect("p3 asm");
+                                    recs.push(Rec {
+                                        kidx,
+                                        pidx,
+                                        backend,
+                                        reference,
+                                        rank: rank as usize,
+                                        size: wire.len(),
+                                        payload,
+                                        wire,
+                                        raw_id,
+                                        geom: None,
+                                        g7: false,
+                                        token: false,
+                                    });
+                                }
+                            };
+                        let raw_r = if reference == 0 {
+                            raw0.clone()
+                        } else {
+                            channel_diff_relabel(
+                                &raw0,
+                                *planar,
+                                false,
+                                dims.width,
+                                dims.height,
+                                reference,
+                            )
+                        };
+                        let raw_z = if reference == 0 {
+                            raw0z.clone()
+                        } else {
+                            channel_diff_relabel(
+                                &raw0z,
+                                *planar,
+                                false,
+                                dims.width,
+                                dims.height,
+                                reference,
+                            )
+                        };
+                        raws.entry((kidx, pidx, false, reference))
+                            .or_insert_with(|| raw_r.clone());
+                        raws.entry((kidx, pidx, true, reference))
+                            .or_insert_with(|| raw_z.clone());
+                        push_cheap(
+                            tile_count,
+                            &cheap_zstd,
+                            &raw_r,
+                            (kidx, pidx, false, reference),
+                        );
+                        push_cheap(
+                            tile_countz,
+                            &cheap_zlib,
+                            &raw_z,
+                            (kidx, pidx, true, reference),
+                        );
+                        // mix arms: pass-1 truth via inc=None (completion
+                        // payloads byte-identical to the exhaustive forms
+                        // — committed D6 gate; asserted here per arm)
+                        for &(bidx, backend) in &mix_backends {
+                            let rank = bidx * 40 + arm_base + u32::from(reference);
+                            let params = params_of(backend);
+                            let geom = Geom {
+                                width: dims.width,
+                                height: dims.height,
+                                tile_count,
+                                planar: *planar,
+                            };
+                            let g7 = backend == BACKEND_MIX7;
+                            let budget = mix_budget_with(
+                                params,
+                                &raw_r,
+                                if g7 { Some(geom) } else { None },
+                                None,
+                            );
+                            let payload = match budget {
+                                crate::mix_coder::MixBudget::Complete(p) => p,
+                                crate::mix_coder::MixBudget::Dominated { .. } => {
+                                    panic!("p3 pass-1 truth dominated without incumbent")
+                                }
+                            };
+                            let wire = assemble_mnf8(&payload, dims, tile_count, flags, backend)
+                                .expect("p3 asm mix");
+                            recs.push(Rec {
+                                kidx,
+                                pidx,
+                                backend,
+                                reference,
+                                rank: rank as usize,
+                                size: wire.len(),
+                                payload,
+                                wire,
+                                raw_id: (kidx, pidx, false, reference),
+                                geom: Some(geom),
+                                g7,
+                                token: false,
+                            });
+                        }
+                    }
+                }
+            }
+            // token arms (cheap; identical across regimes)
+            for (cidx, cap) in [(0usize, 16usize), (1usize, tokens::MAX_CANDIDATES)] {
+                let (wire0, _ts) = build_token_wire(&pixels, dims, cap).expect("p3 tok");
+                for reference in 0u8..=3u8 {
+                    let flags = FLAG_PRED_MED | FLAG_TOKENS | (u32::from(reference) << 6);
+                    let arm = 32u32 + (cidx as u32) * 4 + u32::from(reference);
+                    let wire = if reference == 0 {
+                        wire0.clone()
+                    } else {
+                        channel_diff_relabel(
+                            &wire0,
+                            false,
+                            true,
+                            dims.width,
+                            dims.height,
+                            reference,
+                        )
+                    };
+                    for &(bidx, backend) in &token_backends {
+                        let rank = bidx * 40 + arm;
+                        let payload = backend_compress(backend, &wire, None).expect("p3 tokc");
+                        let full = assemble_mnf8(&payload, dims, dims_to_tc(&dims), flags, backend)
+                            .expect("p3 tasm");
+                        recs.push(Rec {
+                            kidx: 9,
+                            pidx: 9,
+                            backend,
+                            reference,
+                            rank: rank as usize,
+                            size: full.len(),
+                            payload,
+                            wire: full,
+                            raw_id: (9, 9, false, 255),
+                            geom: None,
+                            g7: false,
+                            token: true,
+                        });
+                    }
+                }
+            }
+            let wouldbe: u64 = recs
+                .iter()
+                .filter(|r| r.backend >= BACKEND_MIX && !r.token)
+                .map(|r| raws.get(&r.raw_id).expect("raw").len() as u64)
+                .sum();
+            // --- truth (min over all recs) ---
+            let winner: (usize, usize) =
+                recs.iter().map(|r| (r.size, r.rank)).min().expect("p3 win");
+            let win_wire = recs
+                .iter()
+                .find(|r| (r.size, r.rank) == winner)
+                .expect("p3 winwire")
+                .wire
+                .clone();
+
+            // --- regimes ---
+            // A: shipped order — pairs interleaved; tokens appended last.
+            let mut order_a: Vec<usize> = Vec::with_capacity(recs.len());
+            for kidx in 0..4 {
+                for pidx in 0..2 {
+                    for reference in 0u8..=3u8 {
+                        for g in [&cheap_zstd, &cheap_zlib] {
+                            for &(_bidx, backend) in g {
+                                if let Some(i) = recs.iter().position(|r| {
+                                    r.kidx == kidx
+                                        && r.pidx == pidx
+                                        && !r.token
+                                        && r.backend == backend
+                                        && r.reference == reference
+                                }) {
+                                    order_a.push(i);
+                                }
+                            }
+                        }
+                    }
+                    for reference in 0u8..=3u8 {
+                        for &(_bidx, backend) in &mix_backends {
+                            if let Some(i) = recs.iter().position(|r| {
+                                r.kidx == kidx
+                                    && r.pidx == pidx
+                                    && r.backend == backend
+                                    && r.reference == reference
+                            }) {
+                                order_a.push(i);
+                            }
+                        }
+                    }
+                }
+            }
+            for i in recs
+                .iter()
+                .enumerate()
+                .filter(|(_, r)| r.token)
+                .map(|(i, _)| i)
+            {
+                order_a.push(i);
+            }
+            // B: D3 research order (p1d5's committed key)
+            let mut order_b: Vec<usize> = (0..recs.len()).collect();
+            order_b.sort_by_key(|&i| {
+                let r = &recs[i];
+                (
+                    if r.backend == BACKEND_ZLIB || r.backend == BACKEND_ZSTD19 {
+                        0u8
+                    } else if r.token {
+                        2
+                    } else {
+                        1
+                    },
+                    r.kidx,
+                    r.backend,
+                    r.reference,
+                    r.rank,
+                )
+            });
+
+            let run_regime = |order: &[usize],
+                              label: &str|
+             -> (Option<(usize, usize)>, Vec<u8>, usize, u64, u128) {
+                let mut best: Option<(usize, usize)> = None;
+                let mut best_wire = Vec::new();
+                let mut dom = 0usize;
+                let mut run_symbols = 0u64;
+                let mut wall = 0u128;
+                for &ri in order {
+                    let r = &recs[ri];
+                    if r.backend >= BACKEND_MIX && !r.token {
+                        let inc = best.map(|(s, _)| s);
+                        let t = Instant::now();
+                        let raw = raws.get(&r.raw_id).expect("raw");
+                        let budget = mix_budget_with(
+                            params_of(r.backend),
+                            raw,
+                            if r.g7 { r.geom } else { None },
+                            inc,
+                        );
+                        wall += t.elapsed().as_micros();
+                        match budget {
+                            crate::mix_coder::MixBudget::Complete(p) => {
+                                assert_eq!(p, r.payload, "p3 completion identity {label}");
+                                run_symbols += raws.get(&r.raw_id).expect("raw").len() as u64;
+                                let better = match &best {
+                                    None => true,
+                                    Some((bs, br)) => (r.size, r.rank) < (*bs, *br),
+                                };
+                                if better {
+                                    best = Some((r.size, r.rank));
+                                    best_wire = r.wire.clone();
+                                }
+                            }
+                            crate::mix_coder::MixBudget::Dominated { at } => {
+                                dom += 1;
+                                run_symbols += at as u64;
+                                assert!(
+                                    r.size > inc.expect("inc"),
+                                    "p3 false elimination {label} rank {}",
+                                    r.rank
+                                );
+                            }
+                        }
+                    } else {
+                        let better = match &best {
+                            None => true,
+                            Some((bs, br)) => (r.size, r.rank) < (*bs, *br),
+                        };
+                        if better {
+                            best = Some((r.size, r.rank));
+                            best_wire = r.wire.clone();
+                        }
+                    }
+                }
+                (best, best_wire, dom, run_symbols, wall)
+            };
+            let (b_a, w_a, dom_a, run_a, wall_a) = run_regime(&order_a, "A");
+            let (b_b, w_b, dom_b, run_b, wall_b) = run_regime(&order_b, "B");
+            assert_eq!(b_a, Some(winner), "p3 winner identity A {rel}");
+            assert_eq!(b_b, Some(winner), "p3 winner identity B {rel}");
+            assert_eq!(w_a, win_wire, "p3 winner bytes A {rel}");
+            assert_eq!(w_b, win_wire, "p3 winner bytes B {rel}");
+            let share = |run: u64| 1.0 - run as f64 / wouldbe.max(1) as f64;
+            csv.push_str(&format!(
+                "{rel},{wb},{dom_a},{run_a},{:.6},{wall_a},{dom_b},{run_b},{:.6},{wall_b},{ws},{wr},1\n",
+                share(run_a),
+                share(run_b),
+                wb = wouldbe,
+                dom_a = dom_a,
+                run_a = run_a,
+                wall_a = wall_a,
+                dom_b = dom_b,
+                run_b = run_b,
+                wall_b = wall_b,
+                ws = winner.0,
+                wr = winner.1,
+            ));
+            println!("p3 {rel}: wouldbe {wouldbe} A(dom {dom_a} share {:.4} {wall_a}us) B(dom {dom_b} share {:.4} {wall_b}us)", share(run_a), share(run_b));
+            tot.0 += wouldbe;
+            tot.1 += run_a;
+            tot.2 += dom_a as u64;
+            tot.3 += run_b;
+            tot.4 += wall_a;
+            tot.5 += wall_b;
+        }
+        let tshare = |run: u64| 1.0 - run as f64 / tot.0.max(1) as f64;
+        println!(
+            "P3 cohort: mix_wouldbe {} | A: run {} share {:.4} wall {}us | B: run {} share {:.4} wall {}us | D3 delta share {:.4} wall {:.1}%",
+            tot.0,
+            tot.2,
+            tshare(tot.1),
+            tot.4,
+            tot.3,
+            tshare(tot.3),
+            tot.5,
+            tshare(tot.3) - tshare(tot.1),
+            (tot.5 as f64 / tot.4.max(1) as f64 - 1.0) * 100.0,
+        );
+        std::fs::write(&out, &csv).expect("p3 csv");
+        println!("P3-WRITTEN {out}");
+    }
+
+    fn dims_to_tc(dims: &Dims) -> u32 {
+        let cols = crate::codec::div_ceil(dims.width, crate::codec::TILE_SIZE);
+        let rows = crate::codec::div_ceil(dims.height, crate::codec::TILE_SIZE);
+        cols.checked_mul(rows).expect("tiles")
+    }
+}
