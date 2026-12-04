@@ -1,4 +1,34 @@
 # Changelog
+## Research — MNF-LTCB-0 closed: exact entropy-engine idiom measured portable to text; empirical-vs-prequential divergence quantified (2026-12-04, isolated track; production HOLD)
+
+- MNF17-P3 closure accepted (e6191c2 / 9e3e6a3); the 65.348%↔41.5%
+  cross-population comparison retired; D3 ordering recorded as a
+  qualified native-performance candidate awaiting a separate
+  production promotion decision.
+- LTCB-0 executed under its pre-registered protocol
+  (docs/mnf-ltcb-0-protocol.md) and CLOSED on its measured result:
+  test-only probe tests/ltcb_0_probe.rs (std + constriction only, zero
+  manifold imports). Frozen corpus = the repo's LICENSE, README.md,
+  Cargo.toml, CHANGELOG.md; authorized order-0/1/2 byte contexts with
+  the exact 2^24 fixed-point queue/range-coder idiom (+1 Laplace
+  closed-form, remainder booked on the first argmax cell).
+- All gates PASS: G-identity (decode == input on all 12 file×order
+  cells), G-accounting (header + words charged; adaptive prior
+  disclosed as by-construction shared; peak RSS 56,295,424 B),
+  G-codelength (empirical H0/H1/H2, prequential bits, and wire bytes
+  reported separately), G-isolation (verified).
+- Measured: serialization negligible (wire tracks prequential within
+  0.0006–0.05 b/sym — the engine is PORTABLE). But causal prequential
+  cost does not track empirical entropy at text-file scale: order-1
+  beats order-0 only on the two larger files; order-2 is
+  prequentially worse than order-1 on every file despite much lower
+  empirical entropy (the +1 prior's adaptation cost on limited data).
+  No mechanism added under LTCB-0; higher orders, new priors, mixing,
+  dictionaries, and structural transforms excluded; a next rung needs
+  a new pre-registered protocol. Image-track verdicts were not
+  consulted and do not transfer in either direction. Production HOLD
+  unchanged; artifacts research/results/ltcb0/ (gitignored).
+
 ## Research — MNF17-P3 composition qualified: +4.72pp corpus-scale certified share, −6.8% mix wall; census cohort artifact characterized (2026-12-04, research only; production HOLD)
 
 - Program pre-registered (docs/mnf17-p3-protocol.md; composition only,
