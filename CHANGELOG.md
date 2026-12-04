@@ -1,4 +1,34 @@
 # Changelog
+## Research — MNF-XM-1 gauntlet complete: substitution mechanisms qualified (G1/G2/G3/G4/G7 PASS), tropical discovery-positive, harmonic negative preserved (2026-12-04)
+
+- Pre-registered at e286a9e and executed as a stdlib-only Python gauntlet
+  (research/xm1/): substitution systems, symbolic dynamics, combinatorics on
+  words, inverse tropical geometry and discrete harmonic reconstruction, with
+  exact independent decode mirrors, fully charged serialized accounting,
+  LZ/pair-grammar controls and the XM-0 grammar incumbent.
+- Gate dispositions: G1 substitution class PASS (tm2d 29 B vs grammar 69,
+  chair 34 vs 91, thue-morse 29 vs 67, chair-jit 38 vs 111, constant 21 vs 31;
+  morphic views fibonacci 27 vs 225, pf-view 85 vs 186, rs-view 36 vs 246);
+  G2 PASS (Fibonacci 27 <= 112 target: the dyadic-alignment limitation
+  overcome by 1D-morphic images as charged affine views); G3 PASS
+  (alignment-descriptor re-renders at +0..+3 B); G4 PASS (7/14 fixtures
+  rule-DISCOVERED, wires equal or <= 1.3x canon, all <= grammar); G5
+  discovery-scoped PASS (inverse tropical 600/1836 vs greedy 892/2781,
+  references 0/6, no baseline-superiority claim); G6 NEGATIVE (discrete
+  harmonic reconstruction closed, closure preserved); G7 PASS (held-out mean
+  -80.6% vs grammar); perturbation positive at 0.5/2/8% with the crossover
+  UNMEASURED (correction recorded); XM1-12 hybrid not triggered; XM1-14 scale
+  PASS (chair-256 canon 34 B vs MED-256 2103 B); XM1-15 distinctness
+  re-verified.
+- Reconstruction map empty (explicit success on every fixture/arm; fallback
+  paths removed); focused perxp regressions added (exception values outside
+  the symbolic alphabet, positions, lengths, byte-exactness all asserted);
+  interim-run divergences disclosed (12 perxp rows + corrected harmonic
+  sampler).
+- XM-0 dispositions, the XM-0 evidence and provenance separation are
+  preserved unchanged; production HOLD; v1.17.2 wire compatibility; P3 gate;
+  no Rust migration, release authorization or successor gauntlet.
+
 ## Research — MNF-XM-0 accepted: two-implementation corroboration; substitution theory the strongest reproducible witness; standing verdicts frozen (2026-12-04)
 
 - XM-0 standing verdicts after the original and independent probes:

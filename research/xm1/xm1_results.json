@@ -1,0 +1,975 @@
+{
+  "probe": {
+    "designation": "MNF-XM-1",
+    "protocol": "xm1_protocol.md",
+    "pre_registration_commit": "e286a9e",
+    "note": "stdlib-only gauntlet; numbers are this implementation's serialized wires; XM-0 memo numbers remain external and separate",
+    "arms": [
+      "raw",
+      "horiz",
+      "vert",
+      "med",
+      "lz",
+      "pairs",
+      "grammar",
+      "sub2d",
+      "sub1d",
+      "auto",
+      "sadic",
+      "trop-inv",
+      "harm"
+    ],
+    "budgets": {
+      "lz": "single-candidate hash window 4096",
+      "pairs": "512 replacement rounds cap",
+      "harm": "12x40 GS sweeps + 600 coarse, residual stream carries exactness",
+      "discovery": "scales {2,4}, 5 pinned view grids"
+    }
+  },
+  "rows": [
+    {
+      "fixture": "camera",
+      "heldout": false,
+      "raw": 11105,
+      "horiz": 9722,
+      "vert": 9821,
+      "med": 9478,
+      "lz": 13881,
+      "pairs": 14061,
+      "grammar": 24437,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 11116,
+      "harm": 45370
+    },
+    {
+      "fixture": "chair",
+      "heldout": false,
+      "raw": 815,
+      "horiz": 905,
+      "vert": 812,
+      "med": 901,
+      "lz": 1630,
+      "pairs": 1709,
+      "grammar": 91,
+      "sub2d": 34,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 843,
+      "harm": 34183
+    },
+    {
+      "fixture": "chair-ho",
+      "heldout": true,
+      "raw": 815,
+      "horiz": 885,
+      "vert": 784,
+      "med": 890,
+      "lz": 1627,
+      "pairs": 1710,
+      "grammar": 92,
+      "sub2d": 35,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 847,
+      "harm": 34237
+    },
+    {
+      "fixture": "chair-jit",
+      "heldout": false,
+      "raw": 826,
+      "horiz": 916,
+      "vert": 823,
+      "med": 914,
+      "lz": 1642,
+      "pairs": 1723,
+      "grammar": 111,
+      "sub2d": 39,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 859,
+      "harm": 34178
+    },
+    {
+      "fixture": "chairxp05",
+      "heldout": false,
+      "raw": 1125,
+      "horiz": 1318,
+      "vert": 1373,
+      "med": 1489,
+      "lz": 2087,
+      "pairs": 2130,
+      "grammar": 988,
+      "sub2d": 319,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 1153,
+      "harm": 35424
+    },
+    {
+      "fixture": "chairxp2",
+      "heldout": false,
+      "raw": 1743,
+      "horiz": 2172,
+      "vert": 2504,
+      "med": 2771,
+      "lz": 3294,
+      "pairs": 3100,
+      "grammar": 2210,
+      "sub2d": 1061,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 1773,
+      "harm": 38427
+    },
+    {
+      "fixture": "chairxp8",
+      "heldout": false,
+      "raw": 3561,
+      "horiz": 4451,
+      "vert": 5480,
+      "med": 5995,
+      "lz": 6103,
+      "pairs": 5130,
+      "grammar": 4794,
+      "sub2d": 3903,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 3597,
+      "harm": 45483
+    },
+    {
+      "fixture": "coins",
+      "heldout": false,
+      "raw": 14478,
+      "horiz": 12332,
+      "vert": 11927,
+      "med": 11734,
+      "lz": 17507,
+      "pairs": 17578,
+      "grammar": 29932,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 14491,
+      "harm": 48068
+    },
+    {
+      "fixture": "constant",
+      "heldout": false,
+      "raw": 44,
+      "horiz": 85,
+      "vert": 45,
+      "med": 44,
+      "lz": 21,
+      "pairs": 49,
+      "grammar": 31,
+      "sub2d": 21,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 48,
+      "harm": 58
+    },
+    {
+      "fixture": "dust-ho",
+      "heldout": false,
+      "raw": 106,
+      "horiz": 107,
+      "vert": 109,
+      "med": 110,
+      "lz": 47,
+      "pairs": 82,
+      "grammar": 207,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": 18,
+      "sadic": null,
+      "trop-inv": 127,
+      "harm": 31683
+    },
+    {
+      "fixture": "dust3",
+      "heldout": false,
+      "raw": 107,
+      "horiz": 107,
+      "vert": 106,
+      "med": 105,
+      "lz": 52,
+      "pairs": 79,
+      "grammar": 205,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": 18,
+      "sadic": null,
+      "trop-inv": 128,
+      "harm": 30784
+    },
+    {
+      "fixture": "fib-ho",
+      "heldout": true,
+      "raw": 301,
+      "horiz": 347,
+      "vert": 327,
+      "med": 328,
+      "lz": 385,
+      "pairs": 423,
+      "grammar": 296,
+      "sub2d": null,
+      "sub1d": 27,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 337,
+      "harm": 32206
+    },
+    {
+      "fixture": "fib-strong",
+      "heldout": false,
+      "raw": 236,
+      "horiz": 357,
+      "vert": 303,
+      "med": 433,
+      "lz": 683,
+      "pairs": 560,
+      "grammar": 241,
+      "sub2d": null,
+      "sub1d": 27,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 270,
+      "harm": 32953
+    },
+    {
+      "fixture": "fibonacci",
+      "heldout": false,
+      "raw": 198,
+      "horiz": 346,
+      "vert": 280,
+      "med": 323,
+      "lz": 246,
+      "pairs": 307,
+      "grammar": 225,
+      "sub2d": null,
+      "sub1d": 27,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 231,
+      "harm": 33096
+    },
+    {
+      "fixture": "grass",
+      "heldout": false,
+      "raw": 14083,
+      "horiz": 14351,
+      "vert": 14293,
+      "med": 13954,
+      "lz": 18646,
+      "pairs": 19253,
+      "grammar": 30245,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 14115,
+      "harm": 52368
+    },
+    {
+      "fixture": "moon",
+      "heldout": false,
+      "raw": 9519,
+      "horiz": 8920,
+      "vert": 8582,
+      "med": 8400,
+      "lz": 12939,
+      "pairs": 11938,
+      "grammar": 20073,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 9526,
+      "harm": 41332
+    },
+    {
+      "fixture": "page",
+      "heldout": false,
+      "raw": 13161,
+      "horiz": 11524,
+      "vert": 11070,
+      "med": 10839,
+      "lz": 16227,
+      "pairs": 16445,
+      "grammar": 27528,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 12381,
+      "harm": 45476
+    },
+    {
+      "fixture": "peano3",
+      "heldout": false,
+      "raw": 117,
+      "horiz": 115,
+      "vert": 114,
+      "med": 117,
+      "lz": 52,
+      "pairs": 120,
+      "grammar": 244,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 143,
+      "harm": 30614
+    },
+    {
+      "fixture": "periodic",
+      "heldout": false,
+      "raw": 86,
+      "horiz": 105,
+      "vert": 75,
+      "med": 74,
+      "lz": 61,
+      "pairs": 77,
+      "grammar": 44,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": 40,
+      "trop-inv": 86,
+      "harm": 6954
+    },
+    {
+      "fixture": "perxp05",
+      "heldout": false,
+      "raw": 313,
+      "horiz": 445,
+      "vert": 430,
+      "med": 453,
+      "lz": 612,
+      "pairs": 521,
+      "grammar": 827,
+      "sub2d": 326,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 320,
+      "harm": 8540
+    },
+    {
+      "fixture": "perxp2",
+      "heldout": false,
+      "raw": 846,
+      "horiz": 1161,
+      "vert": 1247,
+      "med": 1292,
+      "lz": 1712,
+      "pairs": 1360,
+      "grammar": 1911,
+      "sub2d": 1045,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 855,
+      "harm": 12344
+    },
+    {
+      "fixture": "perxp8",
+      "heldout": false,
+      "raw": 2319,
+      "horiz": 2806,
+      "vert": 3381,
+      "med": 3535,
+      "lz": 4173,
+      "pairs": 3156,
+      "grammar": 4311,
+      "sub2d": 3782,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 2342,
+      "harm": 22268
+    },
+    {
+      "fixture": "pf-ho",
+      "heldout": false,
+      "raw": 367,
+      "horiz": 378,
+      "vert": 384,
+      "med": 448,
+      "lz": 500,
+      "pairs": 404,
+      "grammar": 269,
+      "sub2d": null,
+      "sub1d": 86,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 400,
+      "harm": 35660
+    },
+    {
+      "fixture": "pf-view",
+      "heldout": false,
+      "raw": 196,
+      "horiz": 399,
+      "vert": 323,
+      "med": 303,
+      "lz": 395,
+      "pairs": 499,
+      "grammar": 186,
+      "sub2d": null,
+      "sub1d": 85,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 224,
+      "harm": 33675
+    },
+    {
+      "fixture": "plane",
+      "heldout": false,
+      "raw": 631,
+      "horiz": 378,
+      "vert": 194,
+      "med": 273,
+      "lz": 593,
+      "pairs": 1521,
+      "grammar": 1588,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 401,
+      "harm": 4581
+    },
+    {
+      "fixture": "random-noise",
+      "heldout": false,
+      "raw": 16399,
+      "horiz": 16399,
+      "vert": 16399,
+      "med": 16399,
+      "lz": 21609,
+      "pairs": 21655,
+      "grammar": 34439,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 16421,
+      "harm": 58299
+    },
+    {
+      "fixture": "rs-ho",
+      "heldout": false,
+      "raw": 271,
+      "horiz": 536,
+      "vert": 331,
+      "med": 387,
+      "lz": 759,
+      "pairs": 684,
+      "grammar": 450,
+      "sub2d": null,
+      "sub1d": 36,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 302,
+      "harm": 31778
+    },
+    {
+      "fixture": "rs-view",
+      "heldout": false,
+      "raw": 276,
+      "horiz": 619,
+      "vert": 422,
+      "med": 479,
+      "lz": 1090,
+      "pairs": 770,
+      "grammar": 246,
+      "sub2d": null,
+      "sub1d": 36,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 307,
+      "harm": 32641
+    },
+    {
+      "fixture": "text",
+      "heldout": false,
+      "raw": 11998,
+      "horiz": 11469,
+      "vert": 11393,
+      "med": 10944,
+      "lz": 15419,
+      "pairs": 15369,
+      "grammar": 26493,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 12026,
+      "harm": 45964
+    },
+    {
+      "fixture": "thue-morse",
+      "heldout": false,
+      "raw": 158,
+      "horiz": 158,
+      "vert": 182,
+      "med": 166,
+      "lz": 155,
+      "pairs": 116,
+      "grammar": 67,
+      "sub2d": 29,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 183,
+      "harm": 31574
+    },
+    {
+      "fixture": "tm1d-view",
+      "heldout": false,
+      "raw": 279,
+      "horiz": 414,
+      "vert": 459,
+      "med": 451,
+      "lz": 316,
+      "pairs": 395,
+      "grammar": 132,
+      "sub2d": null,
+      "sub1d": 28,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 310,
+      "harm": 31747
+    },
+    {
+      "fixture": "tm2d",
+      "heldout": false,
+      "raw": 159,
+      "horiz": 164,
+      "vert": 188,
+      "med": 168,
+      "lz": 157,
+      "pairs": 116,
+      "grammar": 69,
+      "sub2d": 29,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 188,
+      "harm": 31571
+    },
+    {
+      "fixture": "tm2d-ho",
+      "heldout": true,
+      "raw": 156,
+      "horiz": 166,
+      "vert": 193,
+      "med": 170,
+      "lz": 181,
+      "pairs": 152,
+      "grammar": 175,
+      "sub2d": 32,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 179,
+      "harm": 31652
+    },
+    {
+      "fixture": "tm2d-ph",
+      "heldout": false,
+      "raw": 156,
+      "horiz": 166,
+      "vert": 193,
+      "med": 170,
+      "lz": 181,
+      "pairs": 152,
+      "grammar": 175,
+      "sub2d": 32,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 179,
+      "harm": 31652
+    },
+    {
+      "fixture": "tm2dxp05",
+      "heldout": false,
+      "raw": 397,
+      "horiz": 541,
+      "vert": 695,
+      "med": 689,
+      "lz": 783,
+      "pairs": 663,
+      "grammar": 882,
+      "sub2d": 316,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 430,
+      "harm": 32864
+    },
+    {
+      "fixture": "tm2dxp2",
+      "heldout": false,
+      "raw": 991,
+      "horiz": 1398,
+      "vert": 1774,
+      "med": 1828,
+      "lz": 2046,
+      "pairs": 1547,
+      "grammar": 1916,
+      "sub2d": 1040,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 1026,
+      "harm": 35790
+    },
+    {
+      "fixture": "tm2dxp8",
+      "heldout": false,
+      "raw": 2570,
+      "horiz": 3402,
+      "vert": 4422,
+      "med": 4564,
+      "lz": 4933,
+      "pairs": 3341,
+      "grammar": 4366,
+      "sub2d": 3797,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 2609,
+      "harm": 42086
+    },
+    {
+      "fixture": "tmoxp05",
+      "heldout": false,
+      "raw": 387,
+      "horiz": 506,
+      "vert": 669,
+      "med": 567,
+      "lz": 771,
+      "pairs": 648,
+      "grammar": 872,
+      "sub2d": 311,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 421,
+      "harm": 33365
+    },
+    {
+      "fixture": "tmoxp2",
+      "heldout": false,
+      "raw": 976,
+      "horiz": 1336,
+      "vert": 1727,
+      "med": 1529,
+      "lz": 2051,
+      "pairs": 1517,
+      "grammar": 1902,
+      "sub2d": 1027,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 1015,
+      "harm": 36245
+    },
+    {
+      "fixture": "tmoxp8",
+      "heldout": false,
+      "raw": 2528,
+      "horiz": 3214,
+      "vert": 4302,
+      "med": 3901,
+      "lz": 4883,
+      "pairs": 3325,
+      "grammar": 4339,
+      "sub2d": 3753,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 2569,
+      "harm": 42202
+    },
+    {
+      "fixture": "tropical-maximum",
+      "heldout": false,
+      "raw": 578,
+      "horiz": 555,
+      "vert": 344,
+      "med": 391,
+      "lz": 660,
+      "pairs": 1442,
+      "grammar": 2624,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 600,
+      "harm": 14232
+    },
+    {
+      "fixture": "tropical-minimum",
+      "heldout": false,
+      "raw": 1790,
+      "horiz": 1037,
+      "vert": 958,
+      "med": 914,
+      "lz": 2041,
+      "pairs": 3703,
+      "grammar": 9938,
+      "sub2d": null,
+      "sub1d": null,
+      "auto": null,
+      "sadic": null,
+      "trop-inv": 1826,
+      "harm": 21302
+    }
+  ],
+  "discovery": {
+    "camera": {
+      "discovered": false
+    },
+    "chair": {
+      "discovered": true,
+      "kind": "sub2d",
+      "wire": 34
+    },
+    "chair-jit": {
+      "discovered": false
+    },
+    "chairxp05": {
+      "discovered": false
+    },
+    "chairxp2": {
+      "discovered": false
+    },
+    "chairxp8": {
+      "discovered": false
+    },
+    "coins": {
+      "discovered": false
+    },
+    "constant": {
+      "discovered": true,
+      "kind": "auto",
+      "wire": 17
+    },
+    "dust-ho": {
+      "discovered": true,
+      "kind": "auto",
+      "wire": 23
+    },
+    "dust3": {
+      "discovered": true,
+      "kind": "auto",
+      "wire": 21
+    },
+    "fib-strong": {
+      "discovered": false
+    },
+    "fibonacci": {
+      "discovered": false
+    },
+    "grass": {
+      "discovered": false
+    },
+    "moon": {
+      "discovered": false
+    },
+    "page": {
+      "discovered": false
+    },
+    "peano3": {
+      "discovered": true,
+      "kind": "auto",
+      "wire": 24
+    },
+    "periodic": {
+      "discovered": false
+    },
+    "perxp05": {
+      "discovered": false
+    },
+    "perxp2": {
+      "discovered": false
+    },
+    "perxp8": {
+      "discovered": false
+    },
+    "pf-ho": {
+      "discovered": false
+    },
+    "pf-view": {
+      "discovered": false
+    },
+    "plane": {
+      "discovered": false
+    },
+    "random-noise": {
+      "discovered": false
+    },
+    "rs-ho": {
+      "discovered": false
+    },
+    "rs-view": {
+      "discovered": false
+    },
+    "text": {
+      "discovered": false
+    },
+    "thue-morse": {
+      "discovered": true,
+      "kind": "sub2d",
+      "wire": 29
+    },
+    "tm1d-view": {
+      "discovered": false
+    },
+    "tm2d": {
+      "discovered": true,
+      "kind": "sub2d",
+      "wire": 29
+    },
+    "tm2d-ph": {
+      "discovered": false
+    },
+    "tm2dxp05": {
+      "discovered": false
+    },
+    "tm2dxp2": {
+      "discovered": false
+    },
+    "tm2dxp8": {
+      "discovered": false
+    },
+    "tmoxp05": {
+      "discovered": false
+    },
+    "tmoxp2": {
+      "discovered": false
+    },
+    "tmoxp8": {
+      "discovered": false
+    },
+    "tropical-maximum": {
+      "discovered": false
+    },
+    "tropical-minimum": {
+      "discovered": false
+    }
+  },
+  "reconstruction": {},
+  "g3_alignment": {
+    "fib-v-1-2-7": {
+      "view": [
+        1,
+        2,
+        7
+      ],
+      "wire": 27
+    },
+    "fib-v-4-1-11": {
+      "view": [
+        4,
+        1,
+        11
+      ],
+      "wire": 27
+    },
+    "fib-v-7-2-3": {
+      "view": [
+        7,
+        2,
+        3
+      ],
+      "wire": 27
+    },
+    "fib-canonical": 27
+  },
+  "perxp_regression": {
+    "perxp05": {
+      "sentinel": 2,
+      "positions_match": true,
+      "m": 81,
+      "expected_m": 81,
+      "values_match": true,
+      "values_outside_symbol_alphabet": 76,
+      "decode_len": 16384,
+      "wire": 326,
+      "byte_exact": true
+    },
+    "perxp2": {
+      "sentinel": 2,
+      "positions_match": true,
+      "m": 327,
+      "expected_m": 327,
+      "values_match": true,
+      "values_outside_symbol_alphabet": 292,
+      "decode_len": 16384,
+      "wire": 1045,
+      "byte_exact": true
+    },
+    "perxp8": {
+      "sentinel": 2,
+      "positions_match": true,
+      "m": 1310,
+      "expected_m": 1310,
+      "values_match": true,
+      "values_outside_symbol_alphabet": 1165,
+      "decode_len": 16384,
+      "wire": 3782,
+      "byte_exact": true
+    }
+  },
+  "scale_test": {
+    "fixture": "chair-256x256",
+    "canon_wire": 34,
+    "med_control": 2103,
+    "lz_control": 3453,
+    "canon_beats_med": true
+  },
+  "reconciliation": {
+    "prior_interim_run": {
+      "note": "single interim run (pre salt-path fix) measured the 12 perxp* sub2d rows as RECON-FAIL/None pending fix; every fixture/arm outside the sadic salt path was already recon-exact and is reproduced unchanged; the fixed run below is the authoritative measurement",
+      "changed_rows": [
+        "chairxp05/sub2d",
+        "chairxp2/sub2d",
+        "chairxp8/sub2d",
+        "perxp05/sub2d",
+        "perxp2/sub2d",
+        "perxp8/sub2d",
+        "tm2dxp05/sub2d",
+        "tm2dxp2/sub2d",
+        "tm2dxp8/sub2d",
+        "tmoxp05/sub2d",
+        "tmoxp2/sub2d",
+        "tmoxp8/sub2d"
+      ]
+    },
+    "changed": "12 perxp*/sub2d rows: None + RECON-FAIL -> measured, decode-exact (see perxp_regression)"
+  },
+  "rs_verified_palette": {
+    "0": 64,
+    "1": 64,
+    "2": 128,
+    "3": 128
+  },
+  "elapsed_s": 110.4
+}

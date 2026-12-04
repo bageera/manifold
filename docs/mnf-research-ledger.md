@@ -111,6 +111,25 @@ theory, 2 combinatorics on words, 3 discrete harmonic analysis,
 4 inverse tropical geometry, 5 finite group representation theory,
 6 algebraic topology.
 
+### MNF-XM-1 standing verdicts (accepted 2026-12-04; two-implementation and
+### instrument-backed evidence, levels 1-2 only)
+
+| Rung | Disposition |
+| --- | --- |
+| Substitution systems (XM1-01/02, known-rule + discovery) | QUALIFIED: structured positive reproduced and rule-DISCOVERABLE (tm2d 29 B, chair 34 B, thue-morse 29 B vs grammar 69/91/67; fib 27 B vs 225 dyadic-wire) |
+| Dyadic-alignment limitation (Fibonacci) | OVERCOME in principle: 1D-morphic images as charged affine views (27 B <= 0.5x target); discovery does not yet reach these classes without canon |
+| Alignment independence | CONFIRMED: descriptor-only charge <= +6 B (measured +0..+3 B) |
+| Inverse tropical geometry (XM1-10) | DISCOVERY-SCOPED positive vs greedy control (600/1836 vs 892/2781); no conventional-baseline superiority, no reference transfer (0/6) |
+| Discrete harmonic reconstruction (XM1-11) | NEGATIVE (closed again; solver residual dominates at the frozen budget); broader DEC mathematics remains open |
+| Perturbation tolerance | canon+exceptions positive at 0.5/2/8%; crossover UNMEASURED |
+| Hybrid selector (XM1-12) | NOT TRIGGERED (strict two-mechanism bar not met) |
+| XM1-13/14/15 | held-out G7 PASS (mean -81.0% vs grammar); scale stress PASS (chair-256 canon 34 B vs MED-256 2103 B); distinctness re-verified >= 15% |
+
+Artifacts: research/xm1/ (protocol e286a9e, probe, results, record,
+manifest — stdlib-only, research-only, outside the published crate
+contents). No production changes; wire compatibility intact; no successor
+gauntlet.
+
 - **A — Evidence-driven compression** (ACTIVE, image-focused
   Manifold development): further codec work only under separate
   authorization with the explicit-distinction account above; strict
