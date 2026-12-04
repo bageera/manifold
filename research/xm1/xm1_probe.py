@@ -938,7 +938,9 @@ def discover(name, img):
                     if not ok:
                         break
                 if ok and 1 < len(rule) <= 8:
-                    ids = {byte: i for i, byte in enumerate(sorted(rule))}
+                    allb = sorted(set(rule) |
+                                  {c for blk in rule.values() for c in blk})
+                    ids = {byte: i for i, byte in enumerate(allb)}
                     drule = {ids[b]: tuple(ids[c] for c in rule[b])
                              for b in sorted(rule)}
                     pal = {ids[b]: b for b in ids}
