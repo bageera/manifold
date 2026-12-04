@@ -209,6 +209,26 @@ gate):
 - Priority order 1-8 recorded (generalized numeration systems first;
   instrumentation repair before family expansion for return-word, blind
   discovery, local discovery revisits); literature interests, NOT an XM-3.
+### MNF18-R0 Track B CLOSED (census executed + accepted 2026-12-04)
+
+Applicability census per docs/mnf18-r0-ready.md (authorization GH
+ac33a7b / GL cd8f5d9): 36 production fixtures × 5 classes on the frozen
+qualified families with the production binary as incumbent. Verdict: 0/35
+multi-color fixtures and 0 non-degenerate classes reach the frozen >=5%
+incremental-savings entry criterion; the single hit is degenerate
+(solid_256x256 constant image, base-2 constant pair-table, 17 B vs 875 B
+incumbent, 98.06%, byte-exact mirror — disclosed in full). All five
+known-generator controls re-discovered blind with byte-exact mirrors
+(fibonacci/nu-b sub1d, u2-a/u2-b sub2d, num5 auto-table) — instrument
+alive. Repairs R1/R2 applied inside the census probe only; XM-2
+dispositions preserved (UNRESOLVED stays UNRESOLVED); R3 unnecessary
+(no local-dynamics mechanism in scope); harmonic/DEC/naive-mix never
+opened. Track C-5 native-prototype entry NOT earned; recommendation: no
+native prototype from this census. Artifacts: research/xm18/ (probe,
+JSON/CSV, record, MANIFEST). Production HOLD; wire parity; closures
+intact. Census opportunity = optimistic estimate, not a measured native
+production improvement.
+
 - Coherent external chain: XM-0 → XM-1 → XM-2 ("the mathematical
   representation affects discoverability; some discovered rules predict
   unseen observations exactly"). Preserved: production HOLD, v1.17.2 wire,

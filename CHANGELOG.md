@@ -1,4 +1,17 @@
 # Changelog
+## Research — MNF18-R0 Track B census CLOSED: no non-degenerate production applicability; degenerate single witness disclosed; controls 5/5 blind; no native prototype earned (2026-12-04)
+
+- 36-fixture census over synth/photos/heldout/heldout-photos/refs classes;
+  frozen qualified families only; production binary as incumbent.
+- 1/36 hit: solid_256x256 via base-2 constant pair-table (17 B vs 875 B,
+  98.06%, byte-exact) — degenerate, disclosed; every non-degenerate class
+  0%. Entry criterion NOT earned; no native prototype recommended.
+- Known-generator controls 5/5 blind re-discovered (fib sub1d 30, nu-b
+  sub1d 32, u2-a sub2d 30, u2-b sub2d 32, num5 auto 41 — census-wire
+  framing), byte-exact mirrors; sample-equivalent realizations noted.
+- Repairs R1/R2 census-side only; XM-2 dispositions preserved; R3 not
+  required; closed mechanisms untouched. Artifacts: research/xm18/.
+
 ## Research — MNF-XM-2 CLOSED MIXED accepted: instrumentation-vs-mathematics classification adopted; base-5 numeration + exact continuation witnesses preserved; no XM-3 (2026-12-04)
 
 - Final closure records the four-way ledger classification (measured
