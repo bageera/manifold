@@ -1,4 +1,34 @@
 # Changelog
+## Research — MNF-LTCB-2 closed POSITIVE: conditional deficit measured and generalizable; LTCB-3 authorized as a design rung (2026-12-04, isolated track; production HOLD)
+
+- LTCB-1 closure accepted (0ca9336 / 4ff1c37); KT-o1 confirmed the
+  frozen text research incumbent. LTCB-2 executed under its
+  pre-registered protocol (docs/mnf-ltcb-2-protocol.md) with the
+  economic entry threshold stated numerically before execution, and
+  CLOSED on measured evidence.
+- Census: o1 adaptation surplus (causal − oracle, same estimator) =
+  0.23–1.31 b/sym on dev, 0.42–0.74 on the qualification population —
+  concentrated: top-20 surplus contexts carry 73.8–87.0% of o1+ visits
+  and are stationary (L1 drift 0.074–0.173). Young contexts (Σ<8) pass
+  0.7–33.8% of symbols at the exact-8-bit fresh cost. Dense o2
+  sub-contexts inside rich o1 parents show retrospective H(b|ctx2)
+  0.99–3.8 b (diagnostic).
+- Zero-information controls measured: random 64 KiB KT-o1 = 8.2614
+  b/sym (the estimator's own +0.26 adaptation overhead on iid data),
+  constant 0.0206 — no spurious refinement signal.
+- Matched Laplace-o1 vs KT-o1 on the NEWLY frozen qualification
+  fixtures (tests/fixtures-text/qual-cpython-*.py, SHAs recorded; the
+  LTCB-1 held-out set not reused): −5.5%…−7.9% per file at the same
+  order — the improvement is attribution-confirmed as the estimator.
+- Threshold verdict: mean 0.5374 ≥ 0.30, min 0.4178 ≥ 0.15, all files
+  positive; concentration and stability PASS ⇒ LTCB-3 (selective
+  context modeling) AUTHORIZED as a design rung only, gated at its own
+  execution by actual serialized savings, under its own pre-
+  registration. Empirical/oracle quantities remain diagnostics, not
+  bounds. Higher orders, dictionaries, transforms, tensor models, and
+  enwik8 stay unauthorized; production HOLD; artifacts
+  research/results/ltcb2/ (gitignored).
+
 ## Research — MNF-LTCB-1 closed: KT at order-1 qualified and held-out-confirmed; order-2 family measured out at text scale (2026-12-04, isolated track; production HOLD)
 
 - LTCB-0 closure accepted (c25f4cf / 4faa268); engine portability
