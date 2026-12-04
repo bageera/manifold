@@ -12,6 +12,8 @@ exclude = [
     "scripts/",
     ".github/",
     ".gitlab-ci.yml",
+    "research/",
+    "docs/",
 ]
 license = "MIT"
 repository = "https://github.com/bageera/manifold"

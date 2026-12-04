@@ -1,0 +1,326 @@
+{
+  "probe": {
+    "designation": "MNF-XM-0 (independent implementation)",
+    "version": "xm0-gen1",
+    "note": "fresh stdlib-only implementation generated for the artifact-preservation authorization; NOT the operator's original probe; external_memo_bytes are the operator's externally reported numbers; independent_implementation_bytes are this implementation's own measurements",
+    "python": "3.9.6",
+    "deps": "stdlib only (no numpy, no Pillow, no skimage)",
+    "size": 128,
+    "entropy": "zlib -9 shared backend, fully charged representation",
+    "verification": {
+      "arms_verified": 98,
+      "fixtures": 14,
+      "expected_cells": "98 = 14 fixtures x 7 arms",
+      "exact_decode": true
+    }
+  },
+  "external_memo_bytes": {
+    "camera": [
+      8886,
+      11963,
+      22263,
+      11820
+    ],
+    "coins": [
+      11337,
+      13804,
+      28012,
+      14488
+    ],
+    "constant": [
+      45,
+      49,
+      25,
+      58
+    ],
+    "fibonacci": [
+      135,
+      325,
+      633,
+      222
+    ],
+    "grass": [
+      13137,
+      13731,
+      31551,
+      16690
+    ],
+    "moon": [
+      7276,
+      8700,
+      17433,
+      10427
+    ],
+    "page": [
+      10639,
+      11770,
+      25842,
+      13278
+    ],
+    "periodic": [
+      82,
+      91,
+      37,
+      115
+    ],
+    "plane": [
+      99,
+      109,
+      375,
+      100
+    ],
+    "random-noise": [
+      16400,
+      16414,
+      34226,
+      20151
+    ],
+    "text": [
+      10764,
+      11881,
+      26832,
+      14077
+    ],
+    "thue-morse": [
+      159,
+      167,
+      39,
+      299
+    ],
+    "tropical-maximum": [
+      187,
+      153,
+      2010,
+      744
+    ],
+    "tropical-minimum": [
+      157,
+      584,
+      1627,
+      668
+    ]
+  },
+  "independent_implementation_bytes": [
+    {
+      "fixture": "camera",
+      "raw": 11105,
+      "horiz": 9722,
+      "vert": 9821,
+      "med": 9478,
+      "trop": 11675,
+      "gram": 24437,
+      "dec": 11193,
+      "best_baseline": 9478,
+      "best_arm": "med"
+    },
+    {
+      "fixture": "coins",
+      "raw": 14478,
+      "horiz": 12332,
+      "vert": 11927,
+      "med": 11734,
+      "trop": 14996,
+      "gram": 29932,
+      "dec": 13582,
+      "best_baseline": 11734,
+      "best_arm": "med"
+    },
+    {
+      "fixture": "constant",
+      "raw": 44,
+      "horiz": 85,
+      "vert": 45,
+      "med": 44,
+      "trop": 47,
+      "gram": 31,
+      "dec": 85,
+      "best_baseline": 44,
+      "best_arm": "gram"
+    },
+    {
+      "fixture": "fibonacci",
+      "raw": 198,
+      "horiz": 346,
+      "vert": 280,
+      "med": 323,
+      "trop": 217,
+      "gram": 225,
+      "dec": 555,
+      "best_baseline": 198,
+      "best_arm": "raw"
+    },
+    {
+      "fixture": "grass",
+      "raw": 14083,
+      "horiz": 14351,
+      "vert": 14293,
+      "med": 13954,
+      "trop": 15364,
+      "gram": 30245,
+      "dec": 15977,
+      "best_baseline": 13954,
+      "best_arm": "med"
+    },
+    {
+      "fixture": "moon",
+      "raw": 9519,
+      "horiz": 8920,
+      "vert": 8582,
+      "med": 8400,
+      "trop": 10694,
+      "gram": 20073,
+      "dec": 10053,
+      "best_baseline": 8400,
+      "best_arm": "med"
+    },
+    {
+      "fixture": "page",
+      "raw": 13161,
+      "horiz": 11524,
+      "vert": 11070,
+      "med": 10839,
+      "trop": 12073,
+      "gram": 27528,
+      "dec": 12802,
+      "best_baseline": 10839,
+      "best_arm": "med"
+    },
+    {
+      "fixture": "periodic",
+      "raw": 86,
+      "horiz": 105,
+      "vert": 75,
+      "med": 74,
+      "trop": 129,
+      "gram": 44,
+      "dec": 134,
+      "best_baseline": 74,
+      "best_arm": "gram"
+    },
+    {
+      "fixture": "plane",
+      "raw": 631,
+      "horiz": 378,
+      "vert": 194,
+      "med": 273,
+      "trop": 746,
+      "gram": 1588,
+      "dec": 513,
+      "best_baseline": 194,
+      "best_arm": "vert"
+    },
+    {
+      "fixture": "random-noise",
+      "raw": 16399,
+      "horiz": 16399,
+      "vert": 16399,
+      "med": 16399,
+      "trop": 16444,
+      "gram": 34439,
+      "dec": 21682,
+      "best_baseline": 16399,
+      "best_arm": "raw"
+    },
+    {
+      "fixture": "text",
+      "raw": 11998,
+      "horiz": 11469,
+      "vert": 11393,
+      "med": 10944,
+      "trop": 12289,
+      "gram": 26493,
+      "dec": 13187,
+      "best_baseline": 10944,
+      "best_arm": "med"
+    },
+    {
+      "fixture": "thue-morse",
+      "raw": 158,
+      "horiz": 158,
+      "vert": 182,
+      "med": 166,
+      "trop": 183,
+      "gram": 67,
+      "dec": 310,
+      "best_baseline": 158,
+      "best_arm": "gram"
+    },
+    {
+      "fixture": "tropical-maximum",
+      "raw": 578,
+      "horiz": 555,
+      "vert": 344,
+      "med": 391,
+      "trop": 892,
+      "gram": 2624,
+      "dec": 428,
+      "best_baseline": 344,
+      "best_arm": "vert"
+    },
+    {
+      "fixture": "tropical-minimum",
+      "raw": 1790,
+      "horiz": 1037,
+      "vert": 958,
+      "med": 914,
+      "trop": 2781,
+      "gram": 9938,
+      "dec": 2062,
+      "best_baseline": 914,
+      "best_arm": "med"
+    }
+  ],
+  "fixture_provenance": {
+    "camera": {
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.0/skimage/data/camera.png",
+      "file_bytes": 139512,
+      "sha256": "b0793d2adda0fa6ae899c03989482bff9a42d3d5690fc7e3648f2795d730c23a",
+      "processing": "stdlib PNG decode (chunks + IDAT filters here), ITU-R 601 luma, box-average downscale to 128x128"
+    },
+    "coins": {
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.0/skimage/data/coins.png",
+      "file_bytes": 75825,
+      "sha256": "f8d773fc9cfa6f4d8e5942dc34d0a0788fcaed2a4fefbbed0aef5398d7ef4cba",
+      "processing": "stdlib PNG decode (chunks + IDAT filters here), ITU-R 601 luma, box-average downscale to 128x128"
+    },
+    "text": {
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.0/skimage/data/text.png",
+      "file_bytes": 42704,
+      "sha256": "bd84aa3a6e3c9887850d45d606c96b2e59433fbef50338570b63c319e668e6d1",
+      "processing": "stdlib PNG decode (chunks + IDAT filters here), ITU-R 601 luma, box-average downscale to 128x128"
+    },
+    "moon": {
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.0/skimage/data/moon.png",
+      "file_bytes": 50177,
+      "sha256": "78739619d11f7eb9c165bb5d2efd4772cee557812ec847532dbb1d92ef71f577",
+      "processing": "stdlib PNG decode (chunks + IDAT filters here), ITU-R 601 luma, box-average downscale to 128x128"
+    },
+    "page": {
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.0/skimage/data/page.png",
+      "file_bytes": 47679,
+      "sha256": "341a6f0a61557662b02734a9b6e56ec33a915b2c41886b97509dedf2a43b47a3",
+      "processing": "stdlib PNG decode (chunks + IDAT filters here), ITU-R 601 luma, box-average downscale to 128x128"
+    },
+    "grass": {
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.0/skimage/data/grass.png",
+      "file_bytes": 217893,
+      "sha256": "b6b6022426b38936c43a4ac09635cd78af074e90f42ffa8227ac8b7452d39f89",
+      "processing": "stdlib PNG decode (chunks + IDAT filters here), ITU-R 601 luma, box-average downscale to 128x128"
+    }
+  },
+  "synthetic_generators": {
+    "constant": "0xC0 everywhere",
+    "plane": "(2*y + x) mod 256",
+    "tropical-minimum": "min of 5 seeded x256 fixed-point affine planes (seed 0x51), gray = clamp(F>>8)",
+    "tropical-maximum": "max of 5 seeded planes (seed 0x77)",
+    "periodic": "16x16 checker = 255*((x//16 + y//16) mod 2)",
+    "thue-morse": "255 * (parity-of-popcount(x) xor ...(y))",
+    "fibonacci": "Fibonacci word (A->AB, B->A) x12 (len 233); 255 where word[(x + 2*y) mod len] == 'A'",
+    "random-noise": "random.Random(20261204).randbytes(16384)"
+  },
+  "artifact_digests": {
+    "xm0_probe.py": "4d8a5d41709ea536738f2ba5a47b6e25a342d9c92f18ba7e9892dc2049c58293",
+    "xm0_results.csv": "42cd286f3d05ce055717ecfaae77bada03d5f001342984a9610d777e4f264dc7",
+    "xm0_results.json": "8d4d779e2459261579006b9691b33341c5236a91e4df691729586e049043f2ee (computed over the file with this self-digest placeholder replaced by the empty string)"
+  }
+}

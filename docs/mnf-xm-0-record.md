@@ -129,3 +129,84 @@ qualification or independently frozen candidate selection. The
 positive witnesses establish mathematical applicability under the
 tested conditions, not production competitiveness. Production v1.17.2
 untouched; all closures and the frozen research discipline intact.
+
+## 7. Independently generated artifacts (2026-12-04, per the
+artifact-preservation authorization)
+
+The original memo artifacts were NOT located on this machine (externally
+held). Under the artifact-preservation-only authorization, a NEW,
+stdlib-only Python implementation of XM-0 was generated in
+`research/xm0/` — it is NOT a re-run of the operator's probe, and no
+numbers below are merged with §2's externally reported table.
+
+Artifacts + SHA-256 (see `research/xm0/MANIFEST.md` for the full
+manifest, provenance, dependencies and reproduction instructions):
+
+| artifact | sha256 |
+| --- | --- |
+| xm0_probe.py | 4d8a5d41709ea536738f2ba5a47b6e25a342d9c92f18ba7e9892dc2049c58293 |
+| xm0_results.csv | 42cd286f3d05ce055717ecfaae77bada03d5f001342984a9610d777e4f264dc7 |
+| xm0_results.json | 91ffee03ab3c9a824a59e07facf43eb95c608b524358718d4ad330611a3a3355 |
+| xm0_results MANIFEST.md | 3a3727aff7f579065c78b66856972a6ca7985d89f81a75dcebc946cbdae0f680 |
+
+- Dependencies: Python 3 stdlib ONLY (PNG chunk/inflate/filter decoding,
+  ITU-R 601 luma, box-average 128×128 downscale, varints, Kruskal MST
+  implemented in-probe). Reference fixtures fetched from
+  scikit-image/scikit-image at tag v0.25.0 (per-URL SHA-256 in the
+  JSON) and cached under `research/xm0/fixtures/`.
+- Verification: exact reconstruction asserted for every arm of every
+  fixture (98/98 = 14 fixtures × 7 arms) — this implementation's own
+  decode mirrors.
+- Fixture generators disclosed with fixed seeds in the JSON
+  (`synthetic_generators`); my synthetic fixtures use different seeds/
+  constructions than the memo's, so byte equality with §2 is neither
+  expected nor claimed — the comparison target is the qualitative
+  disposition pattern.
+
+### Independently measured results (`independent_implementation_bytes`)
+
+| fixture | best base | tropical | grammar | dec |
+| --- | --- | --- | --- | --- |
+| camera | 9,478 | 11,675 | 24,437 | 11,193 |
+| coins | 11,734 | 14,996 | 29,932 | 13,582 |
+| constant | 44 | 47 | 31 | 85 |
+| fibonacci | 198 | 217 | 225 | 555 |
+| grass | 13,954 | 15,364 | 30,245 | 15,977 |
+| moon | 8,400 | 10,694 | 20,073 | 10,053 |
+| page | 10,839 | 12,073 | 27,528 | 12,802 |
+| periodic | 74 | 129 | 44 | 134 |
+| plane | 194 | 746 | 1,588 | 513 |
+| random-noise | 16,399 | 16,444 | 34,439 | 21,682 |
+| text | 10,944 | 12,289 | 26,493 | 13,187 |
+| thue-morse | 158 | 183 | 67 | 310 |
+| tropical-maximum | 344 | 892 | 2,624 | 428 |
+| tropical-minimum | 914 | 2,781 | 9,938 | 2,062 |
+
+### Reproduction verdicts (independent implementation, reported separately)
+
+- **Substitution theory: structured positive QUALITATIVELY
+  REPRODUCED** — Thue–Morse 158 → 67 B (−57.6%), Periodic 86 → 44 B,
+  Constant 44 → 31 B; Fibonacci still negative (198 → 225 B: the
+  dyadic-alignment limitation reproduces); reference images 0/6
+  (no transfer, as externally reported).
+- **Tropical: narrow positive NOT reproduced under this
+  implementation's greedy fitting** (0/14; e.g. my tropical-maximum
+  fixture 344 → 892 B). This is CONSISTENT with the memo's own
+  conclusion — greedy plane fitting does not recover generating
+  expressions even when they exist — and it reinforces that the open
+  question is tropical polynomial DISCOVERY, not envelope encoding.
+  The memo's −18.18% witness remains externally reported only.
+- **DEC spanning-tree: negative REPRODUCED** on every fixture
+  (reference aggregate ≈ +10–25%); the MST mechanism's cost problem is
+  implementation-robust, leaving the broader DEC mathematics (harmonic
+  reconstruction, Hodge, cohomology) as the open thread.
+
+### Boundary
+
+`research/` and `docs/` are excluded from the published crate contents
+(`Cargo.toml` package exclude; verified: `research` count = 0 in the
+repackaged crate) — the artifacts stay outside the production build,
+crate contents, and codec surface. This authorization covers artifact
+preservation only: no further mathematical experiments, no Rust
+migration, no production promotion.
+
