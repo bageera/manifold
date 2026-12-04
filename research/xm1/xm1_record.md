@@ -198,3 +198,43 @@ G8 NOT TRIGGERED, XM1-14 PASS, XM1-15 PASS against tested controls.
   promotion gate, LTCB closure, XM-0 provenance separation, all prior
   negative dispositions, separate authorization for any further codec
   experiment. No successor gauntlet authorized by this closure.
+
+## 10. Final closure (2026-12-04, accepted as reported at GH 71f68be / GL 6e04281)
+
+Consolidated mathematical position (accepted):
+
+| Direction | Standing disposition |
+| --- | --- |
+| Uniform and nonuniform substitution systems | Structured positive |
+| Symbolic dynamics | Structured positive |
+| Alignment-independent representation | Positive within tested scope |
+| Bounded rule discovery | Positive, limited coverage |
+| Automatic sequences and numeration systems | Positive mathematical witnesses |
+| Inverse tropical geometry | Discovery-positive; compression applicability unqualified |
+| DEC spanning-tree representation | Closed negative |
+| Discrete harmonic reconstruction | Closed negative |
+| Hodge decomposition and cohomology | Untested |
+| Natural-image transfer | Unresolved |
+| Native Manifold competitiveness | Unmeasured |
+
+Standing project state: Manifold v1.17.2 published and unchanged; production
+HOLD; P3 qualified, awaiting separate promotion; LTCB completed; XM-0/XM-1
+closed with evidence preserved; XM-2 NOT authorized; Frontiers B/C open for
+mathematical exploration.
+
+Extended theoretical agenda (accepted; literature and theoretical
+exploration subjects, NOT an implementation backlog):
+
+| Subject | Question |
+| --- | --- |
+| Recognizability theory | Under what conditions can an underlying generating rule be recovered from observations? |
+| Numeration theory | Can alternative coordinate systems reveal otherwise hidden mathematical order? |
+| Morphic complexity | Can we characterize the minimum complexity of a generating system? |
+| Local symbolic dynamics | Can globally irregular images contain locally recursive mathematical structures? |
+| Mixed symbolic systems | Can multiple generating systems coexist within one economical description? |
+| Algebraic representation theory | Can different generating systems share a common algebraic structure? |
+
+Accepted frontier statement: the next intellectual frontier is the
+relationship between observable complexity and the complexity of its
+underlying generating rules — beyond compression itself, independent of
+Manifold's development schedule.

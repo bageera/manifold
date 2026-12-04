@@ -1,4 +1,21 @@
 # Changelog
+## Research — MNF-XM-1 final closure accepted (GH 71f68be / GL 6e04281): consolidated mathematical position frozen; theory agenda extended to algebraic representation theory (2026-12-04)
+
+- Standing dispositions frozen: uniform/nonuniform substitutions and
+  symbolic dynamics structured positive; alignment-independence positive in
+  scope; bounded discovery positive limited; numeration witnesses positive;
+  inverse tropical discovery-positive (applicability unqualified); DEC
+  spanning-tree + discrete harmonic closed negative; Hodge/cohomology
+  untested; natural-image transfer unresolved; native competitiveness
+  unmeasured. XM-2 NOT authorized; XM-0/XM-1 evidence preserved.
+- Theory agenda extended (literature subjects, not a backlog):
+  recognizability theory, numeration theory, morphic complexity, local
+  symbolic dynamics, mixed symbolic systems, algebraic representation
+  theory. Frontier question: observable complexity versus the complexity of
+  its underlying generating rules.
+- Production HOLD; v1.17.2 unchanged; P3 awaiting separate promotion; LTCB
+  completed; all prior negative dispositions intact.
+
 ## Research — MNF-XM-1 CLOSED (accepted at GH 0147d2b / GL 4e8f304): substitution family the strongest mathematical candidate; harmonic + DEC tested mechanisms closed; no successor gauntlet (2026-12-04)
 
 - Acceptance records the final gate table (G1 PASS, G2 PASS, G3 PASS, G4

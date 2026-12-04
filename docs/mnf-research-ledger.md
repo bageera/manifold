@@ -159,6 +159,14 @@ Peano dispatch slip = instrumentation limitation (byte-exact evidence stands;
 not an independently executed designated arm). Harmonic sampler correction
 stays visible (4910 -> 58 B on constant) without conflating measurements.
 
+XM-1 FINAL CLOSURE accepted (GH 71f68be / GL 6e04281). Standing state:
+v1.17.2 published; production HOLD; P3 awaiting separate promotion; LTCB
+completed; XM-2 NOT authorized; Frontiers B/C open. Extended theoretical
+agenda (literature only): recognizability theory, numeration theory, morphic
+complexity, local symbolic dynamics, mixed symbolic systems, algebraic
+representation theory. Accepted frontier: the relationship between
+observable complexity and the complexity of its generating rules.
+
 - **A — Evidence-driven compression** (ACTIVE, image-focused
   Manifold development): further codec work only under separate
   authorization with the explicit-distinction account above; strict
