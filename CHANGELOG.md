@@ -1,4 +1,21 @@
 # Changelog
+## Research — MNF18-R2 EXECUTED + CLOSED: no adaptive-profile candidate clears the frozen gates; measured closure (2026-12-05)
+
+- Gates: (a) retention PASS 6/8 byte-identity vs the exhaustive oracle
+  (2 censored, 0 mismatch); (b) balanced cuts maximum wall 6.74x PASS;
+  (c) wire +6.36% above maximum FAIL; (d) marginal B/s NEGATIVE in every
+  class FAIL; (e) large-image caps FAIL (unconditional MNF9 arm).
+  adaptive_justified = false - no candidate earns implementation entry.
+- Attribution: maximum arms pick the mix backend 29/36; atlas family
+  worth +32.03% wire (geom atlas-conditioned); model loop 99.5% of
+  candidate-eval wall (1 p1b pass, repetition censored by rung budget).
+  LCG synth pair self-consistent with the R1-committed generator (36/36
+  real digests reproduce R0).
+- Ranked recommendations returned for separate authorization: no
+  adaptive profile; default-profile question blocked on a measured
+  model-loop cost reduction; no ordering/framing/constant-field work.
+  Production HOLD; wire parity.
+
 ## Research — MNF18-R1 closure accepted; MNF18-R2 (Profile Economics and Bounded Search) PRE-REGISTERED return-only (2026-12-05)
 
 - R1 accepted with all disclosures; existing-profile selection is the

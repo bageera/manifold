@@ -1,0 +1,320 @@
+{
+  "gates": {
+    "retention": "byte-identical winners (100%)",
+    "wall_reduction_min_x": 2.0,
+    "wire_within_max_pct": 2.0,
+    "marginal_b_per_s_min": 50.0,
+    "large_caps": "wall<=300s@2048^2 / <=580s@4096^2, RSS<=2500MB"
+  },
+  "class_attr": {
+    "synth": {
+      "n": 5,
+      "default": 207249,
+      "balanced": 198170,
+      "maximum": 197975,
+      "bal_wall": 8.08,
+      "max_wall": 59.730000000000004,
+      "picks": 2
+    },
+    "photos": {
+      "n": 10,
+      "default": 548098,
+      "balanced": 313090,
+      "maximum": 279512,
+      "bal_wall": 19.54,
+      "max_wall": 146.46,
+      "picks": 0
+    },
+    "heldout": {
+      "n": 5,
+      "default": 132007,
+      "balanced": 30004,
+      "maximum": 29324,
+      "bal_wall": 15.209999999999999,
+      "max_wall": 68.83999999999999,
+      "picks": 0
+    },
+    "heldout-photos": {
+      "n": 10,
+      "default": 531671,
+      "balanced": 291527,
+      "maximum": 261492,
+      "bal_wall": 22.439999999999998,
+      "max_wall": 159.26999999999998,
+      "picks": 0
+    },
+    "refs": {
+      "n": 6,
+      "default": 925779,
+      "balanced": 589849,
+      "maximum": 569216,
+      "bal_wall": 61.72,
+      "max_wall": 421.72999999999996,
+      "picks": 0
+    },
+    "large": {
+      "n": 2,
+      "default": 15701532,
+      "balanced": 0,
+      "maximum": 0,
+      "bal_wall": 0.0,
+      "max_wall": 0.0,
+      "picks": 0,
+      "censored": [
+        "synth_2048_lcg:balanced:censored-frozen-cap",
+        "synth_2048_lcg:maximum:censored-frozen-cap",
+        "synth_4096_lcg:balanced:censored-frozen-cap",
+        "synth_4096_lcg:maximum:censored-frozen-cap"
+      ]
+    }
+  },
+  "mnf9_picks_total": 2,
+  "maximum_backend_freq": {
+    "backend=1 planar=False zstd=False": 5,
+    "backend=1 planar=True zstd=False": 2,
+    "backend=7 planar=False zstd=False": 7,
+    "backend=7 planar=True zstd=False": 22
+  },
+  "ablation": {
+    "atlas": {
+      "n": 8,
+      "wire": 678916,
+      "avg_wall": 0.066,
+      "delta_vs_atlas": 0.0
+    },
+    "noatlas": {
+      "n": 8,
+      "wire": 896379,
+      "avg_wall": 0.015,
+      "delta_vs_atlas": 32.03
+    },
+    "noatlas_geom": {
+      "n": 8,
+      "wire": 896379,
+      "avg_wall": 0.015,
+      "delta_vs_atlas": 32.03
+    }
+  },
+  "retention": {
+    "pass_n": 6,
+    "censored_n": 2,
+    "mismatch_n": 0,
+    "pass_fixtures": [
+      "gradient_320x240",
+      "noise_256x256",
+      "repeat_256x256",
+      "screenshot_640x400",
+      "solid_256x256",
+      "plaid_192"
+    ],
+    "censored_fixtures": [
+      "coins",
+      "camera"
+    ],
+    "wall_saved_s": 186.8
+  },
+  "scaling_sweep": [
+    {
+      "fixture": "solid_32",
+      "default": 57,
+      "balanced": 36,
+      "maximum": 36
+    },
+    {
+      "fixture": "gradient_32",
+      "default": 121,
+      "balanced": 58,
+      "maximum": 58
+    },
+    {
+      "fixture": "solid_48",
+      "default": 70,
+      "balanced": 36,
+      "maximum": 36
+    },
+    {
+      "fixture": "gradient_48",
+      "default": 144,
+      "balanced": 58,
+      "maximum": 58
+    },
+    {
+      "fixture": "solid_64",
+      "default": 87,
+      "balanced": 36,
+      "maximum": 36
+    },
+    {
+      "fixture": "gradient_64",
+      "default": 335,
+      "balanced": 58,
+      "maximum": 58
+    },
+    {
+      "fixture": "solid_96",
+      "default": 137,
+      "balanced": 36,
+      "maximum": 36
+    },
+    {
+      "fixture": "gradient_96",
+      "default": 319,
+      "balanced": 58,
+      "maximum": 58
+    },
+    {
+      "fixture": "solid_128",
+      "default": 207,
+      "balanced": 36,
+      "maximum": 36
+    },
+    {
+      "fixture": "gradient_128",
+      "default": 420,
+      "balanced": 58,
+      "maximum": 58
+    },
+    {
+      "fixture": "solid_192",
+      "default": 407,
+      "balanced": 36,
+      "maximum": 36
+    },
+    {
+      "fixture": "gradient_192",
+      "default": 623,
+      "balanced": 58,
+      "maximum": 58
+    },
+    {
+      "fixture": "solid_256",
+      "default": 687,
+      "balanced": 36,
+      "maximum": 36
+    },
+    {
+      "fixture": "gradient_256",
+      "default": 1039,
+      "balanced": 58,
+      "maximum": 58
+    }
+  ],
+  "large_repro": [
+    {
+      "fixture": "synth_2048_lcg",
+      "default": {
+        "sha": "b0f7dd1d1992cd11c581be17ab2bd1ed3e90cf9fb9e290035b0d3aae893e999f",
+        "wall": 3.68,
+        "ms": 3636,
+        "size": 3239972
+      },
+      "balanced": "carried-from-R1-cap-censored",
+      "maximum": "carried-from-R1-cap-censored"
+    },
+    {
+      "fixture": "synth_4096_lcg",
+      "default": {
+        "sha": "be793cb4f1a18a961e737fc441b7a66d3a97fe0265994a565f678e30872ca682",
+        "wall": 14.11,
+        "ms": 13941,
+        "size": 12461560
+      },
+      "balanced": "carried-from-R1-cap-censored",
+      "maximum": "carried-from-R1-cap-censored"
+    }
+  ],
+  "r2_08": {
+    "a_retention": "PASS \u2014 6/8 byte-identical winners vs the exhaustive oracle; 2 heavy fixtures censored at the rung budget (camera, coins); zero mismatches",
+    "b_wall_reduction": {
+      "value": 6.74,
+      "gate": 2.0
+    },
+    "c_wire_vs_max": {
+      "value": 6.36,
+      "gate": 2.0
+    },
+    "d_marginal_b_per_s": {
+      "synth": {
+        "dwire": -195,
+        "dwall": 51.65,
+        "n": 5,
+        "b_per_s": -3.8
+      },
+      "photos": {
+        "dwire": -33578,
+        "dwall": 126.91999999999999,
+        "n": 10,
+        "b_per_s": -264.6
+      },
+      "heldout": {
+        "dwire": -680,
+        "dwall": 53.629999999999995,
+        "n": 5,
+        "b_per_s": -12.7
+      },
+      "heldout-photos": {
+        "dwire": -30035,
+        "dwall": 136.82999999999998,
+        "n": 10,
+        "b_per_s": -219.5
+      },
+      "refs": {
+        "dwire": -20633,
+        "dwall": 360.01,
+        "n": 6,
+        "b_per_s": -57.3
+      },
+      "all": {
+        "dwire": -85121,
+        "dwall": 729.04,
+        "n": 36,
+        "b_per_s": -116.8
+      },
+      "class_optimal": {
+        "synth": "balanced",
+        "photos": "balanced",
+        "heldout": "balanced",
+        "heldout-photos": "balanced",
+        "refs": "balanced",
+        "all": "balanced"
+      }
+    },
+    "e_large_caps": "FAIL for every mnf8 arm as shipped: both balanced and maximum cap-exceed on 2048^2/4096^2 (unconditional MNF9 exact-generative arm); only the shipped default stays inside the caps at scale",
+    "per_class_optimum": {
+      "synth": "balanced",
+      "photos": "balanced",
+      "heldout": "balanced",
+      "heldout-photos": "balanced",
+      "refs": "balanced",
+      "all": "balanced"
+    },
+    "verdict": {
+      "g_b_pass": true,
+      "g_c_pass": false,
+      "g_d_pass": false,
+      "g_e_pass": false,
+      "adaptive_justified": false,
+      "note": "class-routed balanced stays -39.3%/-43.0% wire territory only where marginal B/s clears 50; large images stay default-only because the mnf9 arm is unconditional"
+    }
+  },
+  "validation": [
+    {
+      "fixture": "camera",
+      "wall": 119.06,
+      "ms": 119049,
+      "ok": true
+    },
+    {
+      "fixture": "coins",
+      "wall": 52.9,
+      "ms": 52892,
+      "ok": true
+    },
+    {
+      "fixture": "plaid_192",
+      "wall": 16.81,
+      "ms": 16813,
+      "ok": true
+    }
+  ]
+}

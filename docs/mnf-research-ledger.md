@@ -332,6 +332,40 @@ candidates.
   Intended v1.18.0 objective: computational practicality of existing
   compression, no new mathematics. Production HOLD; wire parity.
 
+  MNF18-R2 EXECUTED and CLOSED (2026-12-05; record docs/mnf18-r2-record.md;
+  commit this tree): census stage times A 2,210.9 s (rung-budget overrun
+  disclosed: in-flight capped arms), B 1.2 s, E 281.8 s, D 532.8 s,
+  F 39.0 s, G 652.5 s; total ~62 min < 2 h. R2-00 36/36 real-fixture
+  digests reproduce R0 byte-exact, R1 sizes 38/38 (LCG synth pair
+  self-consistent with the R1-committed generator — population note).
+  R2-01 attribution: maximum arms pick backend 7 (mix) on 29/36,
+  zstd-19 on 7/36; 2 MNF9 picks. R2-02 ablation (existing CLI forms on
+  the 8-fixture cohort): atlas-off costs +32.03% wire (atlas exact-
+  reference family is the default-path win); geom delta 0.00% on this
+  cohort (measured atlas-conditioned dependency: without atlas there is
+  nothing to transform); MNF9 arm not-ablable by existing instruments.
+  R2-03: MNF9 cost attributable only as the balanced-vs-default
+  whole-run delta (classified limitation) + large-image cap behavior.
+  R2-04: 1 p1b pass (>=3-rep plan censored by the 20-min rung budget,
+  disclosed): model loop 99.5% of candidate-eval wall. R2-05 retention:
+  6/8 byte-identical winners vs the P1D6_EXHAUSTIVE oracle (2 censored,
+  0 mismatches; 186.8 s oracle wall saved by bounded certificates).
+  R2-06/09: sweep shows balanced/maximum flat 36/58 B down to 32^2;
+  large repro caps re-confirmed. R2-07 frontier: balanced dominates
+  maximum for wall-weighted cost; maximum is the wire edge; large
+  images default-only. R2-08 verdict (five frozen gates): (a) PASS,
+  (b) PASS 6.74x, (c) FAIL +6.36% wire, (d) FAIL - maximum's marginal
+  bytes earn NEGATIVE B/s in every class (-3.8..-264.6), (e) FAIL
+  large caps -> adaptive_justified = FALSE. R2-10 wall validation 3/3
+  divergence-gate pass. R2-11: NO candidate earns implementation entry
+  under the frozen gates (the anticipated possibility realized);
+  ranked recommendations returned: no adaptive profile; the R1
+  default-profile question remains blocked on a model-loop cost
+  reduction (measured lever, 99.5% share; separation of model-call
+  frequency vs per-call cost left to any future authorization); no
+  ordering/framing/constant-field work. Production HOLD; wire parity;
+  closures intact.
+
 - Coherent external chain: XM-0 → XM-1 → XM-2 ("the mathematical
   representation affects discoverability; some discovered rules predict
   unseen observations exactly"). Preserved: production HOLD, v1.17.2 wire,
