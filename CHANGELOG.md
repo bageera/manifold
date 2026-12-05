@@ -1,4 +1,18 @@
 # Changelog
+## Research — P3-G1..G6 promotion qualification EXECUTED: parity/determinism/resources/large-image/regression all PASS, end-to-end production win ~zero; recommendation NO PROMOTION (2026-12-04)
+
+- Isolated candidate (backend-major mix-arm ordering, MNF18_P3_ORDER gate,
+  src/mnf8.rs only; default path byte-identical) qualified against the
+  frozen protocol on the actual production binary: G1 wire digests
+  identical 38/38 + verify PASS; G2 totals 8.05->8.01 s (-0.5%) with
+  composition counters measured separately (plaid -3.5% symbols,
+  screenshot -0.96%); G3 RSS 260 MB max; G4 zero determinism mismatch;
+  G5 caps PASS (4096^2 mnf8-maximum instrument profile >600 s disclosed);
+  G6 make gate 109/109 + consumer roundtrip.
+- No promotion recommended; candidate preserved in-repo as a qualified,
+  isolated, re-runnable gate; v1.18.0 scope unchanged — release decision
+  returns to explicit authorization. Production HOLD; closures intact.
+
 ## Research — MNF18-R0 Track B census CLOSED: no non-degenerate production applicability; degenerate single witness disclosed; controls 5/5 blind; no native prototype earned (2026-12-04)
 
 - 36-fixture census over synth/photos/heldout/heldout-photos/refs classes;

@@ -229,6 +229,25 @@ JSON/CSV, record, MANIFEST). Production HOLD; wire parity; closures
 intact. Census opportunity = optimistic estimate, not a measured native
 production improvement.
 
+### P3-G1..G6 PROMOTION QUALIFICATION executed (2026-12-04; record under
+research/xm18/p3_qual_record.md; commit ca5f8ec / GL 4307c31)
+
+Production-path gates measured on the ACTUAL default encoder, 38 fixtures
+x 3 interleaved repeats: G1 PASS (all wire digests identical baseline vs
+candidate + verify PASS 38/38), G2 end-to-end 8.05->8.01 s (-0.5%; 13
+faster/3 slower - within variance; composition counters on the mnf8
+instrument subset: dominated 125->125 / 120->117, mix symbol work -3.5%
+plaid, -0.96% screenshot), G3 RSS max 260 MB (no growth), G4 PASS (zero
+determinism mismatch), G5 PASS under frozen caps (2048^2 1.32 s/71 MB;
+4096^2 5.30 s/222-260 MB; non-default mnf8=maximum instrument profile
+>600 s at 4096^2 disclosed), G6 PASS (make gate 109/109, roundtrip RC=0).
+Frozen abort conditions: not triggered. RECOMMENDATION: NO PROMOTION -
+no measured end-to-end production win; the ordering candidate remains
+in-repo qualified and isolated (MNF18_P3_ORDER, OFF by default, wire
+identity proven). v1.18.0 therefore has no production content change
+under Track C; release decision returns to explicit authorization.
+Production HOLD; wire parity; all closures intact.
+
 - Coherent external chain: XM-0 → XM-1 → XM-2 ("the mathematical
   representation affects discoverability; some discovered rules predict
   unseen observations exactly"). Preserved: production HOLD, v1.17.2 wire,
