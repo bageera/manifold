@@ -77,10 +77,16 @@ candidate qualified byte-neutral on the real production path but
 economically unqualified (−0.5% ≈ variance — **no promotion**; candidate
 kept in-repo isolated behind the OFF-by-default `MNF18_P3_ORDER` gate),
 so v1.18.0 ships no production change. MNF18-R1 (production opportunity
-census: wire-byte decomposition, framing economics, stage profiling,
-resource scaling, measured opportunity ranking) is pre-registered
-return-only ([docs/mnf18-r1-protocol.md](docs/mnf18-r1-protocol.md)) and
-awaits separate execution authorization.
+census) executed and closed 2026-12-05
+([docs/mnf18-r1-census-record.md](docs/mnf18-r1-census-record.md)): the
+same binary's opt-in MNF8 profiles emit -39.3%/-43.0% wire vs the
+shipped-default MNF5 path at 6.5x-42x encode wall; format framing
+measured immaterial; the measured opportunity is a default-profile-
+selection question returned for separate authorization. MNF18-R2
+(profile economics and bounded search: model-loop attribution, bounded-
+search retention, Pareto frontier) is pre-registered
+([docs/mnf18-r2-protocol.md](docs/mnf18-r2-protocol.md)) awaiting
+separate execution authorization.
 
 Identifier map: **Manifold v1.17.2** = the library release; **MNF9** = the
 generative file format's magic; **MNF10** = the research program's milestone

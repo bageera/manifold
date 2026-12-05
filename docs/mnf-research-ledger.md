@@ -300,6 +300,38 @@ authorization; v1.18.0 NOT published under the Track C scope.
   reported, census total ~89 min < 2 h. verify PASS 100% on every
   census wire; production HOLD; wire parity; closures intact.
 
+ACCEPTANCE (2026-12-05 memo): MNF18-R1 closure accepted (GH 31ba704 /
+GL 6a653c3) with all measured findings, timing-instrument limitations,
+per-rung deviations and unclassified wire buckets preserved; existing-
+profile selection stands as the only compression opportunity passing the
+frozen R1 entry criterion; container framing, degenerate constant-field
+representations and small-image overhead are excluded as v1.18.0
+candidates.
+
+  MNF18-R2 PRE-REGISTERED, RETURN-ONLY (protocol docs/mnf18-r2-protocol.md,
+  committed with this acceptance — no probe, no runs, awaiting separate
+  execution authorization): Profile Economics and Bounded Search
+  R2-00..11, measurement-first. Rungs: family attribution of the
+  balanced/maximum gains from CLI-native attribution lines; portfolio
+  ablation via EXISTING instruments only (not-ablable switches reported,
+  never hacked); unconditional-MNF9-arm isolation (cost, bytes, pick
+  frequency, large-image cap explanation); model-loop/candidate-eval
+  costs (p1b + D6, model_calls column); bounded-search retention with
+  byte-equality winners vs the MNF17_P1D6_EXHAUSTIVE oracle; large-image
+  scalability with EXPLICIT censoring markers; Pareto frontier
+  (wire/wall/RSS); adaptive-profile feasibility VERDICT against five
+  pre-registered gates — retention byte-identity 100%, >=2.0x wall
+  reduction vs maximum, wire within +2.0% of maximum, >=50 B/marginal-
+  second visibility, large-image caps — diagnosing only, implementing
+  nothing; memory/transient scaling; wall-column validation pass; closure
+  record. Measurement discipline frozen: child-side clocks only,
+  interleaved medians >=3, divergence gates, per-fixture JSONL with
+  resume, rung 20-min + census 2-h budgets independently enforced with
+  censoring, thresholds frozen before measurement. Prior negatives stay
+  closed (P3 ordering, P2 mechanisms, XM eligibility, LTCB, others).
+  Intended v1.18.0 objective: computational practicality of existing
+  compression, no new mathematics. Production HOLD; wire parity.
+
 - Coherent external chain: XM-0 → XM-1 → XM-2 ("the mathematical
   representation affects discoverability; some discovered rules predict
   unseen observations exactly"). Preserved: production HOLD, v1.17.2 wire,

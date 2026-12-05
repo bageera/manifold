@@ -1,4 +1,21 @@
 # Changelog
+## Research — MNF18-R1 closure accepted; MNF18-R2 (Profile Economics and Bounded Search) PRE-REGISTERED return-only (2026-12-05)
+
+- R1 accepted with all disclosures; existing-profile selection is the
+  only compression opportunity meeting the frozen entry criterion;
+  framing/constant-field/small-image excluded as v1.18.0 candidates.
+- Pre-registered docs/mnf18-r2-protocol.md (R2-00..11): family
+  attribution, instrument-only ablation, MNF9-arm isolation, model-loop
+  costs, byte-identity bounded-search retention vs the exhaustive
+  oracle, censored large-image scaling, Pareto frontier, and an
+  adaptive-profile feasibility VERDICT against five pre-registered
+  gates (retention 100%, >=2x wall, +2.0% wire, >=50 B/s marginal,
+  large-image caps) — diagnostics only, no implementation without
+  separate authorization; rung/census budgets independently enforced
+  with censoring; child-side clocks and divergence gates mandatory.
+  Intended v1.18.0 objective: computational practicality of existing
+  compression. Production HOLD.
+
 ## Research — MNF18-R1 Production Opportunity Census EXECUTED + CLOSED (2026-12-05)
 
 - Measured on the shipped v1.17.2 binary, 38-fixture frozen population:
