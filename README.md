@@ -61,7 +61,28 @@ frame with 64 edits at 122 B) — wire byte-frozen at v1.1; the combined
 storage-and-query gate GSE-09 failed now passes on the structured family
 ([docs/gse10/gate-report.md](docs/gse10/gate-report.md)).
 
-Identifier map: **Manifold v1.16.0** = the library release; **MNF9** = the
+Research programs closed on top of v1.17.2 (test-only records; wire
+unchanged, production HOLD): the MNF-LTCB 0–3 study closed text
+portability of the exact entropy engine (order-1 KT wins; shared-state
+allocation negative); the MNF-XM chain (XM-0→1→2) measured tropical /
+substitution / numeration representations — substitution and numeration
+are mathematically representable and partially discoverable on synthetic
+fixtures (base-5 41 B witness, exact Fibonacci continuation), but
+production applicability closed **negative** (0/35 non-degenerate wins
+against production incumbents; native prototype not earned — the 17 B
+solid-image description is recorded separately as an engineering
+interest). MNF18-R0 closed release readiness: fresh matched v1.17.2
+baseline (`docs/mnf18-r0-ready.md`), the P3 search-composition ordering
+candidate qualified byte-neutral on the real production path but
+economically unqualified (−0.5% ≈ variance — **no promotion**; candidate
+kept in-repo isolated behind the OFF-by-default `MNF18_P3_ORDER` gate),
+so v1.18.0 ships no production change. MNF18-R1 (production opportunity
+census: wire-byte decomposition, framing economics, stage profiling,
+resource scaling, measured opportunity ranking) is pre-registered
+return-only ([docs/mnf18-r1-protocol.md](docs/mnf18-r1-protocol.md)) and
+awaits separate execution authorization.
+
+Identifier map: **Manifold v1.17.2** = the library release; **MNF9** = the
 generative file format's magic; **MNF10** = the research program's milestone
 name (never a wire magic); **MNFX** = the wrapper format, own repo.
 
@@ -249,5 +270,9 @@ MIT — see [LICENSE](LICENSE).
 | v1.14.0 | MNF8 backend 5: the R6-tuned mix coder joins the pick (MNF13-R6; corpus 812,180 = −4,161 B = −0.51%, 0 regressions) |
 | v1.15.0 | MNF8 backend 6: the R9 warm/refined mix coder — 20 contexts, prev3-split heavy band, cold-mix live-parent schedule (MNF13-R9-E; 810,816 = −0.17%, 14/0/16, mix6 15/30) |
 | v1.16.0 | Encoder performance release (P1): proxy-class construction sharing, REF-independent construction, exact probe/decision memoization, zstd workspace reuse — same 810,816 B corpus, Maximum 1,127.9→414.5 s (−63.2%, 2.72×), Balanced 165.92→28.92 s (−82.6%, 5.74×); wire/decoder unchanged (D3-B allocation alternatives measured and rejected) |
+| v1.17.0 | MNF8 backend 7: native structural entropy coding (MNF16-X1-L: decoder-accessible lane classes, zero transmitted classification) — corpus 768,303 B (−5.24%, 23/30 selections, 0 regressions), Hubble 1,438,848 B; R_enc 1.197× / R_dec 1.042× |
+| v1.17.1 | Certified computational optimization (MNF17-P1): counter conservation + certified candidate termination find the same optimal description with ×1.61 less encoding CPU (520.5→322.8 s matched corpus); baseline byte-for-byte (768,303 B) |
+| v1.17.2 | Research-records release (test-only; wire unchanged): MNF17-P2/P3 composition+closures, MNF-LTCB 0–3 text study, MNF-XM 0–2 representations chain, MNF18-R0 readiness + P3 qualification; corpus baseline 768,303 B preserved |
+| — (research, 2026-12-05) | MNF18-R0 CLOSED: Track B applicability census negative (0/35 non-degenerate production wins), P3 ordering candidate NO PROMOTION (correctness-qualified, economically unqualified); MNF18-R1 production-opportunity-census protocol pre-registered return-only (docs/mnf18-r1-protocol.md) |
 | — (research) | MNF14-CS1 coastline scaling: rule-codings constant-cost but fixture-only; boundary refinement = slowest honest growth (docs/mnf14-cs1-probe.md) |
 | — (research) | MNF11: channeldiff relabel −62,675 B/17-of-30 on shipped streams (ADR-008 PROPOSED); X369 grid: (1,1) = optimum; X1 program discovery honest-negative; G4/G5 shared-template + mask verdicts (docs/mnf10-g3-shared-model.md) |
