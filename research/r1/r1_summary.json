@@ -1,0 +1,200 @@
+{
+  "caps": {
+    "sweep_floor_max": 300.0,
+    "large_rss_mb_max": 2500.0,
+    "declared": "frozen before measurement (protocol 2026-12-05)"
+  },
+  "class_wire": {
+    "synth": {
+      "n": 5,
+      "wire": 207249,
+      "px": 529408,
+      "raw": 1594612,
+      "container": -1387483
+    },
+    "photos": {
+      "n": 10,
+      "wire": 548098,
+      "px": 267264,
+      "raw": 806680,
+      "container": -258822
+    },
+    "heldout": {
+      "n": 5,
+      "wire": 132007,
+      "px": 183232,
+      "raw": 551891,
+      "container": -420004
+    },
+    "heldout-photos": {
+      "n": 10,
+      "wire": 531671,
+      "px": 267264,
+      "raw": 806972,
+      "container": -275541
+    },
+    "refs": {
+      "n": 6,
+      "wire": 925779,
+      "px": 1053184,
+      "raw": 3165020,
+      "container": -2239385
+    },
+    "large": {
+      "n": 2,
+      "wire": 15701532,
+      "px": 20971520,
+      "raw": 63324152,
+      "container": -47622668
+    }
+  },
+  "solid_256x256": {
+    "size": 875,
+    "magic": "MNF5",
+    "width": 256,
+    "height": 256,
+    "tile_count": 256,
+    "payload_len": 851,
+    "flags": null,
+    "backend": null,
+    "header": 24,
+    "px": 65536,
+    "record_classes": {
+      "tiles": 256,
+      "literal_tiles": 1,
+      "ref_tiles": 255,
+      "literal_body": 768,
+      "residual_body": 195840,
+      "mode_bytes": 256,
+      "ref_meta": 1020
+    },
+    "raw_stream": 197884,
+    "container_overhead": -197033,
+    "fixture": "solid_256x256",
+    "cls": "synth",
+    "wall_default_med": 0.031,
+    "wall_decode_med": 0.005,
+    "rss_decode_med": 2.8
+  },
+  "solid_sweep": [
+    {
+      "fixture": "solid_32",
+      "size": 57,
+      "px": 1024,
+      "header": 24,
+      "raw_stream": 3076,
+      "container_overhead": -3043
+    },
+    {
+      "fixture": "solid_48",
+      "size": 70,
+      "px": 2304,
+      "header": 24,
+      "raw_stream": 6921,
+      "container_overhead": -6875
+    },
+    {
+      "fixture": "solid_64",
+      "size": 87,
+      "px": 4096,
+      "header": 24,
+      "raw_stream": 12304,
+      "container_overhead": -12241
+    },
+    {
+      "fixture": "solid_96",
+      "size": 137,
+      "px": 9216,
+      "header": 24,
+      "raw_stream": 27684,
+      "container_overhead": -27571
+    },
+    {
+      "fixture": "solid_128",
+      "size": 207,
+      "px": 16384,
+      "header": 24,
+      "raw_stream": 49216,
+      "container_overhead": -49033
+    },
+    {
+      "fixture": "solid_192",
+      "size": 407,
+      "px": 36864,
+      "header": 24,
+      "raw_stream": 110736,
+      "container_overhead": -110353
+    },
+    {
+      "fixture": "solid_256",
+      "size": 687,
+      "px": 65536,
+      "header": 24,
+      "raw_stream": 196864,
+      "container_overhead": -196201
+    }
+  ],
+  "floor_regression": {
+    "intercept_B": 111.3,
+    "slope_B_per_px": 0.0114,
+    "n": 14,
+    "kinds": "solid+gradient synthetic gray"
+  },
+  "floor_regression_solid": {
+    "intercept_B": 47.1,
+    "slope_B_per_px": 0.0098
+  },
+  "profiles": {
+    "balanced": {
+      "n": 36,
+      "wall": 122.433,
+      "rss": 114.8,
+      "wire": 1422640,
+      "d6_dom": 0,
+      "d6_completed": 0,
+      "d6_mix_symbols": 0
+    },
+    "maximum": {
+      "n": 36,
+      "wall": 790.877,
+      "rss": 106.1,
+      "wire": 1337519,
+      "d6_dom": 4253,
+      "d6_completed": 355,
+      "d6_mix_symbols": 576001160
+    }
+  },
+  "large_rows": {
+    "synth_2048_lcg": {
+      "balanced": "exceeded-frozen-300s-cap",
+      "maximum": "exceeded-frozen-300s-cap",
+      "cls": "large"
+    },
+    "synth_4096_lcg": {
+      "balanced": "exceeded-frozen-580s-cap",
+      "maximum": "skipped-frozen-4096-maximum-timeout",
+      "cls": "large"
+    }
+  },
+  "default_path": {
+    "wall_sum_s": 18.77,
+    "decode_wall_sum_s": 0.42,
+    "wire_small_36": 2344804,
+    "n_small": 36,
+    "instrument": "re-measured with the child-side `real` + CLI-ms clock after the parent-side clock defect; medians of 3"
+  },
+  "stagec_wall_variance": {
+    "ok": false,
+    "rows": []
+  },
+  "p1b": {
+    "rows": 912,
+    "t_full_s": 260.79,
+    "twin_s": 259.61,
+    "twin_prep_s": 0.0,
+    "twin_loop_s": 259.6,
+    "twin_seal_s": 0.0,
+    "walk_excl_s": 0.11,
+    "model_loop_share": 0.995
+  }
+}

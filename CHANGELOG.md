@@ -1,4 +1,20 @@
 # Changelog
+## Research — MNF18-R1 Production Opportunity Census EXECUTED + CLOSED (2026-12-05)
+
+- Measured on the shipped v1.17.2 binary, 38-fixture frozen population:
+  format framing immaterial (<=2.6%% worst fixture, below the >=5%% entry
+  floor on every class); constant-field degenerate (875 B; 47-157 B
+  synthetic floor); encode model loop = 99.5%% of candidate wall; the
+  opt-in MNF8 profiles emit -39.3%%/-43.0%% wire at 6.5x-42x wall and
+  fail the frozen large-image caps (2048^2/4096^2) via the unconditional
+  exact-generative arm.
+- Dominant measured opportunity = default-profile selection question
+  (balance wire gain vs CPU cost), returned for separate authorization;
+  nothing authorized by the census. Wall-instrument defect caught and
+  repaired mid-run (stage-A walls re-measured on the child clock;
+  stage-C walls carry a disclosed variance band); rung-budget overruns
+  reported; census total ~89 min under the 2 h cap. Production HOLD.
+
 ## Research — MNF18-R0 closure accepted (NO PROMOTION; 6.77% harness vs -0.5% production kept separate) + MNF18-R1 Production Opportunity Census PRE-REGISTERED return-only (2026-12-05)
 
 - P3 ordering candidate: correctness-qualified, economically unqualified;

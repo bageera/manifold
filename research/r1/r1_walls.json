@@ -1,0 +1,800 @@
+[
+  {
+    "fixture": "gradient_320x240",
+    "cls": "synth",
+    "wall_encode_med": 0.03,
+    "enc_ms_med": 0.035,
+    "raw_reps": [
+      {
+        "real_s": 0.06,
+        "cli_ms": 0.043
+      },
+      {
+        "real_s": 0.03,
+        "cli_ms": 0.035
+      },
+      {
+        "real_s": 0.03,
+        "cli_ms": 0.031
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "noise_256x256",
+    "cls": "synth",
+    "wall_encode_med": 0.04,
+    "enc_ms_med": 0.041,
+    "raw_reps": [
+      {
+        "real_s": 0.03,
+        "cli_ms": 0.034
+      },
+      {
+        "real_s": 0.11,
+        "cli_ms": 0.041
+      },
+      {
+        "real_s": 0.04,
+        "cli_ms": 0.042
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "repeat_256x256",
+    "cls": "synth",
+    "wall_encode_med": 0.02,
+    "enc_ms_med": 0.019,
+    "raw_reps": [
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.019
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.018
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.02
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "screenshot_640x400",
+    "cls": "synth",
+    "wall_encode_med": 0.1,
+    "enc_ms_med": 0.094,
+    "raw_reps": [
+      {
+        "real_s": 0.13,
+        "cli_ms": 0.129
+      },
+      {
+        "real_s": 0.1,
+        "cli_ms": 0.094
+      },
+      {
+        "real_s": 0.09,
+        "cli_ms": 0.092
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "solid_256x256",
+    "cls": "synth",
+    "wall_encode_med": 0.02,
+    "enc_ms_med": 0.022,
+    "raw_reps": [
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.022
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.021
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.022
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "autumn_192x144_s900001",
+    "cls": "photos",
+    "wall_encode_med": 0.02,
+    "enc_ms_med": 0.018,
+    "raw_reps": [
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.018
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.019
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.018
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "dusk_160x120_s900003",
+    "cls": "photos",
+    "wall_encode_med": 0.01,
+    "enc_ms_med": 0.012,
+    "raw_reps": [
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.013
+      },
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.012
+      },
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.012
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "forest_224x160_s900002",
+    "cls": "photos",
+    "wall_encode_med": 0.02,
+    "enc_ms_med": 0.023,
+    "raw_reps": [
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.023
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.023
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.022
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "ocean_192x144_s900007",
+    "cls": "photos",
+    "wall_encode_med": 0.02,
+    "enc_ms_med": 0.017,
+    "raw_reps": [
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.016
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.017
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.017
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "sand_160x120_s900000",
+    "cls": "photos",
+    "wall_encode_med": 0.01,
+    "enc_ms_med": 0.012,
+    "raw_reps": [
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.011
+      },
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.013
+      },
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.012
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "slate_192x144_s900004",
+    "cls": "photos",
+    "wall_encode_med": 0.02,
+    "enc_ms_med": 0.019,
+    "raw_reps": [
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.017
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.021
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.019
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "slate_224x160_s900008",
+    "cls": "photos",
+    "wall_encode_med": 0.02,
+    "enc_ms_med": 0.023,
+    "raw_reps": [
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.022
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.023
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.023
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "stone_160x120_s900006",
+    "cls": "photos",
+    "wall_encode_med": 0.01,
+    "enc_ms_med": 0.012,
+    "raw_reps": [
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.012
+      },
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.012
+      },
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.012
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "terrain_160x120_s900009",
+    "cls": "photos",
+    "wall_encode_med": 0.01,
+    "enc_ms_med": 0.011,
+    "raw_reps": [
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.011
+      },
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.01
+      },
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.012
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "terrain_224x160_s900005",
+    "cls": "photos",
+    "wall_encode_med": 0.02,
+    "enc_ms_med": 0.022,
+    "raw_reps": [
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.021
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.022
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.023
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "blob_224x160",
+    "cls": "heldout",
+    "wall_encode_med": 0.02,
+    "enc_ms_med": 0.025,
+    "raw_reps": [
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.025
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.025
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.024
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "blocks_192x128",
+    "cls": "heldout",
+    "wall_encode_med": 0.01,
+    "enc_ms_med": 0.009,
+    "raw_reps": [
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.01
+      },
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.009
+      },
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.009
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "document_200x280",
+    "cls": "heldout",
+    "wall_encode_med": 0.02,
+    "enc_ms_med": 0.021,
+    "raw_reps": [
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.02
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.022
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.021
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "plaid_192",
+    "cls": "heldout",
+    "wall_encode_med": 0.03,
+    "enc_ms_med": 0.025,
+    "raw_reps": [
+      {
+        "real_s": 0.03,
+        "cli_ms": 0.026
+      },
+      {
+        "real_s": 0.03,
+        "cli_ms": 0.025
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.024
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "poster_208x144",
+    "cls": "heldout",
+    "wall_encode_med": 0.01,
+    "enc_ms_med": 0.014,
+    "raw_reps": [
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.014
+      },
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.014
+      },
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.015
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "autumn_160x120_s3100006",
+    "cls": "heldout-photos",
+    "wall_encode_med": 0.01,
+    "enc_ms_med": 0.012,
+    "raw_reps": [
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.012
+      },
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.011
+      },
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.012
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "dusk_160x120_s3100003",
+    "cls": "heldout-photos",
+    "wall_encode_med": 0.01,
+    "enc_ms_med": 0.013,
+    "raw_reps": [
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.01
+      },
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.013
+      },
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.013
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "dusk_224x160_s3100002",
+    "cls": "heldout-photos",
+    "wall_encode_med": 0.02,
+    "enc_ms_med": 0.022,
+    "raw_reps": [
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.022
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.022
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.022
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "forest_192x144_s3100001",
+    "cls": "heldout-photos",
+    "wall_encode_med": 0.02,
+    "enc_ms_med": 0.017,
+    "raw_reps": [
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.017
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.017
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.017
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "forest_224x160_s3100005",
+    "cls": "heldout-photos",
+    "wall_encode_med": 0.02,
+    "enc_ms_med": 0.022,
+    "raw_reps": [
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.022
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.021
+      },
+      {
+        "real_s": 0.03,
+        "cli_ms": 0.024
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "forest_224x160_s3100008",
+    "cls": "heldout-photos",
+    "wall_encode_med": 0.02,
+    "enc_ms_med": 0.02,
+    "raw_reps": [
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.02
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.019
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.021
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "ocean_192x144_s3100007",
+    "cls": "heldout-photos",
+    "wall_encode_med": 0.02,
+    "enc_ms_med": 0.017,
+    "raw_reps": [
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.015
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.017
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.017
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "sand_192x144_s3100004",
+    "cls": "heldout-photos",
+    "wall_encode_med": 0.02,
+    "enc_ms_med": 0.017,
+    "raw_reps": [
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.017
+      },
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.016
+      },
+      {
+        "real_s": 0.02,
+        "cli_ms": 0.017
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "slate_160x120_s3100009",
+    "cls": "heldout-photos",
+    "wall_encode_med": 0.01,
+    "enc_ms_med": 0.012,
+    "raw_reps": [
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.012
+      },
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.012
+      },
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.012
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "terrain_160x120_s3100000",
+    "cls": "heldout-photos",
+    "wall_encode_med": 0.01,
+    "enc_ms_med": 0.011,
+    "raw_reps": [
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.011
+      },
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.01
+      },
+      {
+        "real_s": 0.01,
+        "cli_ms": 0.011
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "camera",
+    "cls": "refs",
+    "wall_encode_med": 0.22,
+    "enc_ms_med": 0.215,
+    "raw_reps": [
+      {
+        "real_s": 0.22,
+        "cli_ms": 0.215
+      },
+      {
+        "real_s": 0.17,
+        "cli_ms": 0.166
+      },
+      {
+        "real_s": 0.22,
+        "cli_ms": 0.218
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "coins",
+    "cls": "refs",
+    "wall_encode_med": 0.1,
+    "enc_ms_med": 0.101,
+    "raw_reps": [
+      {
+        "real_s": 0.1,
+        "cli_ms": 0.102
+      },
+      {
+        "real_s": 0.1,
+        "cli_ms": 0.101
+      },
+      {
+        "real_s": 0.1,
+        "cli_ms": 0.101
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "grass",
+    "cls": "refs",
+    "wall_encode_med": 0.25,
+    "enc_ms_med": 0.253,
+    "raw_reps": [
+      {
+        "real_s": 0.27,
+        "cli_ms": 0.259
+      },
+      {
+        "real_s": 0.25,
+        "cli_ms": 0.253
+      },
+      {
+        "real_s": 0.25,
+        "cli_ms": 0.245
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "moon",
+    "cls": "refs",
+    "wall_encode_med": 0.17,
+    "enc_ms_med": 0.169,
+    "raw_reps": [
+      {
+        "real_s": 0.14,
+        "cli_ms": 0.137
+      },
+      {
+        "real_s": 0.17,
+        "cli_ms": 0.171
+      },
+      {
+        "real_s": 0.17,
+        "cli_ms": 0.169
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "page",
+    "cls": "refs",
+    "wall_encode_med": 0.06,
+    "enc_ms_med": 0.06,
+    "raw_reps": [
+      {
+        "real_s": 0.06,
+        "cli_ms": 0.06
+      },
+      {
+        "real_s": 0.06,
+        "cli_ms": 0.059
+      },
+      {
+        "real_s": 0.06,
+        "cli_ms": 0.06
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "text",
+    "cls": "refs",
+    "wall_encode_med": 0.06,
+    "enc_ms_med": 0.064,
+    "raw_reps": [
+      {
+        "real_s": 0.06,
+        "cli_ms": 0.061
+      },
+      {
+        "real_s": 0.06,
+        "cli_ms": 0.064
+      },
+      {
+        "real_s": 0.06,
+        "cli_ms": 0.064
+      }
+    ],
+    "wall_decode_med": 0.0
+  },
+  {
+    "fixture": "synth_2048_lcg",
+    "cls": "large",
+    "wall_encode_med": 3.49,
+    "enc_ms_med": 3.454,
+    "raw_reps": [
+      {
+        "real_s": 3.49,
+        "cli_ms": 3.454
+      },
+      {
+        "real_s": 3.46,
+        "cli_ms": 3.427
+      },
+      {
+        "real_s": 3.51,
+        "cli_ms": 3.475
+      }
+    ],
+    "wall_decode_med": 0.09
+  },
+  {
+    "fixture": "synth_4096_lcg",
+    "cls": "large",
+    "wall_encode_med": 13.8,
+    "enc_ms_med": 13.649,
+    "raw_reps": [
+      {
+        "real_s": 13.78,
+        "cli_ms": 13.623
+      },
+      {
+        "real_s": 13.8,
+        "cli_ms": 13.649
+      },
+      {
+        "real_s": 13.93,
+        "cli_ms": 13.768
+      }
+    ],
+    "wall_decode_med": 0.33
+  }
+]

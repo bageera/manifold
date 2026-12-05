@@ -277,6 +277,29 @@ authorization; v1.18.0 NOT published under the Track C scope.
   diagnostics; zero-information control = noise fixtures; budgets 20
   min/rung, 2 h total; abort conditions frozen before execution.
 
+  MNF18-R1 EXECUTED and CLOSED (2026-12-05; record
+  docs/mnf18-r1-census-record.md; commit this tree): measured census of
+  the shipped production path — format framing measured immaterial
+  (header 912 B total across 38 fixtures; worst framing share 2.6%,
+  below the frozen 5% entry floor on every class -> no entry);
+  constant-field degenerate 875 B incumbent + 47-157 B gray synthetic
+  floor (external 17 B witness stays separately recorded, not a
+  production target); encode-stage model loop = 99.5% of candidate-eval
+  wall (p1b, 912 rows); the headline measured fact: the SAME binary's
+  opt-in MNF8 profiles emit -39.3% (balanced) / -43.0% (maximum) wire
+  vs the shipped-default MNF5 on the 36-fixture census population at
+  6.5x-42x encode wall (99.5% model-loop; D6 mix symbols 576,001,160;
+  RSS <=115 MB) and exceed the frozen large-image caps on 2048^2/4096^2
+  (unconditional exact-generative arm) -> the dominant measured
+  opportunity is a DEFAULT-SELECTION question, returned for the
+  separate v1.18.x scope authorization; nothing authorized here.
+  Wall-instrument defect caught by cross-check (parent perf_counter vs
+  child `real`/CLI-ms) and repaired mid-census per protocol: stage-A
+  walls re-measured, stage-C walls kept with disclosed 0.3-55%
+  run-to-run band; staged rung budget overruns (C 3,965 s, D 532 s)
+  reported, census total ~89 min < 2 h. verify PASS 100% on every
+  census wire; production HOLD; wire parity; closures intact.
+
 - Coherent external chain: XM-0 → XM-1 → XM-2 ("the mathematical
   representation affects discoverability; some discovered rules predict
   unseen observations exactly"). Preserved: production HOLD, v1.17.2 wire,
