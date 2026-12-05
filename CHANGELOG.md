@@ -1,4 +1,18 @@
 # Changelog
+## Research — MNF18-R0 closure accepted (NO PROMOTION; 6.77% harness vs -0.5% production kept separate) + MNF18-R1 Production Opportunity Census PRE-REGISTERED return-only (2026-12-05)
+
+- P3 ordering candidate: correctness-qualified, economically unqualified;
+  stays isolated in-repo behind MNF18_P3_ORDER (OFF by default); no
+  further ordering experiments; no release inclusion without separate
+  authorization. v1.18.0 not published under the Track C scope.
+- Pre-registered docs/mnf18-r1-protocol.md (R1-00..11): wire-byte
+  decomposition, constant-field/875 B attribution, small-image/channel/
+  region framing economics, encode/decode stage profiling, candidate
+  search vs rejection costs, maximum-profile runtime vs benefit, RSS/
+  scaling, measured opportunity ranking — frozen populations, budgets,
+  abort conditions and the >=5%/1,000 B entry floor stated BEFORE
+  execution; execution awaits separate authorization.
+
 ## Research — P3-G1..G6 promotion qualification EXECUTED: parity/determinism/resources/large-image/regression all PASS, end-to-end production win ~zero; recommendation NO PROMOTION (2026-12-04)
 
 - Isolated candidate (backend-major mix-arm ordering, MNF18_P3_ORDER gate,

@@ -248,6 +248,35 @@ identity proven). v1.18.0 therefore has no production content change
 under Track C; release decision returns to explicit authorization.
 Production HOLD; wire parity; all closures intact.
 
+ACCEPTANCE (2026-12-05 memo): P3-G1..G6 closure accepted at GH 3ceb9da /
+GL 4f873dd. NO PROMOTION confirmed — P3 is correctness-qualified but
+economically unqualified for production promotion; the 6.77% harness
+mix-wall improvement stays recorded SEPARATELY from the measured -0.5%
+production-path change (within reported variance); the ordering
+candidate stays in-repo isolated behind MNF18_P3_ORDER (OFF by default),
+no further ordering experiments, no release inclusion without separate
+authorization; v1.18.0 NOT published under the Track C scope.
+
+  MNF18-R1 PRE-REGISTERED, RETURN-ONLY (protocol docs/mnf18-r1-protocol.md,
+  committed with this acceptance — no probe, no runs, awaiting separate
+  execution authorization): Production Opportunity Census R1-00..11 —
+  complete production wire-byte decomposition (format-invariant framing
+  vs removable representation overhead, section sums == file size
+  exactly), constant-field attribution anchored on the measured 875 B
+  solid_256x256 incumbent (the 17 B XM numeration witness recorded as
+  the degenerate external witness, NOT a production target), small-image
+  framing floor + channel/region framing economics, encode/decode stage
+  profiling via existing in-crate instruments, D6 candidate
+  search/rejection cost census, maximum-profile runtime vs incremental
+  benefit (+ the disclosed pre-existing >600 s 4096^2 profile timeout,
+  not a P3 regression), RSS/transient/scaling sweep, and a measured
+  opportunity ranking with the pre-stated entry floor (>=5% aggregate on
+  a frozen class AND >=1,000 B net pool) — preparation only, the ranking
+  authorizes nothing by itself. Frozen populations = the 36-fixture
+  census population + 2048/4096 LCG synthetics + synthetic size-sweep
+  diagnostics; zero-information control = noise fixtures; budgets 20
+  min/rung, 2 h total; abort conditions frozen before execution.
+
 - Coherent external chain: XM-0 → XM-1 → XM-2 ("the mathematical
   representation affects discoverability; some discovered rules predict
   unseen observations exactly"). Preserved: production HOLD, v1.17.2 wire,
