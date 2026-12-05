@@ -1,0 +1,154 @@
+diff --git a/src/mnf8.rs b/src/mnf8.rs
+index 08dea5a..78615e3 100644
+--- a/src/mnf8.rs
++++ b/src/mnf8.rs
+@@ -509,7 +509,25 @@ pub(crate) fn encode_mnf8_metrics(
+             // of this pair + everything completed before it). Completion
+             // is byte-identical to the exhaustive encoder; domination is
+             // the D0 certificate.
+-            for reference in 0u8..=3 {
++            // Mix-arm evaluation order. Default (Regime A, shipped):
++            // reference-major. MNF18-P3 candidate (Regime B within-tier,
++            // isolated): backend-major — the qualified composition
++            // ordering (D3 key restricted to the mix tier of the same
++            // pair). Byte-neutral: same arms, same ranks, min-over
++            // (size, rank) selection, strict > incumbent domination;
++            // gates at docs/mnf18-p3-qual-record.md. Read once per
++            // process.
++            let mix_order: Vec<(usize, u8)> = if p3_order_gate() {
++                (0..mix_backends.len())
++                    .flat_map(|bi| (0u8..=3).map(move |r| (bi, r)))
++                    .collect()
++            } else {
++                (0u8..=3)
++                    .flat_map(|r| (0..mix_backends.len()).map(move |bi| (bi, r)))
++                    .collect()
++            };
++            for (mix_i, reference) in mix_order {
++                let &(bidx, backend) = &mix_backends[mix_i];
+                 let flags = kind.flag_bit()
+                     | if *planar { FLAG_PLANAR } else { 0 }
+                     | (u32::from(reference) << 6);
+@@ -518,58 +536,56 @@ pub(crate) fn encode_mnf8_metrics(
+                 } else {
+                     &channel_diff_relabel(&raw0, *planar, false, dims.width, dims.height, reference)
+                 };
+-                for &(bidx, backend) in &mix_backends {
+-                    let rank = bidx * 40 + arm_base + u32::from(reference);
+-                    let params = match backend {
+-                        BACKEND_MIX => MixParamsRef::BACKEND4,
+-                        BACKEND_MIX5 => MixParamsRef::BACKEND5,
+-                        BACKEND_MIX6 => MixParamsRef::BACKEND6,
+-                        _ => MixParamsRef::BACKEND7,
+-                    };
+-                    // MNF17_P1D6_EXHAUSTIVE=1: instrument — every mix arm
+-                    // runs to completion (the exhaustive oracle path).
+-                    // Byte-neutral: dominated arms can never win. Read
+-                    // once per process (release audit: no per-arm env
+-                    // cost, no output effect either way).
+-                    let inc = if d6_exhaustive() {
+-                        None
+-                    } else {
+-                        best.as_ref().map(|(s, ..)| *s)
+-                    };
+-                    let budget = if backend == BACKEND_MIX7 {
+-                        mix_budget_with(&params, raw, Some(geom7), inc)
+-                    } else {
+-                        mix_budget_with(&params, raw, None, inc)
+-                    };
+-                    let mut payload_done: Option<Vec<u8>> = None;
+-                    match budget {
+-                        crate::mix_coder::MixBudget::Complete(payload) => {
+-                            let mut d6 = D6.lock().expect("d6 stats");
+-                            d6.completed += 1;
+-                            d6.completed_symbols += raw.len() as u64;
+-                            payload_done = Some(payload);
+-                        }
+-                        crate::mix_coder::MixBudget::Dominated { at } => {
+-                            let mut d6 = D6.lock().expect("d6 stats");
+-                            d6.dominated += 1;
+-                            d6.dominated_symbols += at as u64;
+-                            d6.dominated_streams += raw.len() as u64;
+-                            let frac = (at * 4).saturating_div(raw.len().max(1));
+-                            let bucket = usize::from(u8::try_from(frac.min(3)).unwrap_or(3));
+-                            d6.dominated_position[bucket] += 1;
+-                        }
++                let rank = bidx * 40 + arm_base + u32::from(reference);
++                let params = match backend {
++                    BACKEND_MIX => MixParamsRef::BACKEND4,
++                    BACKEND_MIX5 => MixParamsRef::BACKEND5,
++                    BACKEND_MIX6 => MixParamsRef::BACKEND6,
++                    _ => MixParamsRef::BACKEND7,
++                };
++                // MNF17_P1D6_EXHAUSTIVE=1: instrument — every mix arm
++                // runs to completion (the exhaustive oracle path).
++                // Byte-neutral: dominated arms can never win. Read
++                // once per process (release audit: no per-arm env
++                // cost, no output effect either way).
++                let inc = if d6_exhaustive() {
++                    None
++                } else {
++                    best.as_ref().map(|(s, ..)| *s)
++                };
++                let budget = if backend == BACKEND_MIX7 {
++                    mix_budget_with(&params, raw, Some(geom7), inc)
++                } else {
++                    mix_budget_with(&params, raw, None, inc)
++                };
++                let mut payload_done: Option<Vec<u8>> = None;
++                match budget {
++                    crate::mix_coder::MixBudget::Complete(payload) => {
++                        let mut d6 = D6.lock().expect("d6 stats");
++                        d6.completed += 1;
++                        d6.completed_symbols += raw.len() as u64;
++                        payload_done = Some(payload);
+                     }
+-                    if let Some(payload) = payload_done {
+-                        let file = assemble_mnf8(&payload, dims, tile_count, flags, backend)
+-                            .expect("encoding an in-memory image cannot fail");
+-                        let size = file.len();
+-                        let better = match &best {
+-                            None => true,
+-                            Some((bsize, brank, ..)) => (size, rank) < (*bsize, *brank),
+-                        };
+-                        if better {
+-                            best = Some((size, rank, file, flags, st.clone(), backend));
+-                        }
++                    crate::mix_coder::MixBudget::Dominated { at } => {
++                        let mut d6 = D6.lock().expect("d6 stats");
++                        d6.dominated += 1;
++                        d6.dominated_symbols += at as u64;
++                        d6.dominated_streams += raw.len() as u64;
++                        let frac = (at * 4).saturating_div(raw.len().max(1));
++                        let bucket = usize::from(u8::try_from(frac.min(3)).unwrap_or(3));
++                        d6.dominated_position[bucket] += 1;
++                    }
++                }
++                if let Some(payload) = payload_done {
++                    let file = assemble_mnf8(&payload, dims, tile_count, flags, backend)
++                        .expect("encoding an in-memory image cannot fail");
++                    let size = file.len();
++                    let better = match &best {
++                        None => true,
++                        Some((bsize, brank, ..)) => (size, rank) < (*bsize, *brank),
++                    };
++                    if better {
++                        best = Some((size, rank, file, flags, st.clone(), backend));
+                     }
+                 }
+             }
+@@ -647,6 +663,14 @@ use crate::mix_coder::mix_encode_with_budget as mix_budget_with;
+ use std::sync::Mutex;
+ type MixParamsRef = crate::mix_coder::MixParams;
+ 
++/// MNF18-P3 candidate gate: backend-major mix-arm evaluation order
++/// (Regime B within-tier). Byte-neutral instrument; read once per
++/// process (release audit: no per-arm env cost, no output effect either
++/// way — winner identity is order-independent per the D6 gates).
++fn p3_order_gate() -> bool {
++    std::env::var("MNF18_P3_ORDER").is_ok()
++}
++
+ /// D6 production integration counters (per process = per file at the
+ /// CLI): candidate counts and symbol work actually performed. Never
+ /// consulted to build output; printed only when the caller asks.
