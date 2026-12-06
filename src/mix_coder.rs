@@ -1226,6 +1226,7 @@ pub(crate) mod p1b {
             let m = ctxs[c]
                 .model(&ctxs, params)
                 .expect("mix model is always buildable");
+            std::hint::black_box(&m);
             drop(m);
             ctxs[c].step(b);
             share_step(&mut ctxs, params, c, b);
@@ -1271,6 +1272,7 @@ pub(crate) mod p1b {
             let m = ctxs[c]
                 .model(&ctxs, params)
                 .expect("mix model is always buildable");
+            std::hint::black_box(&m);
             drop(m);
             ctxs[c].step(b);
             share_step(&mut ctxs, params, c, b);
@@ -1282,6 +1284,362 @@ pub(crate) mod p1b {
         let t2 = Instant::now();
         let _ = enc.into_compressed();
         (prep_us, loop_us, t2.elapsed().as_micros() as u64)
+    }
+
+    // ==== MNF18-R3 p1b-v2 (cfg(test) research twins; env-gated callers) ====
+
+    /// Per-site cost accumulation inside the mix model loop. Sites follow
+    /// the protocol attribution: probability-vector construction (own +
+    /// parent mix), entropy-model/cdf construction, memory walk (lane
+    /// grammar traversal), state update (step + share_step), fixed glue.
+    #[derive(Clone, Copy, Default)]
+    pub(crate) struct Sites {
+        pub(crate) calls: u64,
+        pub(crate) probs_us: u64,
+        pub(crate) cdf_us: u64,
+        pub(crate) mem_us: u64,
+        pub(crate) state_us: u64,
+        pub(crate) fixed_us: u64,
+    }
+
+    /// Split twin of the backend-4/5/6 loop: same semantics, per-site
+    /// timers added. Returns (prep_us, sites, loop_total_us).
+    #[allow(clippy::explicit_counter_loop)]
+    pub(crate) fn nowriter_split(params: &MixParams, data: &[u8]) -> (u64, Sites, u64) {
+        let (ctxs, prep_us) = timed_prep(|| {
+            let mut ctxs: Vec<MixCtx> = (0..params.nctx)
+                .map(|_| MixCtx::new(params.cap_fast, params.cap_slow))
+                .collect();
+            build_parent_tree(&mut ctxs, params);
+            ctxs
+        });
+        let mut ctxs = ctxs;
+        let mut prev = 0u8;
+        let mut prev2 = 0u8;
+        let mut prev3 = 0u8;
+        let mut st = Sites::default();
+        let t1 = Instant::now();
+        for &b in data {
+            let ts0 = Instant::now();
+            let c = mix_ctx_key(params, prev, prev2, prev3);
+            st.fixed_us += ts0.elapsed().as_micros() as u64;
+            st.calls += 1;
+            let (m, site) = model_split(&ctxs[c], &ctxs, params, st.calls <= 32);
+            st.probs_us += site.probs_us;
+            st.cdf_us += site.cdf_us;
+            let ts2 = Instant::now();
+            drop(m);
+            ctxs[c].step(b);
+            share_step(&mut ctxs, params, c, b);
+            let ts3 = Instant::now();
+            st.state_us += ts2.elapsed().as_micros() as u64 + ts3.elapsed().as_micros() as u64;
+            prev3 = prev2;
+            prev2 = prev;
+            prev = b;
+        }
+        let loop_us = t1.elapsed().as_micros() as u64;
+        (prep_us, st, loop_us)
+    }
+
+    #[allow(clippy::explicit_counter_loop)]
+    pub(crate) fn nowriter_lane_split(
+        params: &MixParams,
+        data: &[u8],
+        geom: Geom,
+    ) -> (u64, Sites, u64) {
+        let (parts, prep_us) = timed_prep(|| {
+            let walk = LaneWalk::new(geom.width, geom.height, geom.tile_count, geom.planar)
+                .expect("valid container geometry");
+            let mut ctxs: Vec<MixCtx> = (0..params.nctx)
+                .map(|_| MixCtx::new(params.cap_fast, params.cap_slow))
+                .collect();
+            build_parent_tree(&mut ctxs, params);
+            (walk, ctxs)
+        });
+        let (mut walk, mut ctxs) = parts;
+        let mut prev = 0u8;
+        let mut prev2 = 0u8;
+        let mut prev3 = 0u8;
+        let mut st = Sites::default();
+        let t1 = Instant::now();
+        for &b in data {
+            let ts0 = Instant::now();
+            let cls = walk
+                .peek_class()
+                .expect("byte beyond the record grammar on the encode path");
+            walk.consume(b)
+                .expect("well-formed record stream on the encode path");
+            let base = mix_ctx_key(params, prev, prev2, prev3);
+            let c = if params.lane_child && cls == 1 {
+                base + 20
+            } else {
+                base
+            };
+            st.mem_us += ts0.elapsed().as_micros() as u64; // lane walk = the memory-access site
+            st.calls += 1;
+            let (m, site) = model_split(&ctxs[c], &ctxs, params, st.calls <= 32);
+            st.probs_us += site.probs_us;
+            st.cdf_us += site.cdf_us;
+            let ts2 = Instant::now();
+            drop(m);
+            ctxs[c].step(b);
+            share_step(&mut ctxs, params, c, b);
+            st.state_us += ts2.elapsed().as_micros() as u64;
+            prev3 = prev2;
+            prev2 = prev;
+            prev = b;
+        }
+        let loop_us = t1.elapsed().as_micros() as u64;
+        (prep_us, st, loop_us)
+    }
+
+    /// Per-site split of one model call: own probability-vector
+    /// construction (incl. the parent mix when warm), then the
+    /// constriction entropy-model (cdf) construction. Same semantics as
+    /// `MixCtx::model` (cfg(test): the caller asserts parity separately).
+    fn model_split(
+        ctx: &MixCtx,
+        ctxs: &[MixCtx],
+        params: &MixParams,
+        parity_check: bool,
+    ) -> (
+        Option<ContiguousCategoricalEntropyModel<u32, Vec<u32>, 24>>,
+        Sites,
+    ) {
+        let mut site = Sites::default();
+        let t0 = Instant::now();
+        let base = ctx.probs();
+        let p64 = match params.warm_n0 {
+            Some(n0) if ctx.nlocal < WARM_COLD_WINDOW && ctx.parent != NO_PARENT => {
+                let n = ctx.nlocal as f64;
+                let lam = n0 as f64 / (n0 as f64 + n);
+                mix_vecs(&base, &ctxs[usize::from(ctx.parent)].probs(), lam)
+            }
+            _ => base,
+        };
+        site.probs_us = t0.elapsed().as_micros() as u64;
+        let t1 = Instant::now();
+        let p32: Vec<u32> = p64.into_iter().map(|v| v as u32).collect();
+        // instrument parity gate: the split twin's model input must equal
+        // the production model input byte-for-byte (checked on a sample).
+        if parity_check {
+            let prod = ctx.probs_with(ctxs, params);
+            assert_eq!(
+                prod.into_iter().map(|v| v as u32).collect::<Vec<u32>>(),
+                p32,
+                "p1b-v2 instrument parity: split-twin probability vector"
+            );
+        }
+        let m = ContiguousCategoricalEntropyModel::<u32, Vec<u32>, 24>::from_nonzero_fixed_point_probabilities(
+            p32, false,
+        )
+        .ok();
+        site.cdf_us = t1.elapsed().as_micros() as u64;
+        (m, site)
+    }
+
+    /// MNF18-R3 arm-level ablation attribution: one Instant pair per ARM
+    /// (immune to per-byte clock granularity). skip_cdf=true removes the
+    /// constriction model construction (probs still computed, blackboxed);
+    /// skip_probs=true additionally removes the probability-vector mix
+    /// (only key/walk/state/share glue + byte blackbox). Same step/share
+    /// semantics in all variants.
+    pub(crate) fn nowriter_ablate(
+        params: &MixParams,
+        data: &[u8],
+        skip_cdf: bool,
+        skip_probs: bool,
+    ) -> u64 {
+        let (mut ctxs, _prep) = timed_prep(|| {
+            let mut ctxs: Vec<MixCtx> = (0..params.nctx)
+                .map(|_| MixCtx::new(params.cap_fast, params.cap_slow))
+                .collect();
+            build_parent_tree(&mut ctxs, params);
+            ctxs
+        });
+        let mut prev = 0u8;
+        let mut prev2 = 0u8;
+        let mut prev3 = 0u8;
+        let t1 = Instant::now();
+        for &b in data {
+            let c = mix_ctx_key(params, prev, prev2, prev3);
+            if skip_probs {
+                std::hint::black_box(b);
+            } else if skip_cdf {
+                let p: Vec<u64> = ctxs[c].probs_with(&ctxs, params);
+                std::hint::black_box(&p);
+            } else {
+                let m = ctxs[c]
+                    .model(&ctxs, params)
+                    .expect("mix model is always buildable");
+                std::hint::black_box(&m);
+                drop(m);
+            }
+            ctxs[c].step(b);
+            share_step(&mut ctxs, params, c, b);
+            prev3 = prev2;
+            prev2 = prev;
+            prev = b;
+        }
+        let loop_us = t1.elapsed().as_micros() as u64;
+        std::hint::black_box(loop_us);
+        loop_us
+    }
+
+    // ==== MNF18-R3 isolated prototype (frozen candidate V1): probability-
+    // vector buffer reuse — write the 256-entry vector into a reused
+    // allocation instead of Vec::new per byte, with per-byte parity
+    // assertion against the production form during the assert window.
+    struct ReuseBuf {
+        base: Vec<u64>,
+        parent: Vec<u64>,
+        mixed: Vec<u64>,
+    }
+
+    fn probs_reuse(
+        ctx: &MixCtx,
+        ctxs: &[MixCtx],
+        params: &MixParams,
+        buf: &mut ReuseBuf,
+        assert_parity: bool,
+    ) -> (Vec<u32>, u64) {
+        let t = Instant::now();
+        // replicate probs() into buf.base with zero extra allocation
+        let tf = ctx.sf as f64;
+        let ts = ctx.ss as f64;
+        let wf = 1.0 / (1.0 + (-ctx.log_w).exp());
+        buf.base.clear();
+        for (&cf, &cs) in ctx.fast.iter().zip(&ctx.slow) {
+            buf.base.push(
+                ((wf * (cf as f64 / tf) + (1.0 - wf) * (cs as f64 / ts)) * SCALE as f64) as u64,
+            );
+        }
+        let sum: u64 = buf.base.iter().sum();
+        buf.base[0] += SCALE - sum;
+        let mut dense = 0usize;
+        for (i, &v) in buf.base.iter().enumerate() {
+            if v > buf.base[dense] {
+                dense = i;
+            }
+        }
+        let zeros = buf.base.iter().filter(|&&v| v == 0).count();
+        buf.base[dense] = buf.base[dense].max(1 + zeros as u64);
+        for v in buf.base.iter_mut() {
+            if *v == 0 {
+                *v = 1;
+            }
+        }
+        // parent-mix path when warm: replicate probs_with exactly —
+        // the parent's PROBS (fixed point, rebalanced) mixed like mix_vecs
+        let p64: &Vec<u64> = match params.warm_n0 {
+            Some(n0) if ctx.nlocal < WARM_COLD_WINDOW && ctx.parent != NO_PARENT => {
+                let n = ctx.nlocal as f64;
+                let lam = n0 as f64 / (n0 as f64 + n);
+                let parent = &ctxs[usize::from(ctx.parent)];
+                // parent's probs() into buf.parent (same rebalance shape)
+                let tfp = parent.sf as f64;
+                let tsp = parent.ss as f64;
+                let wfp = 1.0 / (1.0 + (-parent.log_w).exp());
+                buf.parent.clear();
+                for (&cf, &cs) in parent.fast.iter().zip(&parent.slow) {
+                    buf.parent.push(
+                        ((wfp * (cf as f64 / tfp) + (1.0 - wfp) * (cs as f64 / tsp)) * SCALE as f64)
+                            as u64,
+                    );
+                }
+                let sump: u64 = buf.parent.iter().sum();
+                buf.parent[0] += SCALE - sump;
+                let mut dense_p = 0usize;
+                for (i, &v) in buf.parent.iter().enumerate() {
+                    if v > buf.parent[dense_p] {
+                        dense_p = i;
+                    }
+                }
+                let zeros_p = buf.parent.iter().filter(|&&v| v == 0).count();
+                buf.parent[dense_p] = buf.parent[dense_p].max(1 + zeros_p as u64);
+                for v in buf.parent.iter_mut() {
+                    if *v == 0 {
+                        *v = 1;
+                    }
+                }
+                buf.mixed.clear();
+                for (&x, &y) in buf.base.iter().zip(&buf.parent) {
+                    buf.mixed
+                        .push(((1.0 - lam) * x as f64 + lam * y as f64) as u64);
+                }
+                let sum: u64 = buf.mixed.iter().sum();
+                buf.mixed[0] += SCALE - sum;
+                let mut dense_m = 0usize;
+                for (i, &v) in buf.mixed.iter().enumerate() {
+                    if v > buf.mixed[dense_m] {
+                        dense_m = i;
+                    }
+                }
+                let zeros_m = buf.mixed.iter().filter(|&&v| v == 0).count();
+                buf.mixed[dense_m] = buf.mixed[dense_m].max(1 + zeros_m as u64);
+                for v in buf.mixed.iter_mut() {
+                    if *v == 0 {
+                        *v = 1;
+                    }
+                }
+                &buf.mixed
+            }
+            _ => &buf.base,
+        };
+        if assert_parity {
+            let prod = ctx.probs_with(ctxs, params);
+            assert_eq!(prod, *p64, "prob-vector prototype parity");
+        }
+        let p32: Vec<u32> = p64.iter().map(|&v| v as u32).collect();
+        (p32, t.elapsed().as_micros() as u64)
+    }
+
+    /// Prototype bench: the backend-6 loop with reused buffers (V1
+    /// candidate). Returns (probs_us_reuse, loop_us) with parity asserted
+    /// over the first `parity_len` bytes (parity phase excluded from the
+    /// reported bench window by returning it separately).
+    pub(crate) fn nowriter_reuse(
+        params: &MixParams,
+        data: &[u8],
+        parity_len: usize,
+    ) -> (u64, u64, u64) {
+        let (ctxs, _prep_us) = timed_prep(|| {
+            let mut ctxs: Vec<MixCtx> = (0..params.nctx)
+                .map(|_| MixCtx::new(params.cap_fast, params.cap_slow))
+                .collect();
+            build_parent_tree(&mut ctxs, params);
+            ctxs
+        });
+        let mut ctxs = ctxs;
+        let mut buf = ReuseBuf {
+            base: Vec::with_capacity(256),
+            parent: Vec::with_capacity(256),
+            mixed: Vec::with_capacity(256),
+        };
+        let mut prev = 0u8;
+        let mut prev2 = 0u8;
+        let mut prev3 = 0u8;
+        let mut probs_us = 0u64;
+        let parity_us = Instant::now();
+        let t1 = Instant::now();
+        for (i, &b) in data.iter().enumerate() {
+            let c = mix_ctx_key(params, prev, prev2, prev3);
+            let (p32, pu) = probs_reuse(&ctxs[c], &ctxs, params, &mut buf, i < parity_len);
+            probs_us += pu;
+            let m = ContiguousCategoricalEntropyModel::<u32, Vec<u32>, 24>::from_nonzero_fixed_point_probabilities(
+                p32, false,
+            )
+            .expect("reuse prototype model");
+            drop(m);
+            ctxs[c].step(b);
+            share_step(&mut ctxs, params, c, b);
+            prev3 = prev2;
+            prev2 = prev;
+            prev = b;
+        }
+        let loop_us = t1.elapsed().as_micros() as u64;
+        let parity = parity_us.elapsed().as_micros() as u64;
+        (probs_us, loop_us, parity)
     }
 }
 

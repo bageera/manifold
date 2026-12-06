@@ -684,6 +684,55 @@ pub fn encode_exact(px: &[u8], dims: Dims) -> Option<Vec<u8>> {
     file_bytes(&payload, dims).ok()
 }
 
+/// Track B research instrument (`MNF17_MNF9_OUT`): per-rule wall timing
+/// over `discover`'s frozen rule list; semantics identical to `discover`
+/// (same order, same comparator); zero effect on shipped behavior.
+pub fn discover_timed(px: &[u8], dims: Dims) -> (Option<Vec<u8>>, u64, [u64; 6]) {
+    let t0 = std::time::Instant::now();
+    let (wu, hu) = match dims_ok(dims) {
+        Ok(v) => v,
+        Err(_) => return (None, 0, [0; 6]),
+    };
+    let mut rules = [0u64; 6];
+    let mut best: Option<Vec<u8>> = None;
+    let mut consider = |i: usize, t: std::time::Instant, p: Option<Vec<u8>>| {
+        rules[i] = t.elapsed().as_micros() as u64;
+        if let Some(p) = p {
+            if best.as_ref().map(|b| p.len() < b.len()).unwrap_or(true) {
+                best = Some(p);
+            }
+        }
+    };
+    let mut t = std::time::Instant::now();
+    let r = exact_const(px, wu, hu);
+    consider(0, t, r);
+    t = std::time::Instant::now();
+    let r = exact_div1d(px, wu, hu);
+    consider(1, t, r);
+    t = std::time::Instant::now();
+    let r = exact_rec1(px, wu, hu);
+    consider(2, t, r);
+    t = std::time::Instant::now();
+    let r = exact_bilinear(px, wu, hu, false);
+    consider(3, t, r);
+    t = std::time::Instant::now();
+    let r = exact_bilinear(px, wu, hu, true);
+    consider(4, t, r);
+    t = std::time::Instant::now();
+    let r = exact_piecewise(px, wu, hu, 4);
+    consider(5, t, r);
+    let wall = t0.elapsed().as_micros() as u64;
+    (best, wall, rules)
+}
+
+/// Timed `encode_exact` counterpart used only under `MNF17_MNF9_OUT`;
+/// same pick semantics as `encode_exact`.
+pub fn encode_exact_timed(px: &[u8], dims: Dims) -> (Option<Vec<u8>>, u64, [u64; 6]) {
+    let (payload, wall, rules) = discover_timed(px, dims);
+    let file = payload.and_then(|p| file_bytes(&p, dims).ok());
+    (file, wall, rules)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -6239,6 +6239,113 @@ mod mnf17_p1a_census {
         }
         println!("P1B-WRITTEN {}", out);
     }
+    // ==== MNF18-R3 Track A: p1b-v2 site-split cardinality/attribution
+    // census (env-gated, test-only twin; production path untouched).
+    // MNF17_P1B2_OUT=<csv> MNF17_P1A_FILES=<list> --ignored --nocapture.
+    #[test]
+    #[ignore]
+    fn p1bv2_decomp() {
+        use crate::mix_coder::p1b;
+        use crate::mix_coder::MixParams;
+        let out = std::env::var("MNF17_P1B2_OUT").expect("MNF17_P1B2_OUT");
+        let files: Vec<String> = match std::env::var("MNF17_P1A_FILES") {
+            Ok(s) => s.split(',').map(|p| p.trim().to_string()).collect(),
+            Err(_) => vec![
+                "testdata/solid_256x256.png".into(),
+                "testdata/gradient_320x240.png".into(),
+                "testdata/repeat_256x256.png".into(),
+                "testdata/heldout/plaid_192.png".into(),
+                "testdata/screenshot_640x400.png".into(),
+            ],
+        };
+        let header = !std::path::Path::new(&out).exists();
+        let mut csv = if header {
+            String::from("file,backend,stage,kind_idx,planar,reference,dl,prep_us,calls,probs_us,cdf_us,state_us,fixed_us,mem_us,loop_us,loop_plain_us,parity_ok,prod_wire_len,prod_wire_sha16,abl_cdf_us,abl_probs_us\n")
+        } else {
+            String::new()
+        };
+        for f in &files {
+            let (pixels, dims) = px_of(f);
+            let pred_arms = [PredKind::None, PredKind::Med];
+            let cache = crate::mnf6::ProbeCache::new(crate::mnf6::PROBE_CACHE_BUDGET_BYTES);
+            for (kidx, kind) in pred_arms.iter().enumerate() {
+                let med = *kind == PredKind::Med;
+                for planar in [false, true] {
+                    let (raw0, st) = build_record_stream(
+                        &pixels,
+                        dims,
+                        true,
+                        true,
+                        planar,
+                        med,
+                        *kind,
+                        &Coder::Zstd(19),
+                        &cache,
+                    )
+                    .expect("p1b-v2 build");
+                    let tile_count = st.modes.len() as u32;
+                    let geom = crate::mix_coder::Geom {
+                        width: dims.width,
+                        height: dims.height,
+                        tile_count,
+                        planar,
+                    };
+                    for backend in [BACKEND_MIX, BACKEND_MIX6] {
+                        let mix_params = if backend == BACKEND_MIX {
+                            MixParams::BACKEND4
+                        } else {
+                            MixParams::BACKEND6
+                        };
+                        let (prep_us, s, loop_us) = p1b::nowriter_split(&mix_params, &raw0);
+                        let (_, loop_plain_us, _) = p1b::nowriter(&mix_params, &raw0);
+                        let abl_cdf = p1b::nowriter_ablate(&mix_params, &raw0, true, false);
+                        let abl_probs = p1b::nowriter_ablate(&mix_params, &raw0, true, true);
+                        let prod_wire = crate::mix_coder::mix_encode_with(&mix_params, &raw0);
+                        csv.push_str(&format!(
+                            "{f},{backend},record,{kidx},{planar},0,{dl},{prep},{calls},{probs},{cdf},{state},{fixed},{mem},{loop},{plain},ok,{wl},{wh:016x},{abl_cdf},{abl_probs}\n",
+                            f = f, backend = backend, kidx = kidx, planar = planar,
+                            dl = raw0.len(), prep = prep_us, calls = s.calls,
+                            probs = s.probs_us, cdf = s.cdf_us, state = s.state_us,
+                            fixed = s.fixed_us, mem = s.mem_us, loop = loop_us,
+                            plain = loop_plain_us, wl = prod_wire.len(),
+                            wh = fnv64(&prod_wire), abl_cdf = abl_cdf,
+                            abl_probs = abl_probs,
+                        ));
+                        // isolated prototype V1 (frozen candidate: prob-vector
+                        // buffer reuse), same backend shape, parity window first
+                        let (reprobs, relus, _parity_us) =
+                            p1b::nowriter_reuse(&mix_params, &raw0, 200);
+                        csv.push_str(&format!(
+                            "{f},{backend},v1reuse,{kidx},{planar},0,{dl},0,{calls2},{reprobs},0,0,0,0,{relus},0,parity-window,0,0,0,0\n",
+                            dl = raw0.len(), calls2 = raw0.len(),
+                            reprobs = reprobs, relus = relus,
+                        ));
+                    }
+                    {
+                        let (prep_us, s, loop_us) =
+                            p1b::nowriter_lane_split(&MixParams::BACKEND7, &raw0, geom);
+                        let (_, loop_plain_us, _) =
+                            p1b::nowriter_lane(&MixParams::BACKEND7, &raw0, geom);
+                        let prod_wire = crate::mix_coder::mix_encode_with_lane(
+                            &MixParams::BACKEND7,
+                            &raw0,
+                            geom,
+                        );
+                        csv.push_str(&format!(
+                            "{f},7,record,{kidx},{planar},0,{dl},{prep},{calls},{probs},{cdf},{state},{fixed},{mem},{loop},{plain},ok,{wl},{wh:016x},0,0\n",
+                            f = f, kidx = kidx, planar = planar, dl = raw0.len(),
+                            prep = prep_us, calls = s.calls, probs = s.probs_us,
+                            cdf = s.cdf_us, state = s.state_us, fixed = s.fixed_us,
+                            mem = s.mem_us, loop = loop_us, plain = loop_plain_us,
+                            wl = prod_wire.len(), wh = fnv64(&prod_wire),
+                        ));
+                    }
+                }
+            }
+        }
+        std::fs::write(&out, &csv).expect("p1bv2 csv");
+        println!("P1BV2-WRITTEN {}", out);
+    }
 
     // ==== MNF17-P1-C6: contemporaneous prod-vs-oracle timings for the
     // integrated C4-A production path: encode AND decode, medians of 3.

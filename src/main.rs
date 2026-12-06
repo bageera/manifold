@@ -24,6 +24,12 @@ usage:
   manifold vis <image> [prefix]     atlas mode/savings maps"
 );
 
+fn fnv64(b: &[u8]) -> u64 {
+    b.iter().fold(0xcbf29ce484222325u64, |h, &x| {
+        (h ^ x as u64).wrapping_mul(0x100000001b3)
+    })
+}
+
 fn die(m: &str) -> ! {
     eprintln!("{m}");
     std::process::exit(2)
@@ -90,8 +96,72 @@ fn encode_cmd(
         );
         // ADR-007 Track A: the exact-generative whole-frame arm competes at
         // final file size; a winning zero-residual rule ships an MNF9 file
-        // (decode dispatches by magic).
-        if let Some(mnf9_file) = mnf9::encode_exact(&src.pixels, dims) {
+        // (decode dispatches by magic). MNF18-R3 Track B diagnostics
+        // (MNF17_MNF9_OUT=<csv> / MNF17_MNF9_SKIP) are research-only: with
+        // both unset this path is byte-identical to v1.17.2.
+        let mnf9_out_path = std::env::var("MNF17_MNF9_OUT").ok();
+        let mnf9_skip = std::env::var("MNF17_MNF9_SKIP").is_ok();
+        if mnf9_skip {
+            println!("  [mnf9] skipped (R3 diagnostic)");
+            buf
+        } else if mnf9_out_path.is_some() {
+            let t9 = std::time::Instant::now();
+            let (mnf9_file, wall_us, rule_walls) = mnf9::encode_exact_timed(&src.pixels, dims);
+            let arm_us = t9.elapsed().as_micros() as u64;
+            let pick = mnf9_file
+                .as_ref()
+                .map(|f| f.len() < buf.len())
+                .unwrap_or(false);
+            if let Some(csv) = mnf9_out_path.as_ref() {
+                let header = !std::path::Path::new(csv).exists();
+                let mut out = std::fs::OpenOptions::new()
+                    .create(true)
+                    .append(true)
+                    .open(csv)
+                    .expect("MNF17_MNF9_OUT csv");
+                use std::io::Write;
+                if header {
+                    writeln!(out,
+                        "file,arm_us,wall_us,pick,mnf9_size,mnf8_size,w,h,r0_us,r1_us,r2_us,r3_us,r4_us,r5_us,sha16")
+                        .ok();
+                }
+                let sha16 = mnf9_file.as_ref().map(|f| fnv64(f)).unwrap_or(0);
+                writeln!(
+                    out,
+                    "{},{},{},{},{},{},{},{},{},{},{},{},{},{},{:016x}",
+                    path.display(),
+                    arm_us,
+                    wall_us,
+                    pick,
+                    mnf9_file.as_ref().map(|f| f.len()).unwrap_or(0),
+                    buf.len(),
+                    dims.width,
+                    dims.height,
+                    rule_walls[0],
+                    rule_walls[1],
+                    rule_walls[2],
+                    rule_walls[3],
+                    rule_walls[4],
+                    rule_walls[5],
+                    sha16
+                )
+                .ok();
+            }
+            if let Some(f) = mnf9_file {
+                if f.len() < buf.len() {
+                    println!(
+                        "  [mnf9] exact rule discovered: {} B (mnf8 arm {} B)",
+                        f.len(),
+                        buf.len()
+                    );
+                    f
+                } else {
+                    buf
+                }
+            } else {
+                buf
+            }
+        } else if let Some(mnf9_file) = mnf9::encode_exact(&src.pixels, dims) {
             if mnf9_file.len() < buf.len() {
                 println!(
                     "  [mnf9] exact rule discovered: {} B (mnf8 arm {} B)",
