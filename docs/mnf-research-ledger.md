@@ -382,6 +382,34 @@ implementation or v1.18.0 publication authorized under R2.
   Abort conditions frozen. Production HOLD; wire parity; v1.17.2,
   closures, P3 OFF preserved.
 
+  MNF18-R3 EXECUTED and CLOSED (2026-12-05; record docs/mnf18-r3-record.md;
+  commit 2f89d19 / twin): Track A — p1b-v2 instrument (env-gated
+  research-only patch in src/: mix_coder p1b split/ablate/reuse twins,
+  mnf8 p1bv2_decomp test, mnf9 discover_timed/encode_exact_timed, main
+  MNF17_MNF9_OUT/SKIP gates; shipped path byte-identical with gates OFF,
+  make gate OK, 36/36 census sha parity + 9/9 validation sha/divergence
+  parity). Cardinality EXACT: one model call per byte (all backends
+  measured). Per-call cost ~1.0-1.1 us; arm-level ablation attribution
+  (final pass; instrument-fix sequence disclosed: pre-black_box twins
+  elidable, per-byte us truncation): probability-vector construction+mix
+  ~80%, constriction entropy-model construction ~18-19%, glue/state
+  ~2-3%. V1 (prob-vector buffer reuse) prototyped with per-byte parity
+  window: measured 0.87-0.88x vs shipped loop = a REGRESSION -> frozen
+  >=1.5x gate FAIL; no qualifying Track A candidate. Track B — MNF9
+  economics: 2 picks / 62 invocations (exact-rule content only, -26 B
+  each), arm median 186 us small, bilinear rules ~2-3 us/kpx; SKIP
+  ablation diagnostic: 4096^2-balanced 1.39x wall with 0 B wire change;
+  maximum large arms censored (child deadlines/frozen caps); frozen
+  >=2.0x gate FAIL on measured evidence -> no policy recommended.
+  Preserved discrepancy: R3 re-measures 2048^2-balanced ~32 s (both
+  arms, inside the 300 s cap) vs R1's >300 s cap-exceed record (maximum
+  still cap-fails) — unresolved, disclosed. VERDICT: neither track
+  earns qualification -> RECOMMEND RETAINING v1.17.2; no new research
+  gauntlet initiated automatically; adaptive_justified (R2) unchanged
+  FALSE. Census ~57 min < 2 h; child-process deadline policy enforced;
+  isolated diffs in research/r3/r3_instrument.diff. Production HOLD;
+  wire parity; closures intact; P3 OFF.
+
   MNF18-R2 EXECUTED and CLOSED (2026-12-05; record docs/mnf18-r2-record.md;
   commit this tree): census stage times A 2,210.9 s (rung-budget overrun
   disclosed: in-flight capped arms), B 1.2 s, E 281.8 s, D 532.8 s,

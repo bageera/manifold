@@ -1,4 +1,20 @@
 # Changelog
+## Research — MNF18-R3 EXECUTED + CLOSED: neither track qualifies; v1.17.2 recommended (2026-12-05)
+
+- Track A: model-call cardinality EXACT (1 call/byte); per-call ~1 us
+  split via arm-level ablation: ~80% probability-vector
+  construction/mix, ~19% constriction model construction, ~2% glue.
+  V1 buffer-reuse prototype measured 0.87-0.88x (regression) -> frozen
+  >=1.5x gate FAIL. V2 (SIMD-shaped) frozen-deferred.
+- Track B: MNF9 diagnostic isolation (research-only MNF17_MNF9_OUT/SKIP
+  gates): 2 picks/62 invocations (-26 B each, exact-rule content only);
+  large-arm skip diagnostic 1.39x at 4096^2-balanced (0 B wire) ->
+  frozen >=2.0x gate FAIL; maximum large arms censored.
+- Neither track qualifies -> retain v1.17.2; attribution recorded as
+  the standing baseline. Instrument-only diff committed under
+  research/r3/; shipped path byte-identical, make gate OK. Production
+  HOLD; wire parity. 2048^2-balanced R1-vs-R3 wall discrepancy preserved.
+
 ## Research — MNF18-R2 accepted with verbatim disclosures; MNF18-R3 (Native Model Execution and Search Isolation) PRE-REGISTERED return-only (2026-12-05)
 
 - R2-05 logged exactly as six completed byte-identical exhaustive
