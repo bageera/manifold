@@ -469,6 +469,39 @@ truncated) — disclosed. NO mechanism earns implementation or promotion;
 FC1 CLOSED on measured evidence; no FC2 initiated. Production HOLD,
 wire parity, closures intact, P3 OFF.
 
+MNF-FC1 ACCEPTED and CLOSED (2026-12-06; closure GH 0cbfd27b /
+GL 91467a30): the owner's final-acceptance memo accepts all four track
+closures on the measured evidence — PC (B4 sufficient-state within the
+tested population; B6 local-state insufficiency with demonstrated
+parent dependence; minimal sufficient statistics UNPROVEN; replay
+scope/replay-supplied-EWA-and-parent-trajectories/hash-comparison
+disclosures preserved; instantaneous vs persistent transition
+equivalence preserved separately; PC-05 definitions-ONLY, no canonical
+reduced-state implementation), ID (CLOSED INSTRUMENTATION-LIMITED;
+estimator-invalid finding + block-bootstrap evidence + exact
+co-information definition + predictive-vs-serialized separation
+preserved; interim residual-information estimates are NOT retained as
+qualified compression opportunity; estimator failure is NOT classified
+as a mathematical disproof of information deficit), RS (CLOSED
+NEGATIVE within the tested mechanism; 29/36 completed oracle
+population + 7 censored comparisons + winner distribution + 29/29
+abstentions preserved; selection value established, useful
+predictability under the frozen rule NOT established; feature-
+instrument cost limitation preserved; no adaptive profile or
+production selection implementation), CM (CLOSED NEGATIVE for native
+entry; exact class-table equivalence evidence + performance-
+pessimizing distributivity + non-equivalent blend rewrite + mandatory
+rescale repair + dense-funds normalization failure preserved; frozen
+1.3x eligibility gate NOT MET; no additional arithmetic candidates).
+Standing: all instrumentation limitations, budget-clock disclosures,
+declared proof domains and evidence provenance preserved; v1.17.2,
+production HOLD, wire compatibility, P3 OFF and all previous research
+closures intact; MNF18-R0-R3 closed, v1.18.0 deferred. NO FC2, XM-3,
+MNF18-R4, production implementation, mathematical-family expansion or
+release publication is authorized. Future mathematical interests may
+be recorded independently of development authorization. FC1 is
+complete; closure accepted.
+
 MNF-FC1 PRE-REGISTERED, RETURN-ONLY (2026-12-05; protocol
 docs/mnf-fc1-protocol.md): Foundations of Computational Compression —
 a Frontier B/C mathematical gauntlet of four independent tracks,
