@@ -11,3 +11,4 @@ crates/*/out/
 # MNF16-T1 research trace blobs (regenerable from the committed fixtures; digests in research/manifests/corpus.lock)
 research/traces/
 research/results/
+research/fc1/tmp_rs/
