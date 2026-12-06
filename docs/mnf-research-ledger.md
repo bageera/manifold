@@ -332,6 +332,56 @@ candidates.
   Intended v1.18.0 objective: computational practicality of existing
   compression, no new mathematics. Production HOLD; wire parity.
 
+ACCEPTANCE (2026-12-05 memo): MNF18-R2 closure accepted (GH 2acd7f6 /
+GL 8a6b1cd9) with gate dispositions preserved verbatim including
+adaptive_justified = FALSE; R2-05 recorded EXACTLY as six completed
+byte-identical exhaustive comparisons plus two censored comparisons —
+NOT a complete eight-fixture retention qualification; stage-A rung
+overrun (2,210.9 s), timing-validation scope (3 fixtures x arms x
+3 reps), incomplete model-call decomposition (frequency vs per-call
+cost) and MNF9 attribution limitations preserved. No adaptive-profile
+implementation or v1.18.0 publication authorized under R2.
+
+  MNF18-R3 PRE-REGISTERED, RETURN-ONLY (protocol docs/mnf18-r3-protocol.md,
+  committed with this acceptance — no probe, no runs; the exact proposed
+  instrumentation scope is inside the protocol, awaiting separate
+  execution authorization): Native Model Execution and Search Isolation,
+  two restricted tracks. TRACK A (model-loop execution): R3-00..R3-05 —
+  exact model-call cardinality (p1b-v2 env-gated instrument, call sites,
+  per-call latency, 3 reps where budget permits with R2's single-pass
+  censoring resolved-or-disclosed), per-call cost attribution
+  (probability-vector construction vs cumulative-frequency/arithmetic
+  vs memory access vs fixed overhead; instrument parity-checked against
+  winner/rank so it cannot change loop semantics), an optimization-
+  candidate census where EVERY candidate is audited against P1
+  (certified termination), P2, P3 (ordering, closed), HP8
+  (entropy-representation, exact probability-construction equivalence,
+  dense-materialization floor, C4-A counters), BZ16/XM closures —
+  verdict distinct / recorded-and-authorized-only / REOPEN, with the
+  ledger-recorded backend-search vector reuse + SIMD-shaped
+  reformulation audited too — and frozen candidate definitions carrying
+  exact parity obligations (probability-vector, cumulative-frequency,
+  model-state, winner AND tie-break rank, production-wire parity).
+  Track B (MNF9 diagnostic isolation): R3-06 exact patch proposal —
+  research-only env gates MNF17_MNF9_OUT=1 (per-invocation CSV: arm
+  wall split, search counts, pick boolean, bytes delta) and
+  MNF17_MNF9_SKIP=1 (diagnostic ablation; wire changes; never shipped) —
+  then R3-07 invocation cost / incremental wire contribution / winning
+  frequency / search scaling / memory; R3-08 production-path sweep
+  proving instrument-off byte+overhead parity vs the reference build.
+  Budgets enforced by CHILD-PROCESS DEADLINES (no in-flight arm may
+  overrun a rung — the R2 stage-A lesson enacted as policy). Frozen
+  R3-09 thresholds: Track A candidate qualifies only at >=1.5x
+  model-loop wall reduction with byte-identical full-census wires +
+  winner/rank identity; Track B invocation policy justified only at
+  >=2.0x large-arm wall reduction, <=2.0% wire regression, large-image
+  caps — measured as diagnostics, never implemented; the
+  frequency-vs-per-call decomposition must be COMPLETE before any
+  Track A threshold evaluation (R2 gap closed here). Microbenchmarks
+  never qualify alone; actual production-path performance required.
+  Abort conditions frozen. Production HOLD; wire parity; v1.17.2,
+  closures, P3 OFF preserved.
+
   MNF18-R2 EXECUTED and CLOSED (2026-12-05; record docs/mnf18-r2-record.md;
   commit this tree): census stage times A 2,210.9 s (rung-budget overrun
   disclosed: in-flight capped arms), B 1.2 s, E 281.8 s, D 532.8 s,

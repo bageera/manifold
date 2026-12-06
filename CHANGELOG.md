@@ -1,4 +1,23 @@
 # Changelog
+## Research — MNF18-R2 accepted with verbatim disclosures; MNF18-R3 (Native Model Execution and Search Isolation) PRE-REGISTERED return-only (2026-12-05)
+
+- R2-05 logged exactly as six completed byte-identical exhaustive
+  comparisons + two censored (not an eight-fixture qualification);
+  adaptive_justified = FALSE stands; overrun/validation/decomposition/
+  MNF9 limitations preserved; no implementation authorized under R2.
+- Pre-registered docs/mnf18-r3-protocol.md (R3-00..11), two tracks:
+  A — model-run cost (exact cardinality p1b-v2, per-call cost shares,
+  closed-mechanism audit incl. the recorded vector-reuse / SIMD-shaped
+  candidates, frozen candidate definitions with parity obligations:
+  probability-vector, cumulative-frequency, model-state, winner+rank,
+  wire); B — MNF9 diagnostic isolation (exact patch scope:
+  MNF17_MNF9_OUT/MNF17_MNF9_SKIP research-only gates, invocation cost /
+  wire contribution / winning frequency / scaling / memory;
+  policy-class results are diagnostics needing separate
+  qualification). Budgets by child-process deadlines; thresholds and
+  aborts frozen pre-measurement; production-path performance required,
+  microbenchmarks never sufficient. Production HOLD.
+
 ## Research — MNF18-R2 EXECUTED + CLOSED: no adaptive-profile candidate clears the frozen gates; measured closure (2026-12-05)
 
 - Gates: (a) retention PASS 6/8 byte-identity vs the exhaustive oracle
