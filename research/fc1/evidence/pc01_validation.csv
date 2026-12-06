@@ -1,0 +1,7 @@
+fixture,backend,n_bytes,pb_exact,st_exact,pbits_total,pc04
+dusk_160x120_s900003,4,58465,58465/58465,58465/58465,241474.68,sufficient within the tested population: (own integer state, log_w) admits no vi
+dusk_160x120_s900003,6,58465,58465/58465,58465/58465,239504.19,own-local projection INSUFFICIENT; parent dependence established (2 witnesses wi
+gradient_320x240,4,10000,10000/10000,10000/10000,9682.72,sufficient within the tested population: (own integer state, log_w) admits no vi
+gradient_320x240,6,10000,10000/10000,10000/10000,13659.35,own-local projection INSUFFICIENT; parent dependence established (528 witnesses 
+solid_256x256,4,196864,196864/196864,196864/196864,4261.89,sufficient within the tested population: (own integer state, log_w) admits no vi
+solid_256x256,6,196864,196864/196864,196864/196864,2944.79,own-local projection INSUFFICIENT; parent dependence established (508 witnesses 

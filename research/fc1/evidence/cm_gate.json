@@ -1,0 +1,4 @@
+{
+ "loop_hot_exact_rewrites": 0,
+ "gate_1p3x": "FAIL (no eligible loop-hot exact rewrite; control retains ~1.0-1.1 us/call)"
+}

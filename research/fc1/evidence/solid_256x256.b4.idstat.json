@@ -1,0 +1,47 @@
+{
+ "backend": 4,
+ "n": 196864,
+ "H_next": 1.5972539014745122,
+ "I_ctx_plugin": 1.5849637263505458,
+ "I_residual_b23_given_ctx": 3.78205722876019e-05,
+ "II_band2_band3": 1.5974134876739476,
+ "pc02_instantaneous": {
+  "visited": 4,
+  "unvisited": 4,
+  "tv0_pairs": [
+   [
+    0,
+    5
+   ]
+  ],
+  "tv_under_0.02": []
+ },
+ "pc02_persistent_initial_class": 4,
+ "pc04": {
+  "checked": 196860,
+  "witnesses": 196860,
+  "violations": 0,
+  "verdict": "sufficiency-holds (no violating witness)"
+ },
+ "pc03_bottleneck_curve": [
+  [
+   4,
+   1.585
+  ],
+  [
+   3,
+   1.585
+  ],
+  [
+   2,
+   0.9179
+  ],
+  [
+   1,
+   0.0
+  ]
+ ],
+ "wire_bytes": 544,
+ "wire_bits_per_sym": 0.022106631989596878,
+ "raw_bits_per_sym": 8.0
+}

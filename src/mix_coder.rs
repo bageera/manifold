@@ -1486,6 +1486,103 @@ pub(crate) mod p1b {
         loop_us
     }
 
+    /// Local FNV-1a 64 (mirror of mnf8's fnv64; this module is cfg(test)
+    /// and must not depend on mnf8's test module).
+    fn fnv64_local(b: &[u8]) -> u64 {
+        let mut hv: u64 = 0xcbf29ce484222325;
+        for &x in b {
+            hv ^= u64::from(x);
+            hv = hv.wrapping_mul(0x100000001b3);
+        }
+        hv
+    }
+
+    /// MNF-FC1 PC-01/ID evidence twin: per-byte equation-trajectory dump.
+    /// For each byte: context key, the byte, the live `log_w` and `wf`
+    /// as raw f64 bit patterns (the float trajectory ground truth — the
+    /// EWA update uses libm ln/exp, which a second implementation cannot
+    /// reproduce bit-exactly; everything downstream of (log_w, wf) is
+    /// exact +,* / arithmetic replayable in any IEEE-754 environment),
+    /// fnv64 over the production probability vector (256 LE u32), and
+    /// fnv64 over the post-update integer state (fast/slow 256 LE u64,
+    /// nlocal, sf, ss — log_w excluded: the EWA float update is libm
+    /// ln/exp, whose bit pattern is dumped per row instead), plus the
+    /// causal per-byte predictive bits Σ −log2(p(next)/2^24). Rows CSV:
+    /// i,ctx,byte,wf,logw,pb,st
+    pub(crate) fn fc1_dump(params: &MixParams, data: &[u8]) -> (String, String, f64) {
+        fn h(u: u64) -> String {
+            format!("{:016x}", u)
+        }
+        fn bitsf(x: f64) -> String {
+            h(u64::from_be_bytes(x.to_be_bytes()))
+        }
+        let mut ctxs: Vec<MixCtx> = (0..params.nctx)
+            .map(|_| MixCtx::new(params.cap_fast, params.cap_slow))
+            .collect();
+        build_parent_tree(&mut ctxs, params);
+        let mut prev = 0u8;
+        let mut prev2 = 0u8;
+        let mut prev3 = 0u8;
+        let mut rows = String::from("i,ctx,byte,wf,logw,pb,st\n");
+        let mut hist: Vec<[u64; 256]> = vec![[0; 256]; params.nctx];
+        let mut pbits: Vec<f64> = vec![0.0; params.nctx];
+        for (i, &b) in data.iter().enumerate() {
+            let c = mix_ctx_key(params, prev, prev2, prev3);
+            let p = ctxs[c].probs_with(&ctxs, params);
+            let pb = fnv64_local(
+                &p.iter()
+                    .flat_map(|v| (*v as u32).to_le_bytes())
+                    .collect::<Vec<u8>>(),
+            );
+            pbits[c] += -(p[usize::from(b)] as f64 / (SCALE as f64)).log2();
+            hist[c][usize::from(b)] += 1;
+            let wf = 1.0 / (1.0 + (-ctxs[c].log_w).exp());
+            let pb_h = h(pb);
+            ctxs[c].step(b);
+            share_step(&mut ctxs, params, c, b);
+            // parent's post-share log_w bits (the EWA update runs inside
+            // the shared step; the replay needs it to keep the parent's
+            // float trajectory exact)
+            let mut plogw = String::new();
+            if params.share {
+                let p = ctxs[c].parent;
+                if p != NO_PARENT {
+                    plogw = bitsf(ctxs[usize::from(p)].log_w);
+                }
+            }
+            let mut st_bytes = Vec::with_capacity(256 * 8 * 2 + 32);
+            for v in ctxs[c].fast.iter().chain(&ctxs[c].slow) {
+                st_bytes.extend_from_slice(&v.to_le_bytes());
+            }
+            st_bytes.extend_from_slice(&ctxs[c].nlocal.to_le_bytes());
+            st_bytes.extend_from_slice(&ctxs[c].sf.to_le_bytes());
+            st_bytes.extend_from_slice(&ctxs[c].ss.to_le_bytes());
+            rows.push_str(&format!(
+                "{i},{c},{b},{}, {}, {}, {}, {}\n",
+                bitsf(wf),
+                bitsf(ctxs[c].log_w),
+                plogw,
+                pb_h,
+                h(fnv64_local(&st_bytes))
+            ));
+            prev3 = prev2;
+            prev2 = prev;
+            prev = b;
+        }
+        let mut hists = String::from("ctx,n,bin0..bin255\n");
+        for (c, hh) in hist.iter().enumerate() {
+            let n: u64 = hh.iter().sum();
+            hists.push_str(&format!(
+                "{c},{n},{}\n",
+                hh.iter()
+                    .map(|v| v.to_string())
+                    .collect::<Vec<_>>()
+                    .join(",")
+            ));
+        }
+        (rows, hists, pbits.iter().sum())
+    }
+
     // ==== MNF18-R3 isolated prototype (frozen candidate V1): probability-
     // vector buffer reuse — write the 256-entry vector into a reused
     // allocation instead of Vec::new per byte, with per-byte parity

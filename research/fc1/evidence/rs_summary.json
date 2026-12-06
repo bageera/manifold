@@ -1,0 +1,13 @@
+{
+ "n_eval": 29,
+ "eligible": 0,
+ "abstained": 29,
+ "tau": 0.0,
+ "regret_le_2pct": 0,
+ "frac_regret_ok": 0.0,
+ "savings_oracle_B": 0.0,
+ "savings_kept_B": 0.0,
+ "frac_savings_retained": 0.0,
+ "feature_cost_frac_of_default_wall": 1.093522952070883,
+ "rs06_predictable": false
+}

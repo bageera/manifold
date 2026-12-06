@@ -6347,6 +6347,69 @@ mod mnf17_p1a_census {
         println!("P1BV2-WRITTEN {}", out);
     }
 
+    // ==== MNF-FC1 PC-01/ID: per-byte equation-trajectory dump for the
+    // independent Python replay (env-gated, test-only; production path
+    // untouched). MNF17_FC1_DUMP=<dir> MNF17_FC1_FILES=<list> --ignored.
+    // Writes <dir>/<fixture>.b<backend>.rows.csv + .hist.csv + nbits to
+    // stdout per fixture/backend (one arm: PredKind::None, planar=false).
+    #[test]
+    #[ignore]
+    fn fc1_pc01_dump() {
+        use crate::mix_coder::p1b;
+        use crate::mix_coder::MixParams;
+        let dir = std::env::var("MNF17_FC1_DUMP").expect("MNF17_FC1_DUMP");
+        let files: Vec<String> = std::env::var("MNF17_FC1_FILES")
+            .expect("MNF17_FC1_FILES")
+            .split(',')
+            .map(|p| p.trim().to_string())
+            .collect();
+        let cache = crate::mnf6::ProbeCache::new(crate::mnf6::PROBE_CACHE_BUDGET_BYTES);
+        for f in &files {
+            let (pixels, dims) = px_of(f);
+            let (raw0, _st) = build_record_stream(
+                &pixels,
+                dims,
+                true,
+                true,
+                false,
+                false,
+                PredKind::None,
+                &Coder::Zstd(19),
+                &cache,
+            )
+            .expect("fc1 build");
+            for backend in [BACKEND_MIX, BACKEND_MIX6] {
+                let params = if backend == BACKEND_MIX {
+                    MixParams::BACKEND4
+                } else {
+                    MixParams::BACKEND6
+                };
+                let (rows, hists, nbits) = p1b::fc1_dump(&params, &raw0);
+                let prod_wire = crate::mix_coder::mix_encode_with(&params, &raw0);
+                let tag = format!(
+                    "{}/{}.b{}.rows.csv",
+                    dir.trim_end_matches('/'),
+                    std::path::Path::new(f)
+                        .file_stem()
+                        .and_then(|s| s.to_str())
+                        .unwrap_or(f),
+                    backend
+                );
+                std::fs::write(&tag, rows).expect("fc1 rows");
+                let tagh = tag.replace(".rows.csv", ".hist.csv");
+                std::fs::write(&tagh, hists).expect("fc1 hist");
+                let tagw = tag.replace(".rows.csv", ".wire.txt");
+                std::fs::write(&tagw, format!("{}\n", prod_wire.len())).expect("fc1 wire");
+                println!(
+                    "FC1-DUMP {f} b{backend} n={} nbits={:.2} wire={}",
+                    raw0.len(),
+                    nbits,
+                    prod_wire.len()
+                );
+            }
+        }
+    }
+
     // ==== MNF17-P1-C6: contemporaneous prod-vs-oracle timings for the
     // integrated C4-A production path: encode AND decode, medians of 3.
     #[test]

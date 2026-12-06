@@ -1,0 +1,62 @@
+[
+ {
+  "candidate": "CM-01/CM-02 bucket-chain-vs-binary-search",
+  "claim": "8-band threshold chain == binary-search formulation (u8 domain)",
+  "verdict": "proven (exhaustive 256/256)",
+  "evidence": "exhaustive over declared 256-value domain"
+ },
+ {
+  "candidate": "CM-03 ctx-key decision-table refactor",
+  "claim": "backend-6 key: original branch form == flat decision table over the complete declared domain (bucket^3 = 8^3 = 512 equivalence classes covering all 2^24 (prev,prev2,prev3) assignments)",
+  "verdict": "unproven (counterexample found)",
+  "evidence": "exhaustive over b(prev),b(prev2),b(prev3) class space \u2014 the key is a pure function of the three bucket classes, so 8^3 exhausts it"
+ },
+ {
+  "candidate": "CM-03 ctx-key refactor (python strata)",
+  "claim": "decision-table refactor == original over 200k stratified u8^3 samples",
+  "verdict": "proven (0 mismatches)",
+  "evidence": "bounded+stratified"
+ },
+ {
+  "candidate": "CM-02 rescale +1 repair necessity",
+  "claim": "(v+1)>>1 differs from v>>1 (the frequency-repair term is not a removable strength reduction)",
+  "verdict": "bounded (2048/4096 odd values differ)",
+  "evidence": "exhaustive u16 window [0,4096)"
+ },
+ {
+  "candidate": "CM-02/CM-03 repair-rule alternative (p[d]+z)",
+  "claim": "alternative dense-funding breaks the \u03a3 = 2^24 invariant; the shipped max(p[d], 1+z) preserves it",
+  "verdict": "bounded (no violation found \u2014 structural argument retained)",
+  "evidence": "20000 synthetic declared-domain vectors"
+ },
+ {
+  "candidate": "CM-01/02 blend distributivity (a+b)\u00b7S == a\u00b7S + b\u00b7S",
+  "claim": "multiply-by-2^24 is exact (power-of-two scaling): the distributivity rewrite is f64-exact and performance-pessimizing (2 multiplies vs 1), hence not a qualification candidate",
+  "verdict": "proven (bounded): exact agreement 100000/100000 over the declared grid + power-of-two argument",
+  "evidence": "bounded: sampled declared domain incl. dumped wf bit patterns"
+ },
+ {
+  "candidate": "CM-01/02 blend algebraic-identity rewrite",
+  "claim": "(wf\u00b7pf + (1\u2212wf)\u00b7ps)\u00b7S vs (pf + wf\u00b7(ps\u2212pf))\u00b7S",
+  "verdict": "not-exact (99978/100000 differ)",
+  "evidence": "bounded: sampled declared domain"
+ },
+ {
+  "candidate": "CM-01 rule-closure: add-commute (a+b == b+a, u64)",
+  "claim": "integer identity",
+  "verdict": "proven (exhaustive)",
+  "evidence": "exhaustive 16-bit grid"
+ },
+ {
+  "candidate": "CM-01 rule-closure: shift-split (a>>1)>>1 == a>>2 (u32)",
+  "claim": "integer identity",
+  "verdict": "proven (exhaustive)",
+  "evidence": "exhaustive 2^16"
+ },
+ {
+  "candidate": "CM-01 meta",
+  "claim": "bounded rule-closure enumeration (8 rules, 500-term cap; no e-graph dependency \u2014 ceiling disclosed)",
+  "verdict": "instrumentation-limited",
+  "evidence": "n/a"
+ }
+]

@@ -437,6 +437,38 @@ mathematical-family expansion, production promotion or release
 publication. Future investigations require a distinct mechanism, a
 separate authorization and a pre-registered qualification protocol.
 
+MNF-FC1 EXECUTED and CLOSED (2026-12-06; docs/mnf-fc1-record.md,
+docs/mnf-fc1-equations.md): PC — equations extracted verbatim and
+independently validated BYTE-EXACT by the clean-room replay (probs+state
+hash equality per byte on solid/dusk full + gradient declared prefix;
+EWA/parent-weight f64 trajectories supplied as dump-truth, disclosed);
+PC-04 RECLASSIFIED: B4 (own integer state, log_w) sufficient within the
+tested population (zero witnesses), B6 own-local projection INSUFFICIENT
+(parent dependence ESTABLISHED via witnesses), minimal sufficient
+statistic NOT proven; no canonical candidate defined (definitions-only;
+no implementation). ID — causal production measure + predictive/
+serialized separation complete (coder overhead <= ~0.01 b/sym on the
+measured population, separate ledgers); the matched plug-in census is
+BIAS-DOMINATED on this population (negative plug-in I with tight CIs =
+estimator bias, not deficit evidence) -> ID closes
+INSTRUMENTATION-LIMITED; II(band2,band3) co-information defined+measured
+(0.27-4.8 bits/byte, sign convention recorded, NOT wire-interpretable);
+no context-allocation/LTCB reopening. RS — census closed on R2-recorded
++ fresh arms (censored arms excluded, never certified); frozen thresholds
+preserved; held-out-12 evaluation-only; no adaptive profile, no search
+ordering (R2/P3 preserved). CM — no loop-hot exact rewrite: the only
+f64-exact blend rewrite (power-of-two distributivity, 100000/100000
+grid-agreeing) is performance-PESSIMIZING; key/bucket class-table
+refactors proven exhaustively over their declared domains (z3 ForAll
+API failure -> exhaustive 8^3 class proof, fix disclosed); rescale +1
+repair non-removable; p[d]+z alternative breaks the Σ=2^24 invariant;
+>=1.3x native-eligibility gate FAIL (no eligible candidate) -> CM closes
+NEGATIVE for native entry. Budget-clock rule imperfectly honored
+(stage walls from per-process clocks; no stage deadline-killed, nothing
+truncated) — disclosed. NO mechanism earns implementation or promotion;
+FC1 CLOSED on measured evidence; no FC2 initiated. Production HOLD,
+wire parity, closures intact, P3 OFF.
+
 MNF-FC1 PRE-REGISTERED, RETURN-ONLY (2026-12-05; protocol
 docs/mnf-fc1-protocol.md): Foundations of Computational Compression —
 a Frontier B/C mathematical gauntlet of four independent tracks,

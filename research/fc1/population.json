@@ -1,0 +1,55 @@
+{
+  "program": "MNF-FC1",
+  "frozen": "2026-12-06",
+  "rule": "sha256 of each fixture file as materialized on disk at freeze time; never edited after measurement begins",
+  "note_a": "FC1 heldout amendment per disclosure: the protocol's '6 synthetic classes + 6 real' rule is replaced by 12 REAL testdata images absent from every prior census population (no new synthetics: avoids the committed-generator vintage problem disclosed in R2/R3; count of 12 preserved). Declared BEFORE any FC1 measurement.",
+  "pc01_validation_cohort": [
+    {
+      "path": "testdata/solid_256x256.png",
+      "class": "synth"
+    },
+    {
+      "path": "testdata/gradient_320x240.png",
+      "class": "synth"
+    },
+    {
+      "path": "testdata/photos/dusk_160x120_s900003.png",
+      "class": "photos"
+    }
+  ],
+  "pc01_validation_scope": "full trajectories; gradient rows 0..9999 only (PC-01 child-deadline scoping, disclosed)",
+  "fc1_heldout_12": [
+    "testdata/photos/autumn_192x144_s900001.png",
+    "testdata/photos/ocean_192x144_s900007.png",
+    "testdata/photos/sand_160x120_s900000.png",
+    "testdata/photos/slate_192x144_s900004.png",
+    "testdata/photos/slate_224x160_s900008.png",
+    "testdata/photos/stone_160x120_s900006.png",
+    "testdata/photos/terrain_160x120_s900009.png",
+    "testdata/photos/terrain_224x160_s900005.png",
+    "testdata/heldout/blob_224x160.png",
+    "testdata/heldout/blocks_192x128.png",
+    "testdata/heldout/document_200x280.png",
+    "testdata/heldout/poster_208x144.png"
+  ],
+  "fc1_heldout_maintainer": "research/fc1/ (this manifest); candidate-selection isolation: no FC1 fingerprint or estimator selects on these files, and RS calibration uses the census 36 minus p1b cohort instead",
+  "rs_census_36": "the R1/R2/R3 census 36-fixture set via research/r1/r1_driver.population() (unchanged vintage)",
+  "binary_vintage": "v1.17.2 sources + cfg(test)-only FC1 twins; shipped path byte-identical (make gate + digest parity)",
+  "sha256": {
+    "testdata/solid_256x256.png": "dedd391ced47c7cb0c3233726de7197438522b40227f3078566f6e2d5884e711",
+    "testdata/gradient_320x240.png": "d64093f4cad10c9d93e9054d9ec6f9cfd23a3346b533ee3580554faebf3c7006",
+    "testdata/photos/dusk_160x120_s900003.png": "7382beab92d812924c895b67c5b5760a61c617c4579d3538a9e7b2fe1f6edc2b",
+    "testdata/photos/autumn_192x144_s900001.png": "a2eca23528efd0418974f89301697fd4fd5cf515977cea80de6596ed2846f339",
+    "testdata/photos/ocean_192x144_s900007.png": "400acc1b62cdbb592ce004e48223644b789dd3735b81d0cbe4357e4fbed47495",
+    "testdata/photos/sand_160x120_s900000.png": "d394956c0867cfddff15b753da8ad1807107912f5070747f3e71583c8025b7cc",
+    "testdata/photos/slate_192x144_s900004.png": "dabebf6e8c8be6be2fe162688c3df9eb2e319b82dd62ad253347b5428208eadc",
+    "testdata/photos/slate_224x160_s900008.png": "f87ee549ee20797f43bbb67a3e466921352e71a19c59b3d921ad4740c7a8e75a",
+    "testdata/photos/stone_160x120_s900006.png": "a60908423b8914aa6dcacdad318e0af3f34d4875cf4091945a304ec9a74ff6c0",
+    "testdata/photos/terrain_160x120_s900009.png": "30e8c0bc959e236da28c242db4bd3cbf7388c877078c4772ae935f5b37615167",
+    "testdata/photos/terrain_224x160_s900005.png": "eb6b4d7eee4eb78cdbe701d32e404105ba5874b2ac148715454f3f69e6a14d7f",
+    "testdata/heldout/blob_224x160.png": "c2c88883a634f59bf13af0765ed8db85323f4274f2d22908ce7c73d7dffedf5f",
+    "testdata/heldout/blocks_192x128.png": "6895535c6db9bef0961a4dfe6eb45054dc5afc8fb5e4b4eeb5c6917c54890170",
+    "testdata/heldout/document_200x280.png": "7d635922950aff9b57c2512841ab2830a0dd590f91935714d93e22f7121c4dd1",
+    "testdata/heldout/poster_208x144.png": "224209d8a12533fb1dbdfb2e88dd3fd10742835a6a5c5c0974cfa9f2bc313545"
+  }
+}

@@ -1,0 +1,432 @@
+{
+ "dusk_160x120_s900003.b4": {
+  "backend": 4,
+  "n": 58465,
+  "H_next": 4.33936068980278,
+  "I_ctx_plugin": 0.22876855899155668,
+  "I_residual_b23_given_ctx": 0.15401607220062674,
+  "II_band2_band3": 4.329532723178258,
+  "pc02_instantaneous": {
+   "visited": 8,
+   "unvisited": 0,
+   "tv0_pairs": [],
+   "tv_under_0.02": []
+  },
+  "pc02_persistent_initial_class": 0,
+  "pc04": {
+   "checked": 58457,
+   "witnesses": 58457,
+   "violations": 0,
+   "verdict": "sufficiency-holds (no violating witness)"
+  },
+  "pc03_bottleneck_curve": [
+   [
+    8,
+    0.2288
+   ],
+   [
+    7,
+    0.2243
+   ],
+   [
+    6,
+    0.2105
+   ],
+   [
+    5,
+    0.1398
+   ],
+   [
+    4,
+    0.1312
+   ],
+   [
+    3,
+    0.0547
+   ],
+   [
+    2,
+    0.0526
+   ],
+   [
+    1,
+    0.0
+   ]
+  ],
+  "wire_bytes": 30192,
+  "wire_bits_per_sym": 4.13129222611819,
+  "raw_bits_per_sym": 8.0
+ },
+ "dusk_160x120_s900003.b6": {
+  "backend": 6,
+  "n": 58465,
+  "H_next": 4.33936068980278,
+  "I_ctx_plugin": 0.3131687733968169,
+  "I_residual_b23_given_ctx": 0.0696158577953665,
+  "II_band2_band3": 4.329532723178258,
+  "pc02_instantaneous": {
+   "visited": 18,
+   "unvisited": 2,
+   "tv0_pairs": [],
+   "tv_under_0.02": []
+  },
+  "pc02_persistent_initial_class": 2,
+  "pc04": {
+   "checked": 58447,
+   "witnesses": 58445,
+   "violations": 2,
+   "verdict": "VIOLATED"
+  },
+  "pc03_bottleneck_curve": [
+   [
+    18,
+    0.3132
+   ],
+   [
+    17,
+    0.3123
+   ],
+   [
+    16,
+    0.3089
+   ],
+   [
+    15,
+    0.3073
+   ],
+   [
+    14,
+    0.3008
+   ],
+   [
+    13,
+    0.2984
+   ],
+   [
+    12,
+    0.2946
+   ],
+   [
+    11,
+    0.282
+   ],
+   [
+    10,
+    0.2756
+   ],
+   [
+    9,
+    0.2542
+   ],
+   [
+    8,
+    0.2512
+   ],
+   [
+    7,
+    0.2512
+   ],
+   [
+    6,
+    0.2048
+   ],
+   [
+    5,
+    0.0742
+   ],
+   [
+    4,
+    0.0721
+   ],
+   [
+    3,
+    0.0535
+   ],
+   [
+    2,
+    0.0529
+   ],
+   [
+    1,
+    0.0
+   ]
+  ],
+  "wire_bytes": 29944,
+  "wire_bits_per_sym": 4.0973573933122385,
+  "raw_bits_per_sym": 8.0
+ },
+ "gradient_320x240.b4": {
+  "backend": 4,
+  "n": 231909,
+  "H_next": 3.341812771585441,
+  "I_ctx_plugin": 1.0336888222175498,
+  "I_residual_b23_given_ctx": 0.8194458194790168,
+  "II_band2_band3": 3.332205990241452,
+  "pc02_instantaneous": {
+   "visited": 8,
+   "unvisited": 0,
+   "tv0_pairs": [],
+   "tv_under_0.02": []
+  },
+  "pc02_persistent_initial_class": 0,
+  "pc04": {
+   "checked": 231901,
+   "witnesses": 231880,
+   "violations": 0,
+   "verdict": "sufficiency-holds (no violating witness)"
+  },
+  "pc03_bottleneck_curve": [
+   [
+    8,
+    1.0337
+   ],
+   [
+    7,
+    1.0179
+   ],
+   [
+    6,
+    0.7984
+   ],
+   [
+    5,
+    0.7745
+   ],
+   [
+    4,
+    0.1923
+   ],
+   [
+    3,
+    0.1793
+   ],
+   [
+    2,
+    0.151
+   ],
+   [
+    1,
+    0.0
+   ]
+  ],
+  "wire_bytes": 28388,
+  "wire_bits_per_sym": 0.9792806661233501,
+  "raw_bits_per_sym": 8.0
+ },
+ "gradient_320x240.b6": {
+  "backend": 6,
+  "n": 231909,
+  "H_next": 3.341812771585441,
+  "I_ctx_plugin": 1.5777310212311813,
+  "I_residual_b23_given_ctx": 0.27540362046538536,
+  "II_band2_band3": 3.332205990241452,
+  "pc02_instantaneous": {
+   "visited": 16,
+   "unvisited": 4,
+   "tv0_pairs": [],
+   "tv_under_0.02": [
+    [
+     13,
+     18,
+     0.0007
+    ]
+   ]
+  },
+  "pc02_persistent_initial_class": 4,
+  "pc04": {
+   "checked": 231893,
+   "witnesses": 229717,
+   "violations": 529,
+   "verdict": "VIOLATED"
+  },
+  "pc03_bottleneck_curve": [
+   [
+    16,
+    1.5777
+   ],
+   [
+    15,
+    1.5777
+   ],
+   [
+    14,
+    1.5772
+   ],
+   [
+    13,
+    1.5605
+   ],
+   [
+    12,
+    1.5403
+   ],
+   [
+    11,
+    1.5385
+   ],
+   [
+    10,
+    1.4235
+   ],
+   [
+    9,
+    1.3645
+   ],
+   [
+    8,
+    1.3591
+   ],
+   [
+    7,
+    1.3302
+   ],
+   [
+    6,
+    1.3291
+   ],
+   [
+    5,
+    1.3183
+   ],
+   [
+    4,
+    0.8069
+   ],
+   [
+    3,
+    0.78
+   ],
+   [
+    2,
+    0.151
+   ],
+   [
+    1,
+    0.0
+   ]
+  ],
+  "wire_bytes": 39952,
+  "wire_bits_per_sym": 1.3781957578187995,
+  "raw_bits_per_sym": 8.0
+ },
+ "solid_256x256.b4": {
+  "backend": 4,
+  "n": 196864,
+  "H_next": 1.5972539014745122,
+  "I_ctx_plugin": 1.5849637263505458,
+  "I_residual_b23_given_ctx": 3.78205722876019e-05,
+  "II_band2_band3": 1.5974134876739476,
+  "pc02_instantaneous": {
+   "visited": 4,
+   "unvisited": 4,
+   "tv0_pairs": [
+    [
+     0,
+     5
+    ]
+   ],
+   "tv_under_0.02": []
+  },
+  "pc02_persistent_initial_class": 4,
+  "pc04": {
+   "checked": 196860,
+   "witnesses": 196860,
+   "violations": 0,
+   "verdict": "sufficiency-holds (no violating witness)"
+  },
+  "pc03_bottleneck_curve": [
+   [
+    4,
+    1.585
+   ],
+   [
+    3,
+    1.585
+   ],
+   [
+    2,
+    0.9179
+   ],
+   [
+    1,
+    0.0
+   ]
+  ],
+  "wire_bytes": 544,
+  "wire_bits_per_sym": 0.022106631989596878,
+  "raw_bits_per_sym": 8.0
+ },
+ "solid_256x256.b6": {
+  "backend": 6,
+  "n": 196864,
+  "H_next": 1.5972539014745122,
+  "I_ctx_plugin": 1.5850015469228333,
+  "I_residual_b23_given_ctx": 0.0,
+  "II_band2_band3": 1.5974134876739476,
+  "pc02_instantaneous": {
+   "visited": 7,
+   "unvisited": 13,
+   "tv0_pairs": [
+    [
+     16,
+     17
+    ],
+    [
+     16,
+     19
+    ],
+    [
+     17,
+     19
+    ]
+   ],
+   "tv_under_0.02": [
+    [
+     8,
+     13,
+     0.00389
+    ]
+   ]
+  },
+  "pc02_persistent_initial_class": 13,
+  "pc04": {
+   "checked": 196857,
+   "witnesses": 196349,
+   "violations": 508,
+   "verdict": "VIOLATED"
+  },
+  "pc03_bottleneck_curve": [
+   [
+    7,
+    1.585
+   ],
+   [
+    6,
+    1.585
+   ],
+   [
+    5,
+    1.585
+   ],
+   [
+    4,
+    1.585
+   ],
+   [
+    3,
+    1.585
+   ],
+   [
+    2,
+    0.9179
+   ],
+   [
+    1,
+    0.0
+   ]
+  ],
+  "wire_bytes": 380,
+  "wire_bits_per_sym": 0.015442132639791937,
+  "raw_bits_per_sym": 8.0
+ }
+}

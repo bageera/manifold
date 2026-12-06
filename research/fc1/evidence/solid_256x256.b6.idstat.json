@@ -1,0 +1,73 @@
+{
+ "backend": 6,
+ "n": 196864,
+ "H_next": 1.5972539014745122,
+ "I_ctx_plugin": 1.5850015469228333,
+ "I_residual_b23_given_ctx": 0.0,
+ "II_band2_band3": 1.5974134876739476,
+ "pc02_instantaneous": {
+  "visited": 7,
+  "unvisited": 13,
+  "tv0_pairs": [
+   [
+    16,
+    17
+   ],
+   [
+    16,
+    19
+   ],
+   [
+    17,
+    19
+   ]
+  ],
+  "tv_under_0.02": [
+   [
+    8,
+    13,
+    0.00389
+   ]
+  ]
+ },
+ "pc02_persistent_initial_class": 13,
+ "pc04": {
+  "checked": 196857,
+  "witnesses": 196349,
+  "violations": 508,
+  "verdict": "VIOLATED"
+ },
+ "pc03_bottleneck_curve": [
+  [
+   7,
+   1.585
+  ],
+  [
+   6,
+   1.585
+  ],
+  [
+   5,
+   1.585
+  ],
+  [
+   4,
+   1.585
+  ],
+  [
+   3,
+   1.585
+  ],
+  [
+   2,
+   0.9179
+  ],
+  [
+   1,
+   0.0
+  ]
+ ],
+ "wire_bytes": 380,
+ "wire_bits_per_sym": 0.015442132639791937,
+ "raw_bits_per_sym": 8.0
+}

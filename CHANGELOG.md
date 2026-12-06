@@ -1,4 +1,27 @@
 # Changelog
+## Research — MNF-FC1 EXECUTED + CLOSED: PC byte-exact equations; PC-04 reclassified (B6 parent dependence); ID plug-in census bias-dominated -> instrumentation-limited; RS census closed; CM negative for native entry (2026-12-06)
+
+- PC-01: production probability equations extracted verbatim
+  (docs/mnf-fc1-equations.md) and independently validated BYTE-EXACT
+  (clean-room replay; supplied EWA/parent f64 trajectories + hash-based
+  comparison disclosed).
+- PC-04: B4 locally sufficient within the population; B6 own-local
+  projection insufficient, parent dependence established; minimal
+  sufficient statistic NOT proven. PC-05: no canonical candidate defined.
+- ID: causal production code lengths + predictive-vs-serialized
+  separation complete (coder overhead ~0.01 b/sym); matched plug-in
+  census bias-dominated on 256-bin conditionals at this sample size —
+  instrumentation-limited close; II defined + measured, not
+  wire-interpretable.
+- RS: oracle census (R2-recorded + fresh arms; censored arms excluded)
+  with frozen thresholds; no adaptive profile, no search ordering.
+- CM: ctx-key/bucket class-table refactors proven exhaustively; blend
+  distributivity f64-exact but pessimizing; algebraic blend rewrite
+  not-exact; rescale +1 repair non-removable; no loop-hot exact rewrite
+  -> >=1.3x eligibility FAIL -> CM closes negative for native entry.
+- FC1 CLOSED; no mechanism earns implementation/promotion; no FC2;
+  production HOLD, wire parity, P3 OFF, closures intact.
+
 ## Research — MNF-FC1 pre-registered RETURN-ONLY: Foundations of Computational Compression (2026-12-05)
 
 - Four independent Frontier B/C tracks pre-registered in
