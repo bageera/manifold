@@ -83,10 +83,20 @@ same binary's opt-in MNF8 profiles emit -39.3%/-43.0% wire vs the
 shipped-default MNF5 path at 6.5x-42x encode wall; format framing
 measured immaterial; the measured opportunity is a default-profile-
 selection question returned for separate authorization. MNF18-R2
-(profile economics and bounded search: model-loop attribution, bounded-
-search retention, Pareto frontier) is pre-registered
-([docs/mnf18-r2-protocol.md](docs/mnf18-r2-protocol.md)) awaiting
-separate execution authorization.
+executed and closed: no adaptive-profile policy clears its frozen gates
+(adaptive_justified = FALSE); the balanced profile's wire win is priced
+at a 6.5x-42x encode wall. MNF18-R3 (native model execution + MNF9
+search isolation) executed and closed 2026-12-05
+([docs/mnf18-r3-record.md](docs/mnf18-r3-record.md)): model-call
+cardinality is exactly one call per byte at ~1.0-1.1 us per call
+(~80% probability-vector construction/mix, ~19% entropy-model
+construction, ~2% glue); a buffer-reuse prototype measured 0.87x (a
+regression), and the MNF9 skip diagnostic measured 1.39x large-arm wall
+at zero wire cost on non-rule content — both frozen gates FAIL.
+**The MNF18-R0..R3 readiness chain is closed without a release
+candidate: v1.17.2 is retained and v1.18.0 deferred** (no automatic
+successor gauntlet; future investigations require a distinct mechanism,
+separate authorization and a pre-registered qualification protocol).
 
 Identifier map: **Manifold v1.17.2** = the library release; **MNF9** = the
 generative file format's magic; **MNF10** = the research program's milestone
