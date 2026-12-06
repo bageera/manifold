@@ -96,7 +96,13 @@ at zero wire cost on non-rule content — both frozen gates FAIL.
 **The MNF18-R0..R3 readiness chain is closed without a release
 candidate: v1.17.2 is retained and v1.18.0 deferred** (no automatic
 successor gauntlet; future investigations require a distinct mechanism,
-separate authorization and a pre-registered qualification protocol).
+separate authorization and a pre-registered qualification protocol). Separate Frontier-B/C
+foundational work is pre-registered RETURN-ONLY
+([docs/mnf-fc1-protocol.md](docs/mnf-fc1-protocol.md), MNF-FC1:
+probability-construction extraction and equivalence censuses, causal
+information-deficit measurement, representation-selection
+predictability, and machine-exact arithmetic reformulation) awaiting
+separate execution authorization.
 
 Identifier map: **Manifold v1.17.2** = the library release; **MNF9** = the
 generative file format's magic; **MNF10** = the research program's milestone

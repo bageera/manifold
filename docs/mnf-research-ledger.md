@@ -437,6 +437,45 @@ mathematical-family expansion, production promotion or release
 publication. Future investigations require a distinct mechanism, a
 separate authorization and a pre-registered qualification protocol.
 
+MNF-FC1 PRE-REGISTERED, RETURN-ONLY (2026-12-05; protocol
+docs/mnf-fc1-protocol.md): Foundations of Computational Compression —
+a Frontier B/C mathematical gauntlet of four independent tracks,
+pre-registered PC-00..05 / ID-00..06 / RS-00..06 / CM-00..06 with the
+distinctness audit as the entry license (P1/P2/P3, HP8-E/I/R, BZ16,
+C4-A, XM-0/1/2, LTCB-1..3, R0-R3 all preserved; HP8-E's lesson encoded
+as a gate: no equivalence claim without proof-carrying or constructively
+validated evidence). PC extracts the production probability equations
+verbatim (normalization/rounding/frequency repair/transitions/coding
+intervals) with byte-exact validation, then censuses state-space and
+quantization equivalence classes and exact sufficient statistics; a
+canonical construction gets definition-only status with full parity
+obligations. ID freezes matched causal estimators (kNN+plug-in, 95%
+bootstrap n=1000, effect floor 0.01 bits/symbol, fully charged models)
+and separates predictive information from serialized economics by
+construction; KT-o1 stays the control; no context-allocation mechanism
+(no LTCB reopen). RS is a predictability census against an
+independently measured portfolio oracle with frozen thresholds
+(regret <= +2.0% wire on >=70% of feature-eligible fixtures, >=90%
+retained savings, feature cost <= 1% of default wall) — feasibility
+only, no adaptive profile, no search-ordering change (P3/R2 preserved).
+CM extracts arithmetic circuits from the PC equations, runs
+equality-saturation/symbolic census + SMT bitvector equivalence
+(proof or bounded evidence BEFORE native qualification; approximate
+probability math never substitutes for exact equivalence) with the
+optimized native production code as the performance control and a
+frozen >=1.3x micro threshold plus R3-grade parity obligations; no
+dense-materialization proposals (HP8-R floor), vector caching excluded
+(BZ16/R3-V1). Conditional execution: each track has an entry-hypothesis
+gate; a failed gate closes the track without implementation. Frozen:
+populations (population.json rule incl. a NEW 12-image held-out set
+absent from all prior censuses), binary vintage, child-deadline budgets
+(rung 25 min / track 2.5 h / global 10 h from one persisted clock),
+exact-decoding gate (manifold verify on every wire), artifacts under
+research/fc1/ + SHA-256 MANIFEST, record docs/mnf-fc1-record.md after
+execution. NOT MNF18-R4, NOT XM-3, NOT a v1.18.0 reopening; no
+automatic implementation, promotion, wire change or publication.
+Production HOLD; wire parity; closures intact; P3 OFF.
+
   MNF18-R2 EXECUTED and CLOSED (2026-12-05; record docs/mnf18-r2-record.md;
   commit this tree): census stage times A 2,210.9 s (rung-budget overrun
   disclosed: in-flight capped arms), B 1.2 s, E 281.8 s, D 532.8 s,

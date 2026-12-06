@@ -1,4 +1,27 @@
 # Changelog
+## Research — MNF-FC1 pre-registered RETURN-ONLY: Foundations of Computational Compression (2026-12-05)
+
+- Four independent Frontier B/C tracks pre-registered in
+  docs/mnf-fc1-protocol.md: PC-00..05 (production probability-equation
+  extraction, state-space/quantization equivalence censuses, exact
+  sufficient statistics, definition-only canonical construction),
+  ID-00..06 (causal conditional information, predictive sufficiency,
+  statistically justified context equivalence, synergy, bottleneck
+  characterization, predictive-bits vs serialized-bytes separation),
+  RS-00..06 (representation-selection predictability census against a
+  portfolio oracle with abstention; no adaptive profile, no search
+  ordering), CM-00..06 (arithmetic-circuit extraction, equality
+  saturation, SMT-exact reformulations, native qualification with the
+  production code as control).
+- Distinctness audit = entry license (P1/P2/P3, HP8-E/I/R, BZ16,
+  C4-A, XM, LTCB, R0-R3 verified per track); conditional execution
+  with per-track entry gates; frozen populations (new 12-image held-out
+  set), child-deadline budgets (25 min/2.5 h/10 h), verify-gate,
+  research/fc1/ artifacts + SHA-256 MANIFEST.
+- RETURN-ONLY for separate execution authorization; not MNF18-R4/XM-3,
+  no v1.18.0 reopening; production HOLD, wire parity, P3 OFF, closures
+  intact.
+
 ## Research — MNF18-R3 accepted; MNF18-R0..R3 readiness chain CLOSED, v1.17.2 retained, v1.18.0 deferred (2026-12-05)
 
 - Track A FAIL and Track B FAIL stand; neither track earns production
