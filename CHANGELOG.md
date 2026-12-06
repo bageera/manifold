@@ -1,4 +1,23 @@
 # Changelog
+## Research — MNF18-R3 accepted; MNF18-R0..R3 readiness chain CLOSED, v1.17.2 retained, v1.18.0 deferred (2026-12-05)
+
+- Track A FAIL and Track B FAIL stand; neither track earns production
+  qualification. Measured baseline preserved verbatim in
+  docs/mnf-research-ledger.md (1 call/byte, ~1.0-1.1 us/call, ~80/19/2
+  attribution, B7 whole-loop-only; V1 = measured negative 0.87-0.88x;
+  V2 = deferred and untested; MNF9 = 2 picks/62, -26 B/pick, 1.39x
+  4096^2-balanced skip with 0 wire delta, <= 2.0x frozen threshold,
+  censored maximum arms, unresolved 2048^2 discrepancy).
+- Research instrumentation stays env-gated OFF by default and
+  research-only; no unapproved diagnostic production path in any
+  future published crate without an explicit release-surface audit.
+- v1.17.2 retained, v1.18.0 deferred; no release candidate from the
+  MNF18-R0..R3 chain; production HOLD, wire compatibility, P3 OFF,
+  XM-0/1/2 + LTCB closures and all measured negatives preserved; no
+  automatic MNF18-R4 / XM-3 / V2 / family expansion / promotion /
+  publication. Future investigations: distinct mechanism + separate
+  authorization + pre-registered qualification protocol.
+
 ## Research — MNF18-R3 EXECUTED + CLOSED: neither track qualifies; v1.17.2 recommended (2026-12-05)
 
 - Track A: model-call cardinality EXACT (1 call/byte); per-call ~1 us

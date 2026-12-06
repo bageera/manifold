@@ -410,6 +410,33 @@ implementation or v1.18.0 publication authorized under R2.
   isolated diffs in research/r3/r3_instrument.diff. Production HOLD;
   wire parity; closures intact; P3 OFF.
 
+ACCEPTANCE (2026-12-05 memo): MNF18-R3 closure accepted (GH 2f89d19 /
+74d62c8, GL bae0491 / f8011bd); Track A FAIL and Track B FAIL both
+stand — neither track earns production qualification. Baseline
+preserved verbatim: one model call per byte; ~1.0-1.1 us per call;
+probability-vector construction/mix ~80% of attributed B4/B6 model
+work, constriction entropy-model construction ~18-19%, misc
+key/state/share ~2%; B7 attributed at whole-loop level only. V1 buffer
+reuse preserved as a measured NEGATIVE (0.87-0.88x); V2 preserved as
+deferred and UNTESTED (not a measured negative). MNF9 evidence
+preserved: 2 picks / 62 measured invocations, 26 B incremental savings
+per pick, 1.39x measured 4096^2-balanced skip acceleration with zero
+wire difference, failure against the frozen 2.0x threshold, maximum-
+profile censored measurements and the unresolved 2048^2-balanced
+timing discrepancy. No MNF9 policy implementation; diagnostic patches
+stay env-gated OFF by default and research-only; no experimental
+mechanism or unapproved diagnostic production path enters a future
+published crate without an explicit release-surface audit.
+
+RELEASE DISPOSITION — MNF18-R0..R3 readiness chain CLOSED without a
+release candidate: v1.17.2 retained, v1.18.0 DEFERRED. Production
+HOLD, v1.17.2 wire compatibility, P3 OFF by default, XM-0/XM-1/XM-2
+closures, LTCB closure and every prior measured negative disposition
+preserved. No automatic MNF18-R4, XM-3, V2 implementation,
+mathematical-family expansion, production promotion or release
+publication. Future investigations require a distinct mechanism, a
+separate authorization and a pre-registered qualification protocol.
+
   MNF18-R2 EXECUTED and CLOSED (2026-12-05; record docs/mnf18-r2-record.md;
   commit this tree): census stage times A 2,210.9 s (rung-budget overrun
   disclosed: in-flight capped arms), B 1.2 s, E 281.8 s, D 532.8 s,
