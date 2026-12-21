@@ -827,7 +827,7 @@ committed harness and excluded from git).
 | docs/mnf-dp1-distinctness.md | 8276d37db7b3d51ac20199854a757c7ee991ad727987311141b2c9c16e36caa0 |
 | docs/mnf-dp1-population.md | ada3c079c9537d9c8f8fc5485978505742095f7159e91c983de2bd04419ea1ad |
 | docs/mnf-dp1-record.md | 3d3be647f26cf5860061a4d1a0aee202e3dfdf5ed8495fbc8a68963197179cb3 |
-| docs/mnf-research-ledger.md | e90b62d296719ef6764ba84aae8880309d80d356fed10f6d3050069a25b3dc8b |
-| CHANGELOG.md | c40fb29381188eb2c88ea8a30d15d60364eb16c4130e73d26393771fe5c006d6 |
+| docs/mnf-research-ledger.md | cd3c0d8115802071896bbb5f0b46d865c948cb096096db9c75f438f02400f434 |
+| CHANGELOG.md | 9385e28a20a73a78fe4133378d2b2cef75e1c6e7a437432d12d22241ba1c3fa0 |
 
-Generated 2026-12-21T00:54:26Z (utc)
+Generated 2026-12-21T00:59:04Z (utc)

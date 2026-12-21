@@ -1,4 +1,21 @@
 # Changelog
+## Research — MNF-DP1 ACCEPTED and CLOSED: sheaf compatibility emerges as the prioritized research direction (2026-12-20)
+
+- Operator acceptance recorded: DP1 completes the mathematical discovery
+  prioritization study; priorities revised S > E > A ≈ M > C > R with the
+  A/M 0.397/0.395 difference explicitly treated as non-decisive.
+- Acceptance caveats stand verbatim: the 1,000-byte qualification floor is
+  not demonstrated (S is exploratory-tier; natural-image applicability
+  unestablished); lane E's substituted comparator and two NEG-guard
+  defects constrain interpretation — a statistical firing surface is not
+  yet a serialized saving.
+- Ramanujan lane closes as a tested mechanism; broader arithmetic
+  mathematics stays at literature level. Recorded priorities are NOT
+  authorization for another experimental series (no DP2; production HOLD,
+  v1.17.2, wire parity, P3 OFF, v1.18.0 deferred).
+- Closure commit 59a3f38 push-verified on origin; GitLab mirror still
+  unverified (no second remote configured in the clone).
+
 ## Research — MNF-DP1 EXECUTED + CLOSED: six-lane mathematical discovery gauntlet (2026-12-20)
 
 - Battery executed research-only per the frozen pre-registration: 48-fixture

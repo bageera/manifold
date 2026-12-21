@@ -556,6 +556,33 @@ production HOLD; v1.17.2 wire compatibility; P3 OFF; every prior
 closure preserved; NOT an R4/XM-3/FC2; no experiments, no generators
 materialized and no production mechanisms until separately authorized.
 
+MNF-DP1 ACCEPTED and CLOSED (2026-12-20; executor commit 59a3f38,
+push-verified origin 59a3f3892efa): the operator accepts DP1 as a completed
+mathematical discovery prioritization study — the expanded research space
+now carries experimental evidence rather than theoretical appeal alone —
+with a recorded revised priority order: S sheaf/compatibility (priority 1,
+the strongest exploratory candidate at dev median +55.3% / qual witness
++62.9%), E effective operators (priority 2), A arithmetic determining
+relations and M matroid independence (positive/mixed; the 0.397/0.395
+difference is too small to treat as a decisive ranking), C cluster algebra
+(mixed), R Ramanujan (tested mechanism closed; broader arithmetic
+mathematics remains open at literature level). Acceptance caveats recorded
+verbatim: the aggregate 1,000-byte qualification floor has NOT been
+demonstrated (S's claims are exploratory-tier; natural-image applicability
+unestablished); lane E's substituted comparator and its two negative-control
+guard defects constrain interpretation — a statistical firing surface is
+not yet a serialized saving. Forward research questions recorded in
+priority order: sheaf compatibility (determining sets, constraint
+independence, correction minimization, natural-content partition
+discovery — the L(X) = L(P)+L(R)+L(S)+L(E) accounting frame); effective
+operators vs Manifold's ACTUAL production probability models; algebraic
+determining relations; matroid minimum-description bases with lag-predictor
+accounting; economical exchange descriptions; Ramanujan literature only.
+These are research priorities, NOT authorization for another experimental
+series: no DP2, no production work; production HOLD, v1.17.2, wire parity,
+P3 OFF, v1.18.0 deferred, every prior closure intact. GitLab mirror remains
+unverified (no second remote in the clone; exact remote URL pending).
+
 MNF-DP1 EXECUTED and CLOSED (2026-12-20; protocol docs/mnf-dp1-protocol.md,
 record docs/mnf-dp1-record.md): the six-lane mathematical discovery gauntlet
 ran research-only to completion — 48 frozen fixtures materialized and
