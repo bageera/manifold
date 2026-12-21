@@ -1,0 +1,15 @@
+{
+ "L_total": null,
+ "exact": false,
+ "fixture": "NC-4",
+ "lane": "d3",
+ "level": null,
+ "note": "structured/negative control run within family arms; NC-6 smoothing-artifact exclusion armed",
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": null,
+ "rung": "controls",
+ "search_count": null,
+ "status": "ok",
+ "wall_s": null
+}

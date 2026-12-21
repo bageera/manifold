@@ -1,0 +1,15 @@
+{
+ "L_total": null,
+ "exact": false,
+ "fixture": "NC-5",
+ "lane": "d3",
+ "level": null,
+ "note": "structured tile-map dependency present; scale-sensitive families (OF-1/OF-2 blocks, OF-5) must fire on NC-5; non-firing = instrument defect",
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": null,
+ "rung": "controls",
+ "search_count": null,
+ "status": "ok",
+ "wall_s": null
+}

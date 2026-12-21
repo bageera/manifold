@@ -1,0 +1,18 @@
+{
+ "L_total": null,
+ "distinct_states": 6,
+ "exact": false,
+ "fixture": "RF-00",
+ "lane": "d3",
+ "level": null,
+ "note": "probability/transition/interval kinds measured on the vec prefix in the vec-census arm",
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": null,
+ "rung": "stateeq",
+ "search_count": null,
+ "status": "ok",
+ "symbols": 196864,
+ "symbols_in_multioccurrence_states": 196862,
+ "wall_s": null
+}

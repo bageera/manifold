@@ -1,0 +1,152 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 105 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+
+
+m v11.1.5
+  Downloaded zmij v1.0.23
+  Downloaded quote v1.0.47
+  Downloaded either v1.19.0
+  Downloaded serde_derive v1.0.229
+  Downloaded clap v4.6.7
+  Downloaded walkdir v2.5.0
+  Downloaded proc-macro2 v1.0.107
+  Downloaded half v2.7.1
+  Downloaded unicode-ident v1.0.27
+  Downloaded crossbeam-utils v0.8.23
+  Downloaded crossbeam-deque v0.8.8
+  Downloaded crossbeam-epoch v0.9.21
+  Downloaded rayon-core v1.13.0
+  Downloaded serde_core v1.0.229
+  Downloaded serde v1.0.229
+  Downloaded memchr v2.8.3
+  Downloaded regex v1.13.1
+  Downloaded criterion v0.7.0
+  Downloaded aho-corasick v1.1.5
+  Downloaded itertools v0.13.0
+  Downloaded zerocopy-derive v0.8.63
+  Downloaded plotters v0.3.7
+  Downloaded serde_json v1.0.154
+  Downloaded clap_builder v4.6.7
+  Downloaded rayon v1.12.0
+  Downloaded syn v2.0.119
+  Downloaded syn v3.0.9
+  Downloaded zerocopy v0.8.63
+  Downloaded regex-syntax v0.8.11
+  Downloaded regex-automata v0.4.18
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.229
+   Compiling crossbeam-utils v0.8.23
+   Compiling zerocopy v0.8.63
+   Compiling crossbeam-epoch v0.9.21
+   Compiling zmij v1.0.23
+   Compiling crossbeam-deque v0.8.8
+   Compiling serde v1.0.229
+   Compiling zstd-sys v2.1.2+zstd.1.5.7
+   Compiling either v1.19.0
+   Compiling serde_json v1.0.154
+   Compiling rayon-core v1.13.0
+   Compiling itoa v1.0.18
+   Compiling plotters-backend v0.3.7
+   Compiling anstyle v1.0.14
+   Compiling ciborium-io v0.2.2
+   Compiling memchr v2.8.3
+   Compiling regex-syntax v0.8.11
+   Compiling clap_lex v1.1.1
+   Compiling clap_builder v4.6.7
+   Compiling plotters-svg v0.3.7
+   Compiling itertools v0.13.0
+   Compiling cast v0.3.0
+   Compiling same-file v1.0.6
+   Compiling plotters v0.3.7
+   Compiling walkdir v2.5.0
+   Compiling regex-automata v0.4.18
+   Compiling anes v0.1.6
+   Compiling oorandom v11.1.5
+   Compiling criterion-plot v0.6.0
+   Compiling syn v2.0.119
+   Compiling syn v3.0.9
+   Compiling clap v4.6.7
+   Compiling regex v1.13.1
+   Compiling serde_derive v1.0.229
+   Compiling zerocopy-derive v0.8.63
+   Compiling rayon v1.12.0
+   Compiling zstd-safe v7.3.0
+   Compiling tinytemplate v1.2.1
+   Compiling zstd v0.13.3
+   Compiling manifold-codec v1.17.2 (/Users/jbilla/projects/blacktech/manifold)
+   Compiling half v2.7.1
+   Compiling ciborium-ll v0.2.2
+   Compiling ciborium v0.2.2
+   Compiling criterion v0.7.0
+    Finished `release` profile [optimized] target(s) in 15.04s
+     Running unittests src/lib.rs (target/release/build/manifold-codec/a055bcff366a3525/out/manifold-a055bcff366a3525)
+     Running unittests src/main.rs (target/release/build/manifold-codec/27a5792272d7b51e/out/manifold-27a5792272d7b51e)
+     Running tests/conformance.rs (target/release/build/manifold-codec/0cf8e558d320fa86/out/conformance-0cf8e558d320fa86)
+     Running tests/differential.rs (target/release/build/manifold-codec/8a9da1c77a3dcdfa/out/differential-8a9da1c77a3dcdfa)
+     Running tests/hp8_coder_probe.rs (target/release/build/manifold-codec/fccda3b9de37dc3a/out/hp8_coder_probe-fccda3b9de37dc3a)
+     Running tests/hp8_wire_probe.rs (target/release/build/manifold-codec/6b869309cf9bd7b7/out/hp8_wire_probe-6b869309cf9bd7b7)
+     Running tests/ltcb_0_probe.rs (target/release/build/manifold-codec/bca41d65a1e776cf/out/ltcb_0_probe-bca41d65a1e776cf)
+     Running tests/ltcb_1_probe.rs (target/release/build/manifold-codec/eaa9e9c4e87ea5ea/out/ltcb_1_probe-eaa9e9c4e87ea5ea)
+     Running tests/ltcb_2_census.rs (target/release/build/manifold-codec/54344072296f7c39/out/ltcb_2_census-54344072296f7c39)
+     Running tests/ltcb_3_selective.rs (target/release/build/manifold-codec/403da4828e853c54/out/ltcb_3_selective-403da4828e853c54)
+     Running tests/mnf6_conformance.rs (target/release/build/manifold-codec/0c41af4e3bdd612c/out/mnf6_conformance-0c41af4e3bdd612c)
+     Running tests/mnf8_conformance.rs (target/release/build/manifold-codec/325a53d778db534b/out/mnf8_conformance-325a53d778db534b)

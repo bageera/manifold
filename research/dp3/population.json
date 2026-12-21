@@ -1,0 +1,516 @@
+{
+ "program": "MNF-DP3",
+ "frozen": "2026-12-21",
+ "amended": "fd7759b (R1-R5)",
+ "rule": "sha256 of materialized planes",
+ "gf256_poly": "0x11B",
+ "dump_drive_list": [
+  "/Users/jbilla/projects/blacktech/manifold/testdata/solid_256x256.png",
+  "/Users/jbilla/projects/blacktech/manifold/testdata/gradient_320x240.png",
+  "/Users/jbilla/projects/blacktech/manifold/testdata/repeat_256x256.png",
+  "/Users/jbilla/projects/blacktech/manifold/testdata/screenshot_640x400.png",
+  "/Users/jbilla/projects/blacktech/manifold/testdata/noise_256x256.png",
+  "/Users/jbilla/projects/blacktech/manifold/testdata/heldout/blob_224x160.png",
+  "/Users/jbilla/projects/blacktech/manifold/testdata/heldout/blocks_192x128.png",
+  "/Users/jbilla/projects/blacktech/manifold/testdata/heldout/document_200x280.png",
+  "/Users/jbilla/projects/blacktech/manifold/testdata/heldout/plaid_192.png",
+  "/Users/jbilla/projects/blacktech/manifold/testdata/heldout/poster_208x144.png",
+  "/Users/jbilla/projects/blacktech/manifold/testdata/photos/autumn_192x144_s900001.png",
+  "/Users/jbilla/projects/blacktech/manifold/testdata/photos/dusk_160x120_s900003.png",
+  "/Users/jbilla/projects/blacktech/manifold/testdata/photos/forest_224x160_s900002.png",
+  "/Users/jbilla/projects/blacktech/manifold/testdata/photos/ocean_192x144_s900007.png",
+  "/Users/jbilla/projects/blacktech/manifold/testdata/photos/sand_160x120_s900000.png",
+  "/Users/jbilla/projects/blacktech/manifold/testdata/photos/slate_192x144_s900004.png",
+  "/Users/jbilla/projects/blacktech/manifold/testdata/photos/slate_224x160_s900008.png",
+  "/Users/jbilla/projects/blacktech/manifold/testdata/photos/stone_160x120_s900006.png",
+  "/Users/jbilla/projects/blacktech/manifold/testdata/photos/terrain_160x120_s900009.png",
+  "/Users/jbilla/projects/blacktech/manifold/testdata/photos/terrain_224x160_s900005.png",
+  "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/AS-1.png",
+  "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/AS-2.png",
+  "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/AS-3.png",
+  "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/AS-4.png",
+  "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/AS-5.png",
+  "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/AS-6.png",
+  "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NC-1.png",
+  "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NC-2.png",
+  "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NC-3.png",
+  "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NC-4.png",
+  "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NC-5.png",
+  "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NC-6.png",
+  "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NQP-1.png",
+  "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NQP-2.png",
+  "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NQP-3.png",
+  "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NQP-4.png",
+  "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NQP-5.png",
+  "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NQP-6.png"
+ ],
+ "R1_audit_natural_qualification": "natural-image qualification UNAVAILABLE (DP2-R1 audit inherited and re-verified: corpus.lock + screening.lock + fc1/dp1/dp2 populations cover every repository natural image; .jpg twins are lossy derivatives)",
+ "nq_unused_crosscheck_all_clear": true,
+ "nq_cross": {
+  "NQP-1": false,
+  "NQP-2": false,
+  "NQP-3": false,
+  "NQP-4": false,
+  "NQP-5": false,
+  "NQP-6": false
+ },
+ "clock_started_utc": "2026-12-21T21:26:03Z",
+ "fixtures": [
+  {
+   "id": "RF-00",
+   "w": 256,
+   "h": 256,
+   "channels": 3,
+   "bytes": 196608,
+   "sha256": "886a9c7aa8ffb7757be5861294d2ffd868252f5b6eccaf0bf5bdb8e32bf7fbca",
+   "png": "/Users/jbilla/projects/blacktech/manifold/testdata/solid_256x256.png",
+   "notes": [
+    "committed RF reference; dev"
+   ]
+  },
+  {
+   "id": "RF-01",
+   "w": 320,
+   "h": 240,
+   "channels": 3,
+   "bytes": 230400,
+   "sha256": "080d0ddb24fe1713c4516815703f2a8067c88f25a1d55b625df0cee5fc8ffde6",
+   "png": "/Users/jbilla/projects/blacktech/manifold/testdata/gradient_320x240.png",
+   "notes": [
+    "committed RF reference; dev"
+   ]
+  },
+  {
+   "id": "RF-02",
+   "w": 256,
+   "h": 256,
+   "channels": 3,
+   "bytes": 196608,
+   "sha256": "490393f8a428deb2f6d7c69fa4758c4891d336fa4fe475245358d802a7532fce",
+   "png": "/Users/jbilla/projects/blacktech/manifold/testdata/repeat_256x256.png",
+   "notes": [
+    "committed RF reference; dev"
+   ]
+  },
+  {
+   "id": "RF-03",
+   "w": 640,
+   "h": 400,
+   "channels": 3,
+   "bytes": 768000,
+   "sha256": "784aa63fefe285bc2d83a59c55e106dc8dab2fbf8c84a87597478ba7d7ea8d31",
+   "png": "/Users/jbilla/projects/blacktech/manifold/testdata/screenshot_640x400.png",
+   "notes": [
+    "committed RF reference; dev"
+   ]
+  },
+  {
+   "id": "RF-04",
+   "w": 256,
+   "h": 256,
+   "channels": 3,
+   "bytes": 196608,
+   "sha256": "03acbfb20a5b6fe5c47fa2cbe6b447861ea6059b0e29e2cde8bcf11e7ebd9f69",
+   "png": "/Users/jbilla/projects/blacktech/manifold/testdata/noise_256x256.png",
+   "notes": [
+    "committed RF reference; dev"
+   ]
+  },
+  {
+   "id": "RF-05",
+   "w": 224,
+   "h": 160,
+   "channels": 3,
+   "bytes": 107520,
+   "sha256": "a8fe9af009e9d65b994b56942a86ec4de918db45aa0e7664d186c34ccb01aad6",
+   "png": "/Users/jbilla/projects/blacktech/manifold/testdata/heldout/blob_224x160.png",
+   "notes": [
+    "committed RF reference; dev"
+   ]
+  },
+  {
+   "id": "RF-06",
+   "w": 192,
+   "h": 128,
+   "channels": 3,
+   "bytes": 73728,
+   "sha256": "c1db9e119ef46b3c700518f276ca1027cb96e0ad03f3bc376ad7cfdeb1aa9121",
+   "png": "/Users/jbilla/projects/blacktech/manifold/testdata/heldout/blocks_192x128.png",
+   "notes": [
+    "committed RF reference; dev"
+   ]
+  },
+  {
+   "id": "RF-07",
+   "w": 200,
+   "h": 280,
+   "channels": 3,
+   "bytes": 168000,
+   "sha256": "f263ba86c2c263816a386a9418270c5c70b261c1c2c09d6a816604c989177f7e",
+   "png": "/Users/jbilla/projects/blacktech/manifold/testdata/heldout/document_200x280.png",
+   "notes": [
+    "committed RF reference; dev"
+   ]
+  },
+  {
+   "id": "RF-08",
+   "w": 192,
+   "h": 192,
+   "channels": 3,
+   "bytes": 110592,
+   "sha256": "3e5a64a7a88fab606037c3774db78833360ce9e308d6779467c9706e4c8e1396",
+   "png": "/Users/jbilla/projects/blacktech/manifold/testdata/heldout/plaid_192.png",
+   "notes": [
+    "committed RF reference; dev"
+   ]
+  },
+  {
+   "id": "RF-09",
+   "w": 208,
+   "h": 144,
+   "channels": 3,
+   "bytes": 89856,
+   "sha256": "a8266dac545914b5e4e518fb1a747e1747e9e0afa36ae190fe44cd0fa0bf2176",
+   "png": "/Users/jbilla/projects/blacktech/manifold/testdata/heldout/poster_208x144.png",
+   "notes": [
+    "committed RF reference; dev"
+   ]
+  },
+  {
+   "id": "RF-10",
+   "w": 192,
+   "h": 144,
+   "channels": 3,
+   "bytes": 82944,
+   "sha256": "44612583509335dafcf043132d4d06b5852348c35f101c1748c04325699b52f1",
+   "png": "/Users/jbilla/projects/blacktech/manifold/testdata/photos/autumn_192x144_s900001.png",
+   "notes": [
+    "committed RF reference; dev"
+   ]
+  },
+  {
+   "id": "RF-11",
+   "w": 160,
+   "h": 120,
+   "channels": 3,
+   "bytes": 57600,
+   "sha256": "0d2082596eb8eff226baacfca3d1000c5b8fd6ed9feaae3f726c6fba95ed9dfd",
+   "png": "/Users/jbilla/projects/blacktech/manifold/testdata/photos/dusk_160x120_s900003.png",
+   "notes": [
+    "committed RF reference; dev"
+   ]
+  },
+  {
+   "id": "RF-12",
+   "w": 224,
+   "h": 160,
+   "channels": 3,
+   "bytes": 107520,
+   "sha256": "812ca987887b6fd9088e78d8edf0c4bf84ef4ef1a491c37efe7e1310a2b85331",
+   "png": "/Users/jbilla/projects/blacktech/manifold/testdata/photos/forest_224x160_s900002.png",
+   "notes": [
+    "committed RF reference; dev"
+   ]
+  },
+  {
+   "id": "RF-13",
+   "w": 192,
+   "h": 144,
+   "channels": 3,
+   "bytes": 82944,
+   "sha256": "ad485faeb4454aa1b65259fb911ca133f4b657ba055989f805a9e081a126ff8f",
+   "png": "/Users/jbilla/projects/blacktech/manifold/testdata/photos/ocean_192x144_s900007.png",
+   "notes": [
+    "committed RF reference; dev"
+   ]
+  },
+  {
+   "id": "RF-14",
+   "w": 160,
+   "h": 120,
+   "channels": 3,
+   "bytes": 57600,
+   "sha256": "40dabb50395a746d4f26b2ce78a4a307e9025ac07e7d6ee4718a85964f8856a8",
+   "png": "/Users/jbilla/projects/blacktech/manifold/testdata/photos/sand_160x120_s900000.png",
+   "notes": [
+    "committed RF reference; dev"
+   ]
+  },
+  {
+   "id": "RF-15",
+   "w": 192,
+   "h": 144,
+   "channels": 3,
+   "bytes": 82944,
+   "sha256": "a206ca51584f338b5b453703553872a712209e7a07cdc85bde7f62c0a662dffd",
+   "png": "/Users/jbilla/projects/blacktech/manifold/testdata/photos/slate_192x144_s900004.png",
+   "notes": [
+    "committed RF reference; dev"
+   ]
+  },
+  {
+   "id": "RF-16",
+   "w": 224,
+   "h": 160,
+   "channels": 3,
+   "bytes": 107520,
+   "sha256": "c59c1a40dd2103b593a24d95421edd7df6d469023477162b0484c7c8a5c1a184",
+   "png": "/Users/jbilla/projects/blacktech/manifold/testdata/photos/slate_224x160_s900008.png",
+   "notes": [
+    "committed RF reference; dev"
+   ]
+  },
+  {
+   "id": "RF-17",
+   "w": 160,
+   "h": 120,
+   "channels": 3,
+   "bytes": 57600,
+   "sha256": "f601a88f6dcba169ea76efbac1897b28286e5a390fce2df8a32eccf879dcc498",
+   "png": "/Users/jbilla/projects/blacktech/manifold/testdata/photos/stone_160x120_s900006.png",
+   "notes": [
+    "committed RF reference; dev"
+   ]
+  },
+  {
+   "id": "RF-18",
+   "w": 160,
+   "h": 120,
+   "channels": 3,
+   "bytes": 57600,
+   "sha256": "5a56b2b7fd89654e7bcc31a31043df8264127c741d4b1964cf944210976a1bbd",
+   "png": "/Users/jbilla/projects/blacktech/manifold/testdata/photos/terrain_160x120_s900009.png",
+   "notes": [
+    "committed RF reference; dev"
+   ]
+  },
+  {
+   "id": "RF-19",
+   "w": 224,
+   "h": 160,
+   "channels": 3,
+   "bytes": 107520,
+   "sha256": "b02cd3ea393765ce3cfb284dc5816747d69f65e9a36c7b23062965f8ede29f96",
+   "png": "/Users/jbilla/projects/blacktech/manifold/testdata/photos/terrain_224x160_s900005.png",
+   "notes": [
+    "committed RF reference; dev"
+   ]
+  },
+  {
+   "id": "AS-1",
+   "w": 48,
+   "h": 48,
+   "channels": 1,
+   "bytes": 2304,
+   "sha256": "f0554ad938a87b3463ee855bf3d8ae5bcf5391462cfe7693e0938dcbc9273763",
+   "png": "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/AS-1.png",
+   "notes": [
+    "DP2 AS system twin; dev"
+   ]
+  },
+  {
+   "id": "AS-2",
+   "w": 48,
+   "h": 48,
+   "channels": 1,
+   "bytes": 2304,
+   "sha256": "f0554ad938a87b3463ee855bf3d8ae5bcf5391462cfe7693e0938dcbc9273763",
+   "png": "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/AS-2.png",
+   "notes": [
+    "DP2 AS system twin; dev"
+   ]
+  },
+  {
+   "id": "AS-3",
+   "w": 48,
+   "h": 48,
+   "channels": 1,
+   "bytes": 2304,
+   "sha256": "22fac7485779df5727fbf9d95363663f5e84c5cf6ac6c8848f4faae9c0bb44e6",
+   "png": "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/AS-3.png",
+   "notes": [
+    "DP2 AS system twin; dev"
+   ]
+  },
+  {
+   "id": "AS-4",
+   "w": 48,
+   "h": 48,
+   "channels": 1,
+   "bytes": 2304,
+   "sha256": "ad4fa6c741b782370af67163c4b0f10ed2c0eb87304f9e7a5bd34bba9d538a06",
+   "png": "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/AS-4.png",
+   "notes": [
+    "DP2 AS system twin; dev"
+   ]
+  },
+  {
+   "id": "AS-5",
+   "w": 48,
+   "h": 48,
+   "channels": 1,
+   "bytes": 2304,
+   "sha256": "8448c41b3aa3a900946beca9d4ec058a9f91a855514e1493ede2a2206b098f46",
+   "png": "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/AS-5.png",
+   "notes": [
+    "DP2 AS system twin; dev"
+   ]
+  },
+  {
+   "id": "AS-6",
+   "w": 48,
+   "h": 48,
+   "channels": 1,
+   "bytes": 2304,
+   "sha256": "29a74ce90361220afd14295d35bcf6715c882e4a0db7dd6dbc0baaf08352205f",
+   "png": "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/AS-6.png",
+   "notes": [
+    "DP2 AS system twin; dev"
+   ]
+  },
+  {
+   "id": "NC-1",
+   "w": 128,
+   "h": 128,
+   "channels": 1,
+   "bytes": 16384,
+   "sha256": "db03474b1b90657f9fe742b4eed775e8b9000196bf262d1bd8521f8f7f3edd3f",
+   "png": "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NC-1.png",
+   "notes": [
+    "marginal-preserving keystream shuffle; dev"
+   ]
+  },
+  {
+   "id": "NC-2",
+   "w": 128,
+   "h": 128,
+   "channels": 1,
+   "bytes": 16384,
+   "sha256": "8530f2ae0eb4f37b2fa6ba7f90a8d538a6ebe5517ded340ebde14747a032b7a7",
+   "png": "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NC-2.png",
+   "notes": [
+    "marginal-preserving keystream shuffle; dev"
+   ]
+  },
+  {
+   "id": "NC-3",
+   "w": 128,
+   "h": 128,
+   "channels": 1,
+   "bytes": 16384,
+   "sha256": "bbca43968e94d8f4715598e53da27887d6d710bf44a8c8cfabe4e83af3b1d821",
+   "png": "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NC-3.png",
+   "notes": [
+    "marginal-preserving keystream shuffle; dev"
+   ]
+  },
+  {
+   "id": "NC-4",
+   "w": 128,
+   "h": 128,
+   "channels": 1,
+   "bytes": 16384,
+   "sha256": "87bf23a0923d1a590de28f6c178e68d445947972c4436d44f78ca3026d02eadd",
+   "png": "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NC-4.png",
+   "notes": [
+    "keystream noise; dev"
+   ]
+  },
+  {
+   "id": "NC-5",
+   "w": 128,
+   "h": 128,
+   "channels": 1,
+   "bytes": 16384,
+   "sha256": "6f90415ea964d8c06eb46c36c9859a7cc7ef58df42478ae0f1ba8fb450895105",
+   "png": "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NC-5.png",
+   "notes": [
+    "structured tile-map DEPENDENCY (R5 acceptance; must be detected); dev"
+   ]
+  },
+  {
+   "id": "NC-6",
+   "w": 128,
+   "h": 128,
+   "channels": 1,
+   "bytes": 1081344,
+   "sha256": "58cdfddc94f4e1e728423476756514be49868538ddd9bc7c33c15467e2dd2be1",
+   "png": "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NC-6.png",
+   "notes": [
+    "constant (R5 smoothing-asymmetry exclusion); dev"
+   ]
+  },
+  {
+   "id": "NQP-1",
+   "w": 224,
+   "h": 96,
+   "channels": 1,
+   "bytes": 21504,
+   "sha256": "26645970f48cb829513e8d1c1a99266b2843b30c28cdf4c574f9250cbe0448cd",
+   "png": "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NQP-1.png",
+   "notes": [
+    "DP2 class template under a DP3-distinct seed (seed2('D3Q'+sym) -> 'DP2-D3Q<sym>'); QUAL synthetic tier"
+   ]
+  },
+  {
+   "id": "NQP-2",
+   "w": 224,
+   "h": 128,
+   "channels": 1,
+   "bytes": 28672,
+   "sha256": "f61ca0ae673592e0503403f0d5455fd5fb9c5fa3ec642a9576e78ae4b2f202b1",
+   "png": "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NQP-2.png",
+   "notes": [
+    "DP2 class template under a DP3-distinct seed (seed2('D3Q'+sym) -> 'DP2-D3Q<sym>'); QUAL synthetic tier"
+   ]
+  },
+  {
+   "id": "NQP-3",
+   "w": 224,
+   "h": 128,
+   "channels": 1,
+   "bytes": 28672,
+   "sha256": "3e219825e497f5da4ad7ae538aa986c95ccc7fd0c3cae1d638b9bbf69f9c7501",
+   "png": "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NQP-3.png",
+   "notes": [
+    "DP2 class template under a DP3-distinct seed (seed2('D3Q'+sym) -> 'DP2-D3Q<sym>'); QUAL synthetic tier"
+   ]
+  },
+  {
+   "id": "NQP-4",
+   "w": 224,
+   "h": 128,
+   "channels": 1,
+   "bytes": 28672,
+   "sha256": "7e4ab8962a237871c7e03efd5c46b7b4510eca7a138460d8d24f779665201458",
+   "png": "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NQP-4.png",
+   "notes": [
+    "DP2 class template under a DP3-distinct seed (seed2('D3Q'+sym) -> 'DP2-D3Q<sym>'); QUAL synthetic tier"
+   ]
+  },
+  {
+   "id": "NQP-5",
+   "w": 224,
+   "h": 128,
+   "channels": 1,
+   "bytes": 86016,
+   "sha256": "423d7913b8b5487330adc6bef746fcb3e5efc1083eb0c9912530bd554b212ca6",
+   "png": "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NQP-5.png",
+   "notes": [
+    "DP2 class template under a DP3-distinct seed (seed2('D3Q'+sym) -> 'DP2-D3Q<sym>'); QUAL synthetic tier"
+   ]
+  },
+  {
+   "id": "NQP-6",
+   "w": 224,
+   "h": 128,
+   "channels": 1,
+   "bytes": 28672,
+   "sha256": "ca7fe6a9474677569c8138e4055924c3c86769c4b6e7cc1c4e517cfb06a388ce",
+   "png": "/Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NQP-6.png",
+   "notes": [
+    "DP2 class template under a DP3-distinct seed (seed2('D3Q'+sym) -> 'DP2-D3Q<sym>'); QUAL synthetic tier"
+   ]
+  }
+ ]
+}

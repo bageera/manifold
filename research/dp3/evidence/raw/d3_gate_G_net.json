@@ -1,0 +1,77 @@
+{
+ "L_total": null,
+ "exact": false,
+ "fixture": "G_net",
+ "gate": {
+  "OF1": {
+   "alpha": 0.0,
+   "charge_bytes": 89,
+   "gross_bits": 0.0,
+   "gross_median_bpsym": 0.0,
+   "net_bits": -712.0,
+   "net_bpsym": -0.0007,
+   "pass": false,
+   "pool_bytes": -89.0,
+   "symbols": 1012537,
+   "table_classes": 4
+  },
+  "OF2": {
+   "alpha": 0.0,
+   "charge_bytes": 9403,
+   "gross_bits": 0.0,
+   "gross_median_bpsym": 0.0,
+   "net_bits": -75224.0,
+   "net_bpsym": -0.07429,
+   "pass": false,
+   "pool_bytes": -9403.0,
+   "symbols": 1012537,
+   "table_classes": 256
+  },
+  "OF3": {
+   "alpha": 0.0,
+   "charge_bytes": 430,
+   "gross_bits": 0.0,
+   "gross_median_bpsym": 0.0,
+   "net_bits": -3440.0,
+   "net_bpsym": -0.0034,
+   "pass": false,
+   "pool_bytes": -430.0,
+   "symbols": 1012537,
+   "table_classes": 16
+  },
+  "OF4": {
+   "alpha": 0.0,
+   "charge_bytes": 299,
+   "gross_bits": 0.0,
+   "gross_median_bpsym": 0.0,
+   "net_bits": -2392.0,
+   "net_bpsym": -0.00236,
+   "pass": false,
+   "pool_bytes": -299.0,
+   "symbols": 1012537,
+   "table_classes": 8
+  },
+  "OF5": {
+   "alpha": 0.0,
+   "charge_bytes": 9422,
+   "gross_bits": 0.0,
+   "gross_median_bpsym": 0.0,
+   "net_bits": -75376.0,
+   "net_bpsym": -0.07444,
+   "pass": false,
+   "pool_bytes": -9422.0,
+   "symbols": 1012537,
+   "table_classes": 256
+  }
+ },
+ "lane": "d3",
+ "level": null,
+ "note": "R4: all-symbol sums (losses included); table + selection charged; single global net rate",
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": null,
+ "rung": "gate",
+ "search_count": null,
+ "status": "ok",
+ "wall_s": null
+}

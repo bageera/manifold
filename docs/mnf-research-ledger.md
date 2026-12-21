@@ -549,6 +549,49 @@ point. No DP3, no native implementation, no wire change, no release
 change; production HOLD, v1.17.2, wire parity, P3 OFF, all prior closures
 intact.
 
+MNF-DP3 EXECUTED and CLOSED (2026-12-21; protocol docs/mnf-dp3-protocol.md,
+record docs/mnf-dp3-record.md): the effective-operator program ran to
+closure under the operator's conditional authorization (R1-R5 incorporated
+before materialization, commit fd7759b). The decisive instrument move was
+DP3-01's replacement of DP1-E's order-1 comparator substitution with the
+EXACT production probability trajectories from the committed env-gated
+mnf_hp1_census_dump walk (trace CSV gz per symbol: pos,y,cls,lane,...,py
+(2^24 fixed-point),rk,ent,pmax,l1..l32,u1..u32,dg,pa,pb,vi,vu; per-image
+full 256-entry vector files on the capped 40,000-row prefix; production
+coding ledger a0_ideal_bits reconciled per fixture — 35/38 within 2%,
+3 tokens-coded fixtures censored per R1 with walk_complete/recon flags
+honored; HP1's mode-column limitation carried). Control discipline
+repaired (independent shuffles, the structured positive control NC-5,
+the constant NC-6 with the smoothing-asymmetry exclusion). THE SIGN
+REPAIR: the first complete battery's +0.08-0.16 b/sym family "gains" were
+inverted economics — the code summed log2(p_prod) - log2(q_op) (the
+operator's SPENDING INCREASE) where R4's quantity is the SAVING log2(q) -
+log2(p); the negative-control physics told the truth (a +7,953-bit "gain"
+where production spent 229.26 bits is the DP1-E smoothing-asymmetry LOSING
+shape, an impossible saving and an exact loss). With the sign repaired,
+the causal alpha-selection (losses counted, grid frozen) picked alpha =
+0.0 for EVERY family — the operators selected themselves off; at alpha
+>= 0.1 the mixtures measurably DEGRADE the production posterior by
+0.08-0.16 b/sym (evidence rows recorded). FINAL GATE: every family FAILS
+the R4 floors (net -2.4 kB..-75 kB against the 0.01 b/sym floor and the
+1,000 B pool) — G_net <= 0 on 1,012,537 symbols across 32 eligible
+fixtures; qualification transfer NONE (dev-frozen disabled operators on
+the previously-unused NQP tier; natural-image qualification UNAVAILABLE
+per R5). Verdict: the DP1-E exploratory firing surfaces do NOT survive
+the production comparator — they were an artifact of the substituted
+comparator; the production model already conditions on the information
+the frozen operator families carry, and mixing them strictly degrades
+its calibration. DP3 closes at the discovery gate per the decision tree:
+NO ENCODER BUILT, no DP4, no native implementation, no wire change, no
+release authorization; production HOLD, v1.17.2, wire parity, P3 OFF,
+all prior closures intact. The effective-operator direction moves to
+closed; no live production-adjacent frontier remains from this line.
+
+MNF-DP3 PRE-REGISTERED, RETURN-ONLY (2026-12-21; protocol
+docs/mnf-dp3-protocol.md): effective operators vs production trajectories;
+five frozen families OF-1..OF-5; R1-R5 review amendments incorporated
+before materialization; probes returned unexecuted for review.
+
 MNF-DP2 PRE-REGISTERED, RETURN-ONLY (2026-12-21; protocol
 docs/mnf-dp2-protocol.md): Sheaf Compatibility and Matroid Independence —
 DP2-01 GF(256) constraint-rank census, DP2-02 certified determining sets,

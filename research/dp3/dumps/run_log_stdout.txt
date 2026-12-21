@@ -1,0 +1,101 @@
+
+running 1 test
+hp1 /Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/AS-1.png: be6 stream 6921 rows 6921 a0 291 bits recon true 311 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/AS-2.png: be6 stream 6921 rows 6921 a0 291 bits recon true 317 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/AS-3.png: be1 stream 6921 rows 6921 a0 21250 bits recon true 792 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/AS-4.png: be1 stream 6921 rows 6921 a0 51337 bits recon true 743 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/AS-5.png: be1 stream 6936 rows 6936 a0 39999 bits recon true 707 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/AS-6.png: be1 stream 6921 rows 6921 a0 11021 bits recon true 138 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NC-1.png: be6 stream 49216 rows 49216 a0 155 bits recon true 1349 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NC-2.png: be1 stream 49216 rows 49216 a0 138402 bits recon true 5901 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NC-3.png: be1 stream 49216 rows 49216 a0 124331 bits recon true 5622 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NC-4.png: be1 stream 49216 rows 49216 a0 138364 bits recon true 5670 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NC-5.png: be1 stream 49216 rows 49216 a0 8387 bits recon true 2185 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NC-6.png: be1 stream 49216 rows 49216 a0 229 bits recon true 883 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NQP-1.png: token-picked wire — no lane geometry, skipped
+hp1 /Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NQP-2.png: token-picked wire — no lane geometry, skipped
+hp1 /Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NQP-3.png: be6 stream 86128 rows 86128 a0 607 bits recon true 2577 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NQP-4.png: be7 stream 86128 rows 86128 a0 88073 bits recon true 9522 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NQP-5.png: be1 stream 86128 rows 86128 a0 30575 bits recon true 2606 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/research/dp3/fixtures/NQP-6.png: be7 stream 86636 rows 86636 a0 35081 bits recon true 7019 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/testdata/solid_256x256.png: be1 stream 196864 rows 196864 a0 352 bits recon true 2802 ms
+test mix_coder::mnf_hp1_census::hp1_census_dump has been running for over 60 seconds
+hp1 /Users/jbilla/projects/blacktech/manifold/testdata/gradient_320x240.png: be1 stream 230700 rows 230700 a0 51940 bits recon true 6606 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/testdata/repeat_256x256.png: be1 stream 196864 rows 196864 a0 206254 bits recon true 1764 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/testdata/screenshot_640x400.png: be7 stream 769000 rows 769000 a0 3419 bits recon true 24560 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/testdata/noise_256x256.png: be1 stream 196864 rows 196864 a0 1600729 bits recon true 29021 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/testdata/heldout/blob_224x160.png: be1 stream 107660 rows 107660 a0 120932 bits recon true 9652 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/testdata/heldout/blocks_192x128.png: token-picked wire — no lane geometry, skipped
+hp1 /Users/jbilla/projects/blacktech/manifold/testdata/heldout/document_200x280.png: be7 stream 168234 rows 168234 a0 3521 bits recon true 9819 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/testdata/heldout/plaid_192.png: be7 stream 110736 rows 110736 a0 163196 bits recon true 13819 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/testdata/heldout/poster_208x144.png: be1 stream 89973 rows 89973 a0 144865 bits recon true 2618 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/testdata/photos/autumn_192x144_s900001.png: be7 stream 83052 rows 83052 a0 147409 bits recon true 11751 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/testdata/photos/dusk_160x120_s900003.png: be7 stream 57680 rows 57680 a0 151469 bits recon true 8188 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/testdata/photos/forest_224x160_s900002.png: be7 stream 107660 rows 107660 a0 325207 bits recon true 15171 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/testdata/photos/ocean_192x144_s900007.png: be7 stream 83052 rows 83052 a0 246857 bits recon true 11924 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/testdata/photos/sand_160x120_s900000.png: be7 stream 57680 rows 57680 a0 179860 bits recon true 8236 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/testdata/photos/slate_192x144_s900004.png: be7 stream 83052 rows 83052 a0 258808 bits recon true 11539 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/testdata/photos/slate_224x160_s900008.png: be7 stream 107660 rows 107660 a0 361369 bits recon true 14323 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/testdata/photos/stone_160x120_s900006.png: be7 stream 57680 rows 57680 a0 98326 bits recon true 8125 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/testdata/photos/terrain_160x120_s900009.png: be7 stream 57680 rows 57680 a0 168893 bits recon true 7829 ms
+hp1 /Users/jbilla/projects/blacktech/manifold/testdata/photos/terrain_224x160_s900005.png: be7 stream 107660 rows 107660 a0 294752 bits recon true 14714 ms
+hp1 ledger -> /Users/jbilla/projects/blacktech/manifold/research/dp3/dumps/ledger.csv
+test mix_coder::mnf_hp1_census::hp1_census_dump ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 104 filtered out; finished in 268.15s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+

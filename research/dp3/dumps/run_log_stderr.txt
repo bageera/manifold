@@ -1,0 +1,13 @@
+    Finished `release` profile [optimized] target(s) in 0.03s
+     Running unittests src/lib.rs (target/release/build/manifold-codec/a055bcff366a3525/out/manifold-a055bcff366a3525)
+     Running unittests src/main.rs (target/release/build/manifold-codec/27a5792272d7b51e/out/manifold-27a5792272d7b51e)
+     Running tests/conformance.rs (target/release/build/manifold-codec/0cf8e558d320fa86/out/conformance-0cf8e558d320fa86)
+     Running tests/differential.rs (target/release/build/manifold-codec/8a9da1c77a3dcdfa/out/differential-8a9da1c77a3dcdfa)
+     Running tests/hp8_coder_probe.rs (target/release/build/manifold-codec/fccda3b9de37dc3a/out/hp8_coder_probe-fccda3b9de37dc3a)
+     Running tests/hp8_wire_probe.rs (target/release/build/manifold-codec/6b869309cf9bd7b7/out/hp8_wire_probe-6b869309cf9bd7b7)
+     Running tests/ltcb_0_probe.rs (target/release/build/manifold-codec/bca41d65a1e776cf/out/ltcb_0_probe-bca41d65a1e776cf)
+     Running tests/ltcb_1_probe.rs (target/release/build/manifold-codec/eaa9e9c4e87ea5ea/out/ltcb_1_probe-eaa9e9c4e87ea5ea)
+     Running tests/ltcb_2_census.rs (target/release/build/manifold-codec/54344072296f7c39/out/ltcb_2_census-54344072296f7c39)
+     Running tests/ltcb_3_selective.rs (target/release/build/manifold-codec/403da4828e853c54/out/ltcb_3_selective-403da4828e853c54)
+     Running tests/mnf6_conformance.rs (target/release/build/manifold-codec/0c41af4e3bdd612c/out/mnf6_conformance-0c41af4e3bdd612c)
+     Running tests/mnf8_conformance.rs (target/release/build/manifold-codec/325a53d778db534b/out/mnf8_conformance-325a53d778db534b)

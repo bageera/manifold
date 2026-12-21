@@ -1,0 +1,15 @@
+{
+ "L_total": null,
+ "exact": false,
+ "fixture": "NQP-2",
+ "lane": "d3",
+ "level": null,
+ "notes": [],
+ "program": "MNF-DP1",
+ "reason": "tokens-coded pick: no geometry walk (R1 censor)",
+ "rss_mb": null,
+ "rung": "census",
+ "search_count": null,
+ "status": "censored",
+ "wall_s": null
+}

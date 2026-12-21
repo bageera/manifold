@@ -1,4 +1,25 @@
 # Changelog
+## Research — MNF-DP3 EXECUTED + CLOSED: DP1-E firing surfaces do not survive the production comparator (2026-12-21)
+
+- Effective-operator program closed at the discovery gate per the decision
+  tree: with exact production probability trajectories (the committed
+  mnf_hp1_census_dump walk replacing the DP1-E order-1 substitution), the
+  causal alpha-selection DISABLES all five frozen operator families and
+  any non-trivial mixing measurably degrades the production posterior by
+  0.08–0.16 b/sym (losses counted, all costs charged).
+- The decisive instrument event disclosed verbatim: the first battery's
+  family "gains" were sign-inverted economics; the NC-6 control's physics
+  (a 7,953-bit 'gain' where production spends 229.26 bits) exposed the
+  inversion; repaired, re-measured, gate failed for every family.
+- Controls: deliberately structured NC-5 registered by the production
+  model itself (0.17 b/sym vs 0.005 structural-free); natural-image
+  qualification UNAVAILABLE (R1/R5 discipline); three tokens-coded
+  fixtures censored per R1.
+- No encoder built; no DP4; no native implementation; no wire change.
+  Production HOLD, v1.17.2, wire parity, P3 OFF, all closures intact.
+
+## Research — MNF-DP3 PRE-REGISTERED, RETURN-ONLY (2026-12-21)
+
 ## Research — MNF-DP2 EXECUTED + CLOSED: sheaf compatibility refuted at tested scale for description economics (2026-12-21)
 
 - Battery closed under the completion directive with zero defects across
