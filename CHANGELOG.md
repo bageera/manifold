@@ -1,4 +1,30 @@
 # Changelog
+## Research — MNF-DP1 pre-registered RETURN-ONLY: Mathematical Dependency Discovery and Research Prioritization (2026-12-20)
+
+- Six Frontier B/C lanes pre-registered in docs/mnf-dp1-protocol.md:
+  M01..M07 matroid finite-field sparse-linear dependency + independent
+  basis selection; S01..S08 cellular-sheaf compatibility/gluing/
+  corrections (the DEC spanning-tree arm re-runs as a measured-negative
+  control); A01..A08 exact arithmetic tensor geometry with congruence/
+  valuation censuses and determining-relation-only value claims;
+  R01..R08 Ramanujan-sum integer periodicity (the v0.6 lag arm = the
+  mandatory matched control); E01..E07 decoder-accessible operator
+  census (causal prequential only; the FC1 estimator-invalid finding
+  inherited); C01..C08 cluster-algebra GF(256) exchange grids.
+- DP1-00 distinctness audit = entry license (docs/mnf-dp1-distinctness.md):
+  per-lane candidate + prior-mechanism tables with DISTINCT/OVERLAP/
+  REOPEN/UNRESOLVED verdicts; literature-only frontier ledger with
+  computable-consequence requirements.
+- Frozen 48-fixture shared population with dev/qualification roles and
+  trap documentation (docs/mnf-dp1-population.md); four discovery
+  levels; two-tier frozen thresholds; composite scoring 35/25/20/10/10
+  + independent Pareto; budgets 20 min/lane, 3 h global, 120 s child
+  deadlines, ONE persisted clock.
+- RETURN-ONLY for separate execution authorization: research-only
+  Python battery; NO experiments, no generators materialized, no
+  production mechanisms, no v1.18.0 reopening; production HOLD, wire
+  parity, P3 OFF, every prior closure intact.
+
 ## Research — MNF-FC1 EXECUTED + CLOSED: PC byte-exact equations; PC-04 reclassified (B6 parent dependence); ID plug-in census bias-dominated -> instrumentation-limited; RS census closed; CM negative for native entry (2026-12-06)
 
 - PC-01: production probability equations extracted verbatim

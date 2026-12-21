@@ -502,6 +502,60 @@ release publication is authorized. Future mathematical interests may
 be recorded independently of development authorization. FC1 is
 complete; closure accepted.
 
+MNF-DP1 PRE-REGISTERED, RETURN-ONLY (2026-12-20; protocol
+docs/mnf-dp1-protocol.md): Mathematical Dependency Discovery and
+Research Prioritization — an independent Frontier B/C discovery
+gauntlet of six mathematical lanes, preparation + pre-registration
+ONLY until the separate execution authorization. Lanes: M01..M07
+(matroid/finite-field sparse linear dependency discovery, independent
+basis selection, cross-channel/nonlocal/region-shared constraint
+classes; GF(2), GF(256) and Z/256 kept distinct; genfunc/subspace/fold
+families preserved as controls, low-rank and reindexing families
+excluded), S01..S08 (cellular-sheaf compatibility: seam sharing,
+affine restriction maps, global-section census, certified-minimal
+corrections; the DEC spanning-tree mechanism RE-RUNS as a measured
+negative control and harmonic reconstruction stays closed), A01..A08
+(exact arithmetic tensor geometry: integer/finite-field dependency
+censuses, prime-power congruence and valuation analysis,
+cross-modulus/CRT compatibility with explicit ambiguity accounting;
+value claims restricted to DETERMINING relations; the P2-A/B tensor
+probability closure is a binding ban on probability-side factorized
+arms), R01..R08 (Ramanujan-sum integer periodicity: coprime
+decomposition, windowed phase, localized periods; the v0.6 lag
+mechanism is the mandatory matched control and keeps its measured
+disposition; no novelty from periods the lag arm already captures),
+E01..E07 (effective-operator census in the HP1/HP2 causal corrector
+framework with scale-organized families; causal prequential estimates
+only, the FC1 ID estimator-invalid finding inherited; no model-layer
+mechanism — HP8-E/EWA untouched; plain tilt features classified
+OVERLAP with the HP2 calibration + BZ16 closures), C01..C08
+(cluster-algebra exchange grids in GF(256): cross-ratio and
+multiplicative forms with zero-denominator validation, Laurent
+integrality obligations, identifiability witnesses per the XM-2
+framework; XM-1 substitution and XM-2 numeration closures preserved as
+controls). DP1-00 distinctness audit = the entry license (docs/
+mnf-dp1-distinctness.md: candidates classified DISTINCT/OVERLAP/REOPEN/
+UNRESOLVED per lane with per-candidate foundation/discovery/distinction
+records; literature-only frontier ledger for BSD/Schanuel/number-field/
+topology/categorification/operator-algebra subjects, each labeled with
+its computable-consequence requirement, none authorizing a lane).
+Frozen 48-fixture shared population (6 mathematical positives, 12
+concealed generators, 6 perturbed structures, 8 negative/competing
+controls, 16 production/reference images; full generator definitions,
+seeds, dev/qualification roles and trap documentation in docs/
+mnf-dp1-population.md). Four discovery levels; two frozen threshold
+tiers (exploratory screening: net >= +15% median class savings;
+production-oriented qualification: >= +5% + >= 1,000 B pool + blind
+qual-role transfer); composite priority scoring 35/25/20/10/10 with
+frozen operational definitions plus an independent 4-axis Pareto
+table. Budgets: 20 min per lane, 3 h global wall including baselines
+and artifact work, 120 s child-process deadlines per arm, ONE persisted
+clock, censors recorded verbatim, no family expansion after
+observation. Research-only Python battery; no src/ changes;
+production HOLD; v1.17.2 wire compatibility; P3 OFF; every prior
+closure preserved; NOT an R4/XM-3/FC2; no experiments, no generators
+materialized and no production mechanisms until separately authorized.
+
 MNF-FC1 PRE-REGISTERED, RETURN-ONLY (2026-12-05; protocol
 docs/mnf-fc1-protocol.md): Foundations of Computational Compression —
 a Frontier B/C mathematical gauntlet of four independent tracks,

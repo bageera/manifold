@@ -12,3 +12,5 @@ crates/*/out/
 research/traces/
 research/results/
 research/fc1/tmp_rs/
+research/dp1/fixtures/
+research/dp1/evidence/raw/
