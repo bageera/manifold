@@ -68,6 +68,35 @@ def census(rows, n):
             "redundant": redundant, "inconsistent": inconsistent, "pivots": pivots}
 
 
+def full_reduce(cd):
+    """Backward pass: eliminate other pivot columns from each pivot row so
+    every pivot row references only pivot-self + free columns."""
+    piv = cd["pivots"]
+    pivcols = sorted(piv)
+    for c0 in pivcols:
+        pr, pb = piv[c0]
+        changed = True
+        while changed:
+            changed = False
+            for c in [c for c in list(pr) if c != c0 and c in piv]:
+                p2, b2 = piv[c]
+                f = pr[c]
+                for cc, v in list(p2.items()):
+                    nv = (pr.get(cc, 0) - h.MUL[f][v]) & 255
+                    if nv:
+                        pr[cc] = nv
+                    elif cc in pr:
+                        del pr[cc]
+                pb = (pb - h.MUL[f][b2]) & 255
+                changed = True
+        piv[c0] = (pr, pb)
+    return cd
+
+
+def census_full(rows, n):
+    return full_reduce(census(rows, n))
+
+
 def reconstruct(rows, census_d, free_vals, n=None):
     """DP2-02: decode from the reduced system + free-column values; then
     independently verify H·x = b from the ORIGINAL rows; returns sha256 or
@@ -134,34 +163,123 @@ def build_AS2():
     return rows, bytes(sol), {"expected_nullity": 1}
 
 
+def win_cells(bi, bj, N=48):
+    """Cells of the (possibly clipped) stride-6 8x8 window (bi,bj)."""
+    r0, c0 = 6 * bi, 6 * bj
+    rows = range(r0, min(r0 + 8, N))
+    cols = range(c0, min(c0 + 8, N))
+    return [(i, j) for i in rows for j in cols]
+
+
 def build_AS3():
-    """8x8 windows stride 6, 2-cell overlaps; interiors keystream; overlap
-    equality rows; interiors free."""
+    """Window-local formulation (population doc AS-3 amended): variables =
+    3,844 window-cell copies; one copy-tie row per duplicated cell (forest);
+    expected rank = 1,540, nullity = 2,304, redundant 0, consistent."""
     ks = h.KS(h.seed("AS3W"))
-    interior = {}
-    for bi in range(8):
-        for bj in range(8):
-            for u in range(8):
-                for v in range(8):
-                    gi, gj = 6 * bi + u, 6 * bj + v
-                    if gi >= N or gj >= N:
-                        continue
-                    interior[(gi, gj)] = ks.byte()
+    wins = [win_cells(bi, bj) for bi in range(8) for bj in range(8)]
+    wvar = {}   # (wi, cell) -> variable id
+    n = 0
+    for wi, cells in enumerate(wins):
+        for c in cells:
+            wvar[(wi, c)] = n
+            n += 1
+    content = {}   # grid cell -> byte; first window to touch a cell owns it
+    wval = {}      # (wi, cell) -> byte
+    ks2 = h.KS(h.seed("AS3W"))
+    for wi, cells in enumerate(wins):
+        for c in cells:
+            if c not in content:
+                v = ks2.byte()
+                content[c] = v
+            wval[(wi, c)] = content[c]
     rows = []
-    for bi in range(8):
-        for bj in range(8):
-            gi0, gj0 = 6 * bi, 6 * bj
-            if bi > 0:   # 2-row overlap band with window above
-                for v in range(7):
-                    gj = gj0 + v
-                    if gj >= N:
-                        continue
-                    rows.append(eq(gi0, gj, gi0 - 1, gj))
-                    rows.append(eq(gi0 + 1, gj, gi0 - 2, gj))
+    for wi, cells in enumerate(wins):
+        for c in cells:
+            # tie to the FIRST earlier window that carries this cell
+            for wj in range(wi):
+                if c in wins[wj]:
+                    rows.append(({wvar[(wi, c)]: 1, wvar[(wj, c)]: 255}, 0))
+                    break
+    nvars = n
+    # fixture bytes: unique positions
     sol = bytearray(NN)
-    for (i, j), val in interior.items():
-        sol[i * N + j] = val
-    return rows, bytes(sol), {"expected": "rank(B-joint) < union(window-local ranks)"}
+    for (i, j), v in content.items():
+        sol[i * N + j] = v
+    global _AS3_WVAR, _AS3_WVAL
+    _AS3_WVAR, _AS3_WVAL = wvar, wval
+    return rows, bytes(sol), {"expected_rank": n - NN, "expected_nullity": NN,
+                              "n_window_vars": nvars,
+                              "note": "window-local copy-tie forest; duplicate count %d" % (n - NN)}
+
+
+def as3_n():
+    return len(_AS3_WVAR)
+
+
+def as3_free_vals(cd):
+    """Map each free window-variable id to its content byte."""
+    out = {}
+    for vid in range(len(_AS3_WVAR)):
+        if vid not in cd["pivots"]:
+            for key, v_id in _AS3_WVAR.items():
+                if v_id == vid:
+                    out[vid] = _AS3_WVAL[key]
+                    break
+    return out
+
+
+def as3_var_of_cell():
+    """First-window variable id per grid cell."""
+    owner = {}
+    inv = {}
+    for (wi, c), vid in _AS3_WVAR.items():
+        if c not in inv or wi < inv[c][0]:
+            inv[c] = (wi, vid)
+    for c, (wi, vid) in inv.items():
+        owner[c] = vid
+    return owner
+
+
+def solve_reduced(cd, free_vals):
+    """Decode: reduced rows + free values -> dict var->byte."""
+    x = dict(free_vals)
+    for c0, (pr, pb) in cd["pivots"].items():
+        s = pb
+        for c, v in pr.items():
+            if c == c0: continue
+            s = (s + h.MUL[v][x.get(c, 0)]) & 255
+        x[c0] = (-s) & 255
+    return x
+
+
+def as3_assemble(cd, free_vals, nvars):
+    """Decode the AS-3 window-local system: resolve all window-cell values,
+    then assemble the unique-position image (any copy of a cell)."""
+    x = {}
+    for c0, (pr, pb) in cd["pivots"].items():
+        s = pb
+        for c, v in pr.items():
+            if c == c0: continue
+            s = (s + h.MUL[v][x.get(c, free_vals.get(c, 0))]) & 255
+        x[c0] = (-s) & 255
+    for c, v in free_vals.items():
+        x[c] = v
+    wins = [win_cells(bi, bj) for bi in range(8) for bj in range(8)]
+    img = bytearray(NN)
+    # canonical position values: pick the copy of any window carrying the cell
+    owner = {}
+    for wi, cells in enumerate(wins):
+        for c in cells:
+            if c not in owner:
+                owner[c] = (wi, c)
+    for c, (wi, cc) in owner.items():
+        vid = None
+        for wj in range(len(wins)):
+            if (wj, c) in wvar:
+                vid = wvar[(wj, c)]
+                break
+        img[c[0] * N + c[1]] = x.get(vid, 0)
+    return bytes(img)
 
 
 def build_AS4():
@@ -210,18 +328,29 @@ def build_AS6():
 
 
 def build_AN(which):
-    """Random declared sparse H over the DP1 noise fixtures; b = H·x by
-    construction (resolved against committed fixtures at execution time —
-    the builders here freeze the ROW construction only)."""
+    """AN-1..3: full-rank-by-construction rows (diag anchor + 1-2 random off
+    entries) over the 48x48 crops; b = Hx computed at execution.
+    AN-4: deliberately rank-deficient rows (support confined to the frozen
+    256-column subset) with a random b-side -> inconsistent by construction
+    (the R3 hard-rejection control)."""
     ks = h.KS(h.seed("AN%dH" % which))
     rows = []
-    for _ in range(NN):
+    for i in range(NN):
         row = {}
-        for _ in range(2 + ks.byte() % 3):
-            row[ks.byte() % NN] = 1 + ks.byte() % 255
+        if which in (1, 2, 3):
+            row[i] = 1
+            for _ in range(1 + ks.byte() % 2):
+                row[(ks.byte() * 256 + ks.byte()) % NN] = 1 + ks.byte() % 255
+        else:
+            for _ in range(2 + ks.byte() % 3):
+                row[ks.byte() % 256] = 1 + ks.byte() % 255
         rows.append((row, None))
-    return rows, None, {"expected": "full rank (2,304); zero redundancy; "
-                        "consistency verified at execution; zero dividend"}
+    if which in (1, 2, 3):
+        meta = {"expected_rank": NN, "expected_nullity": 0,
+                "expected": "full rank by construction; zero redundancy; zero dividend"}
+    else:
+        meta = {"expected": "rank-deficient (support in 256 columns); random b -> inconsistent; hard rejection (R3)"}
+    return rows, None, meta
 
 
 def perturb(base, density_seed, frac):
@@ -260,7 +389,8 @@ def selftest():
     ok = True
     for name, fn in SYSTEMS.items():
         rows, sol, meta = fn()
-        cd = census(rows, NN)
+        n_sys = meta.get("n_window_vars", NN)
+        cd = census(rows, n_sys)
         exp_rank = meta.get("expected_rank")
         exp_note = meta.get("expected")
         status = "ok"

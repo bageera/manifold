@@ -48,15 +48,23 @@ This is the DP1-PS-compatible complete-restriction system (the DP1-S
 fixture's tile map, expressed as explicit rows). (Prepared-validated.)
 
 **AS-3 overlapping windows: 8×8 windows at stride 6 (8×8 window grid,
-2-cell overlaps).**
-Fixture window interiors carry declared keystream content
-(K(0x00D2AS3), one distinct 6×6 interior per window); overlap cells are
-SHARED. Rows: overlap-equality rows x(i,j) − x(i',j') = 0 for the 16
-shared cells of each horizontally/vertically adjacent window pair;
-b-side 0. Expected rank and free dof computed by the census and
-cross-checked against the explicit shared-cell count (the joint-rank
-dividend object: the union of window-local ranks MUST exceed the joint
-rank — the DP2-03 A-vs-B object).
+2-cell overlaps; edge windows clipped to the grid, interior windows 64
+cells).**
+*Amended pre-execution (disclosed): the original single-space equality
+formulation was vacuous (identity rows on shared pixels, always
+consistent). The frozen system is the WINDOW-LOCAL formulation*: the
+variable universe is the 3,844 window-cell copies (62×62 — interior
+windows 64 cells, edge windows 36 after grid clipping); the overlap
+means some grid positions carry MULTIPLE variables. Rows: exactly one
+copy-tie row x(w) − x(w') = 0 per duplicated window-cell (1,540 rows;
+a forest over the window-variable graph); b-side 0. Expected: rank
+1,540, nullity 2,304 (= one free variable per unique grid position),
+redundant 0, consistent by construction (each duplicated cell carries
+the same byte in both windows). This is the sheaf gluing object in its
+honest form: the joint-rank dividend equals the duplicated-cell count,
+and DP2-03 measures the economics of discovering and describing those
+ties from bytes. Fixture bytes unchanged (2,304 unique positions;
+interiors keystream, shared cells written once). (Prepared-validated.)
 
 **AS-4 row-affine with declared constants.**
 Rows x(i,j) − x(i−1,j) = d_i (frozen per-row constants d_i from
@@ -83,16 +91,24 @@ and this population pair measures both. (Prepared-validated.)
 ## 2. Group B — negative controls (DEV)
 
 - **AN-1..AN-3**: the DP1 noise/wheel fixtures (f19 LCG, f20 LCG-B,
-  f21 xorshift) as the variable vector, with a random declared sparse H
-  (rows from K(0x00D2ANH): 2,304 random rows with 2-4 random cell
-  indices/coefficients) and b = H·x computed from the fixture. The census
-  must report FULL rank (2,304, no redundancy) and consistency (b-side
-  consistent by construction) with ZERO determining-set dividend — the
-  discovering rungs must find nothing: zero accepted mechanisms (G7
-  inherited).
-- **AN-4**: random rows with b NOT computed from a solution (b = random
-  keystream): the census must REPORT INCONSISTENCY honestly
-  (rank([H|b]) > rank(H)); any "discovery" on AN-4 = instrument defect.
+  f21 xorshift) as the variable vector (declared 48×48 crops), under a
+  random declared sparse H with FULL RANK BY CONSTRUCTION (row i carries a
+  unit anchor on variable i plus 1–2 random off entries with random
+  GF(256) coefficients; columns drawn as (hi·256 + lo) mod 2,304) and
+  b = H·x computed from the crop. The census must report rank 2,304 / 0
+  redundant / 0 inconsistent with ZERO determining dividend — the
+  discovering rungs must find nothing (G7 inherited).
+  *(Amended pre-execution, disclosed: the original 8-bit random-column
+  formulation cannot reach full rank; the diagonal anchor is the honest
+  full-rank construction.)*
+- **AN-4**: deliberately RANK-DEFICIENT rows (support confined to a frozen
+  256-column subset, 2–4 entries per row) with a random b-side —
+  inconsistent by construction: the census must REPORT the inconsistency
+  (rank([H|b]) > rank(H)); any serialized wire on AN-4 = instrument defect
+  (R3 hard rejection). *(Amended pre-execution, disclosed: a full-rank H
+  with a random b is vacuously consistent — the surjection makes the
+  inconsistency test meaningless; the deficient construction is the honest
+  control.)*
 
 ## 3. Group C — perturbation series (DEV; DP2-05 crossover sweep)
 
