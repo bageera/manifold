@@ -29,6 +29,15 @@ construction so H·x = b holds EXACTLY on the generated fixture; the
 census instrument must reproduce the declared expected rank/nullity
 (known-rank verification built into the population, per DP2-01).
 
+*ARITHMETIC DOMAIN (amended pre-execution, disclosed): all row evaluation
+is GF(256) — the field sum (XOR) of field products over 0x11B. Equality
+rows carry coefficients (+1, +1) with beta a GF element (char 2: x_a −
+x_b = x_a + x_b); map deltas in betas are XOR deltas of the frozen cmap.
+(The originally drafted ±1/integer-delta formulations accidentally mixed
+integer mod-256 evaluation with GF products; the correction is domain-
+consistent and leaves every declared rank/nullity unchanged, since row
+SUPPORTS are identical.)*
+
 **AS-1 tile-band constancy, T = 8 (6×6 tile grid), declared tile map
 c(r,s) = (0x3C + 7s + 13r) mod 256.**
 Rows: (a) intra-tile horizontal pairs x(i,j) − x(i,j+1) = 0 and vertical
@@ -67,9 +76,10 @@ ties from bytes. Fixture bytes unchanged (2,304 unique positions;
 interiors keystream, shared cells written once). (Prepared-validated.)
 
 **AS-4 row-affine with declared constants.**
-Rows x(i,j) − x(i−1,j) = d_i (frozen per-row constants d_i from
-K(0x00D2AS4), nonzero); first row cells free. Expected rank 2,256
-(48 free first-row cells); nullity 48.
+Rows x(i,j) + x(i−1,j) = d_i (coefficients +1/+1; frozen per-row GF
+constants d_i from K(0x00D2AS4), nonzero; content x(i,j) = x(i−1,j) ⊕
+d_i); first row cells free. Expected rank 2,256 (48 free first-row
+cells); nullity 48.
 
 **AS-5 transpose compatibility.**
 Rows x(i,j) − x(j,i) = 0 for i < j (1,128 rows, b = 0). Expected:

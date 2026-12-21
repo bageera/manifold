@@ -36,7 +36,7 @@ def census(rows, n):
         while True:
             nz = sorted(c for c, v in r.items() if v & 255)
             if not nz:
-                if b:
+                if b != 0:
                     inconsistent += 1
                 else:
                     redundant += 1
@@ -57,12 +57,12 @@ def census(rows, n):
             pr, pb = pivots[c0]
             f = r[c0]
             for c, v in list(pr.items()):
-                nv = (r.get(c, 0) - h.MUL[f][v]) & 255
+                nv = (r.get(c, 0) ^ h.MUL[f][v]) & 255
                 if nv:
                     r[c] = nv
                 elif c in r:
                     del r[c]
-            b = (b - h.MUL[f][pb]) & 255
+            b = b ^ h.MUL[f][pb]
     rank = len(pivots)
     return {"n": n, "m": len(rows), "rank": rank, "nullity": n - rank,
             "redundant": redundant, "inconsistent": inconsistent, "pivots": pivots}
@@ -79,15 +79,17 @@ def full_reduce(cd):
         while changed:
             changed = False
             for c in [c for c in list(pr) if c != c0 and c in piv]:
+                if c not in pr:
+                    continue
                 p2, b2 = piv[c]
                 f = pr[c]
                 for cc, v in list(p2.items()):
-                    nv = (pr.get(cc, 0) - h.MUL[f][v]) & 255
+                    nv = (pr.get(cc, 0) ^ h.MUL[f][v]) & 255
                     if nv:
                         pr[cc] = nv
                     elif cc in pr:
                         del pr[cc]
-                pb = (pb - h.MUL[f][b2]) & 255
+                pb = pb ^ h.MUL[f][b2]
                 changed = True
         piv[c0] = (pr, pb)
     return cd
@@ -108,13 +110,13 @@ def reconstruct(rows, census_d, free_vals, n=None):
         for c, v in pr.items():
             if c == c0:
                 continue
-            s = (s + h.MUL[v][x.get(c, 0)]) & 255
-        x[c0] = (-s) & 255
-    # independent verification against the ORIGINAL rows
+            s = s ^ h.MUL[v][x.get(c, 0)]
+        x[c0] = s & 255
+    # independent verification against the ORIGINAL rows (GF evaluation)
     for row, beta in rows:
         acc = beta & 255
         for c, v in row.items():
-            acc = (acc - h.MUL[v][x.get(c, 0)]) & 255
+            acc = acc ^ h.MUL[v][x.get(c, 0)]
         if acc:
             return None
     n = n or census_d["n"]
@@ -124,21 +126,25 @@ def reconstruct(rows, census_d, free_vals, n=None):
 
 # ---------------------------------------------------------------- population builders
 def eq(i1, j1, i2, j2, const=0):
-    row = {(i1 * N + j1): 1, (i2 * N + j2): 255}  # x - y = const
+    """GF(256) equality row: x_a + x_b = const (char 2: coefficients are +1;
+    const is a GF element, XOR semantics)."""
+    row = {(i1 * N + j1): 1, (i2 * N + j2): 1}
     return (row, const & 255)
 
 
 def build_AS1():
     rows = []
     T = 8
+    ks = None  # content is the frozen cmap; anchors use per-row XOR deltas
+    T = 8
     for i in range(N):
-        r, = (i // T,)
         for j in range(N - 1):
-            s = j // T
             if j % T != T - 1:
-                rows.append(eq(i, j, i, j + 1))
+                rows.append(eq(i, j, i, j + 1))             # x_a + x_b = 0
             else:
-                rows.append(eq(i, j, i, j + 1, 7))          # cmap ΔE = 7
+                cm = (0x3C + 7 * ((j + 1) // T) + 13 * (i // T)) & 255
+                cp = (0x3C + 7 * (j // T) + 13 * (i // T)) & 255
+                rows.append(eq(i, j, i, j + 1, cm ^ cp))    # b = cmap XOR delta
     for i in range(N - 1):
         for j in range(N):
             if i % T != T - 1:
@@ -152,14 +158,17 @@ def build_AS1():
 
 
 def build_AS2():
-    """AS-1 rows + vertical band-crossing pairs (b = 13): the complete
-    affine cmap system; nullity 1."""
+    """AS-1 rows + vertical band-crossing pairs: x_a + x_b = cmap XOR delta
+    (per-row frozen beta); nullity 1."""
     rows, sol, meta = build_AS1()
+    T = 8
     for i in range(N - 1):
         r = i % 8
         if r == 7:
             for j in range(N):
-                rows.append(eq(i, j, i + 1, j, 13))
+                cm = (0x3C + 7 * (j // T) + 13 * ((i + 1) // T)) & 255
+                cp = (0x3C + 7 * (j // T) + 13 * (i // T)) & 255
+                rows.append(eq(i, j, i + 1, j, cm ^ cp))
     return rows, bytes(sol), {"expected_nullity": 1}
 
 
@@ -198,7 +207,7 @@ def build_AS3():
             # tie to the FIRST earlier window that carries this cell
             for wj in range(wi):
                 if c in wins[wj]:
-                    rows.append(({wvar[(wi, c)]: 1, wvar[(wj, c)]: 255}, 0))
+                    rows.append(({wvar[(wi, c)]: 1, wvar[(wj, c)]: 1}, 0))
                     break
     nvars = n
     # fixture bytes: unique positions
@@ -241,14 +250,14 @@ def as3_var_of_cell():
 
 
 def solve_reduced(cd, free_vals):
-    """Decode: reduced rows + free values -> dict var->byte."""
+    """Decode: reduced rows + free values -> dict var->byte (GF evaluation)."""
     x = dict(free_vals)
     for c0, (pr, pb) in cd["pivots"].items():
         s = pb
         for c, v in pr.items():
             if c == c0: continue
-            s = (s + h.MUL[v][x.get(c, 0)]) & 255
-        x[c0] = (-s) & 255
+            s = s ^ h.MUL[v][x.get(c, 0)]
+        x[c0] = s & 255
     return x
 
 
@@ -260,8 +269,8 @@ def as3_assemble(cd, free_vals, nvars):
         s = pb
         for c, v in pr.items():
             if c == c0: continue
-            s = (s + h.MUL[v][x.get(c, free_vals.get(c, 0))]) & 255
-        x[c0] = (-s) & 255
+            s = s ^ h.MUL[v][x.get(c, free_vals.get(c, 0))]
+        x[c0] = s & 255
     for c, v in free_vals.items():
         x[c] = v
     wins = [win_cells(bi, bj) for bi in range(8) for bj in range(8)]
@@ -275,8 +284,8 @@ def as3_assemble(cd, free_vals, nvars):
     for c, (wi, cc) in owner.items():
         vid = None
         for wj in range(len(wins)):
-            if (wj, c) in wvar:
-                vid = wvar[(wj, c)]
+            if (wj, c) in _AS3_WVAR:
+                vid = _AS3_WVAR[(wj, c)]
                 break
         img[c[0] * N + c[1]] = x.get(vid, 0)
     return bytes(img)
@@ -288,14 +297,14 @@ def build_AS4():
     rows = []
     for i in range(1, N):
         for j in range(N):
-            row = {i * N + j: 1, (i - 1) * N + j: 255}
+            row = {i * N + j: 1, (i - 1) * N + j: 1}
             rows.append((row, d[i]))
     sol = bytearray(NN)
     for j in range(N):
         sol[j] = ks.byte()
     for i in range(1, N):
         for j in range(N):
-            sol[i * N + j] = (sol[(i - 1) * N + j] + d[i]) & 255
+            sol[i * N + j] = sol[(i - 1) * N + j] ^ d[i]  # GF: x_i = x_{i-1} + d_i
     return rows, bytes(sol), {"expected_rank": NN - N, "expected_nullity": N}
 
 
@@ -340,7 +349,12 @@ def build_AN(which):
         if which in (1, 2, 3):
             row[i] = 1
             for _ in range(1 + ks.byte() % 2):
-                row[(ks.byte() * 256 + ks.byte()) % NN] = 1 + ks.byte() % 255
+                for _try in range(16):
+                    c2 = (ks.byte() * 256 + ks.byte()) % NN
+                    if c2 != i and c2 not in row:
+                        row[c2] = 1 + ks.byte() % 255
+                        break
+                    ks.byte(); ks.byte()
         else:
             for _ in range(2 + ks.byte() % 3):
                 row[ks.byte() % 256] = 1 + ks.byte() % 255

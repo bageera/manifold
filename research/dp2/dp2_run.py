@@ -14,8 +14,9 @@ import dp1_harness as h            # committed DP1 harness
 import dp2_probes as P             # committed DP2 probes (census/reconstruct/builders)
 
 D = Path(__file__).resolve().parent
-# DP2 has its OWN persisted clock (never DP1's): repoint before any clock use
+# DP2 has its OWN persisted clock + evidence dir (never DP1's): repoint first
 h.CLOCK = D / ".clock.json"
+h.EVDIR = D / "evidence" / "raw"
 FIX = D / "fixtures"; FXEV = D / "evidence" / "raw"; SUMD = D / "summary"
 PY = sys.executable
 MNF = str(h.REPO / "target" / "release" / "manifold")
@@ -249,7 +250,7 @@ def systems():
         for row in rows:
             acc = 0
             for c, v in row.items():
-                acc = (acc + h.MUL[v][x[c]]) & 255
+                acc ^= h.MUL[v][x[c]]  # GF evaluation
             beta.append(acc)
         _SYS["AN-%d" % k] = {"rows": rows, "beta": beta, "meta": meta}
     # AN-4: same rows, random b (inconsistent by construction)
@@ -432,8 +433,10 @@ def rung_sheaf():
     sysd = systems()["AS2"]
     rows, beta = sysd["rows"], sysd["beta"]
     fx = load2("AS-2")
-    h2 = [(r, b) for r, b in zip(rows, beta) if b == 13]
-    h1 = [(r, b) for r, b in zip(rows, beta) if b != 13]
+    h2 = [(r, b) for r, b in zip(rows, beta)
+          if len(r) == 2 and all((c // P.N) % 8 == 7 for c in r)
+          and abs(sorted(r)[1] - sorted(r)[0]) == P.N]
+    h1 = [(r, b) for r, b in zip(rows, beta) if (r, b) not in h2]
     cd1 = P.census_full(h1, P.NN)
     cdj = P.census_full(list(zip(rows, beta)), P.NN)
     delta_r = cdj["rank"] - cd1["rank"]
@@ -450,7 +453,8 @@ def rung_sheaf():
         "rank_joint": cdj["rank"], "delta_r_incremental": delta_r,
         "cross_section_redundant_rows": len(h2) - delta_r,
         "overlap_identification_rows": len(h2),
-        "relationship_desc_cost": len(serialize_rows(h2, [b for (_r, b) in h2])),
+        "relationship_desc_cost": len(serialize_rows([r for (r, _b) in h2],
+                                                     [b for (_r, b) in h2])),
         "L_B_compat": wB["L_total"], "L_C_global": wC["L_total"],
         "L_A_independent": None,
         "arm_D": dD, "exact": exact, "sha_equal_across_arms": exact,
@@ -465,7 +469,7 @@ def rung_sheaf():
 def rung_redundancy():
     t0 = time.time()
     for sname in ("AS1", "AS2", "AS4", "AS5", "AS6"):
-        fid = sname
+        fid = "AS-" + sname[2]
         evd = ev("d2", "red", fid)
         rows = systems()[sname]["rows"]; beta = systems()[sname]["beta"]
         fx = load2(fid)
@@ -489,10 +493,10 @@ def rung_redundancy():
                     pr, pb = piv2[c0]
                     f = r2[c0]
                     for c, v in list(pr.items()):
-                        nv = (r2.get(c, 0) - h.MUL[f][v]) & 255
+                        nv = (r2.get(c, 0) ^ h.MUL[f][v]) & 255
                         if nv: r2[c] = nv
                         elif c in r2: del r2[c]
-                    b2 = (b2 - h.MUL[f][pb]) & 255
+                    b2 = b2 ^ h.MUL[f][pb]
                 else:
                     kept.append(dict(r2)); keptb.append(b2)
                     f = r2[c0]; inv = h.INV[f]
@@ -519,10 +523,10 @@ def rung_redundancy():
                     pr, pb = piv3[c0]
                     f = r2[c0]
                     for c, v in list(pr.items()):
-                        nv = (r2.get(c, 0) - h.MUL[f][v]) & 255
+                        nv = (r2.get(c, 0) ^ h.MUL[f][v]) & 255
                         if nv: r2[c] = nv
                         elif c in r2: del r2[c]
-                    b2 = (b2 - h.MUL[f][pb]) & 255
+                    b2 = b2 ^ h.MUL[f][pb]
                 else:
                     kept3.append(dict(r2)); kept3b.append(b2)
                     added = True
@@ -568,14 +572,14 @@ def rung_syndrome():
         T = 8
         x0 = bytes((0x3C + 7 * (j // T) + 13 * (i // T)) & 255
                    for i in range(P.N) for j in range(P.N))
-        e = [(x_f[t] - x0[t]) & 255 for t in range(P.NN)]
+        e = [x_f[t] ^ x0[t] for t in range(P.NN)]
         s = []  # syndrome per reduced pivot row
         pivs = sorted(cd["pivots"])
         for c0 in pivs:
             pr, pb = cd["pivots"][c0]
             acc = 0
             for c, v in pr.items():
-                acc = (acc + h.MUL[v][e[c]]) & 255
+                acc ^= h.MUL[v][e[c]]
             s.append((c0, acc))
         nz_s = [(c, v) for (c, v) in s if v]
         # wire arms: desc (reduced rows) + indep (free values of x0) + syndrome stream
@@ -593,15 +597,16 @@ def rung_syndrome():
         w_cell = h.wire(desc, indep, bytes(exc))
         # reconstruct from syndrome and verify against fixture
         x = {}
-        beta2 = {c0: (cd["pivots"][c0][1] + dict(nz_s).get(c0, 0)) for c0 in cd["pivots"]}
+        synd_map = dict(nz_s)
+        beta2 = {c0: (cd["pivots"][c0][1] ^ synd_map.get(c0, 0)) for c0 in cd["pivots"]}
         ok = True
         for c0 in pivs:
             pr, _ = cd["pivots"][c0]
             acc = beta2[c0]
             for c, v in pr.items():
                 if c == c0: continue
-                acc = (acc + h.MUL[v][x.get(c, x0[c] if c in free else 0)]) & 255
-            x[c0] = (-acc) & 255
+                acc ^= h.MUL[v][x.get(c, x0[c] if c in free else 0)]
+            x[c0] = acc & 255
         recon = bytearray(x0)
         for c0 in x: recon[c0] = x[c0]
         exact = bytes(recon) == x_f
@@ -631,33 +636,52 @@ def fit_cost(buf):
 
 def blind_candidates(fx, budget):
     """Byte-only blind discovery per frozen families. Returns accepted fits
-    and candidate count."""
+    and candidate count. Planned-within-arm sample screens (DP1 lag-arm
+    precedent): strided pre-checks, full sweeps only on near-pass."""
     W, Hh, pl = fx["w"], fx["h"], fx["planes"]
     cand = 0
     accepted = []
+    ncell = W * Hh
     for T in (4, 8, 16, 24, 32):
         if W % T or Hh % T: continue
         cand += 1
         if cand > budget: break
+        tw, th = W // T, Hh // T
         for k in range(len(pl)):
-            planes_ok = True
+            p = pl[k]
+            # sampled pre-check (every (tw//32+1)-th tile, >= 32 samples)
+            tiles = [(bi, bj) for bi in range(th) for bj in range(tw)]
+            stride = max(1, len(tiles) // 32)
+            sample = tiles[::stride]
+            okv = 0
+            for bi, bj in sample:
+                vals = {}
+                for u in range(T):
+                    for v in range(T):
+                        val = p[(bi * T + u) * W + bj * T + v]
+                        vals[val] = vals.get(val, 0) + 1
+                top, n0 = max(vals.items(), key=lambda kv: kv[1])
+                if n0 >= T * T * 0.95:
+                    okv += 1
+            if okv < len(sample):
+                continue  # family rejected at screen
             consts = []
             exc = 0
-            for bi in range(0, Hh - T + 1, T):
-                for bj in range(0, W - T + 1, T):
-                    vals = {}
-                    for u in range(T):
-                        for v in range(T):
-                            val = pl[k][(bi + u) * W + bj + v]
-                            vals[val] = vals.get(val, 0) + 1
-                    top, n = max(vals.items(), key=lambda kv: kv[1])
-                    if n < T * T * 0.95:
-                        planes_ok = False
-                    consts.append(top); exc += T * T - n
-            if planes_ok and exc <= 0.05 * W * Hh:
+            for bi, bj in tiles:
+                vals = {}
+                for u in range(T):
+                    for v in range(T):
+                        val = p[(bi * T + u) * W + bj * T + v]
+                        vals[val] = vals.get(val, 0) + 1
+                top, n0 = max(vals.items(), key=lambda kv: kv[1])
+                if n0 < T * T * 0.95:
+                    exc += T * T - n0
+                consts.append(top)
+            if exc <= 0.05 * ncell:
                 accepted.append({"family": "tile-const", "T": T, "plane": k,
                                  "desc_sha": h.sha(h.varint(T) + bytes(consts))})
-    # window-grid overlap identity (stride 4/6, overlap 2)
+            break  # one plane's tile family per fixture (planes checked in order)
+    # window-grid overlap identity (stride 4/6, overlap 2) — sampled screen
     for st in (4, 6):
         cand += 1
         if cand > budget: break
@@ -665,6 +689,8 @@ def blind_candidates(fx, budget):
         oks = 0; tot = 0
         for k in range(len(pl)):
             for (gi0, gj0) in wins[:-1]:
+                if gi0 % 3:  # screen: sample every third window line
+                    continue
                 for v in range(2):
                     i2 = gi0 + 8
                     if i2 >= Hh: continue
@@ -676,17 +702,19 @@ def blind_candidates(fx, budget):
         if tot and cov >= 0.95:
             accepted.append({"family": "window-overlap", "stride": st, "cov": round(cov, 3)})
     # affine dx/dy in GF(256) difference mode with modal constant (a in {1,2,3,255})
+    from collections import Counter
     for a in (1, 2, 3, 255):
         cand += 1
         if cand > budget: break
         for k in range(len(pl)):
-            from collections import Counter
+            p = pl[k]
             diffs = Counter()
+            step = 1 if ncell <= 30000 else 3
             for i in range(Hh):
-                for j in range(W - 1):
-                    diffs[(h.MUL[a][pl[k][i * W + j]] - pl[k][i * W + j + 1]) & 255] += 1
+                for j in range(0, W - step, step):
+                    diffs[(h.MUL[a][p[i * W + j]] - p[i * W + j + step]) & 255] += 1
             cm, n0 = diffs.most_common(1)[0]
-            cov = n0 / (W * (Hh - 1) + 1e-9)
+            cov = n0 / max(1, sum(diffs.values()))
             if cov >= 0.95:
                 accepted.append({"family": "affine-dx", "a": a, "plane": k,
                                  "c_modal": cm, "cov": round(cov, 3)})
@@ -727,7 +755,7 @@ def rung_multiscale():
             for j in range(P.N // 2):
                 base = 2 * i * P.N + 2 * j
                 r = {base: 1, base + 1: 1, base + P.N: 1, base + P.N + 1: 1}
-                beta = (pl[base] + pl[base + 1] + pl[base + P.N] + pl[base + P.N + 1]) & 255
+                beta = (pl[base] ^ pl[base + 1] ^ pl[base + P.N] ^ pl[base + P.N + 1])
                 rows2.append((r, beta))
         cd2 = P.census_full(rows2, P.NN)
         free_f = [c for c in range(P.NN) if c not in cd_fine["pivots"]]
@@ -941,7 +969,8 @@ def rung_summary(cstar):
         "sheaf": [{"fixture": e["fixture"], "delta_r": e.get("delta_r_incremental"),
                    "L_A": e.get("L_A_independent"), "L_B": e.get("L_B_compat"),
                    "L_C": e.get("L_C_global"), "arm_D": e.get("arm_D")} for e in sheaf],
-        "b8": json.loads((SUMD / "dp2_b8_production.json").read_text()),
+        "b8": (json.loads((SUMD / "dp2_b8_production.json").read_text())
+               if (SUMD / "dp2_b8_production.json").exists() else {}),
         "verdicts": {},
     }
     # verdicts
