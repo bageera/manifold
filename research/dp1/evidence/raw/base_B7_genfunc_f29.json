@@ -1,0 +1,18 @@
+{
+ "L_total": 546,
+ "exact": true,
+ "fixture": "f29",
+ "lane": "base",
+ "level": "B",
+ "metrics": {
+  "coverage": 1.0,
+  "family": "rec1-col"
+ },
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": 14.2,
+ "rung": "B7_genfunc",
+ "search_count": null,
+ "status": "ok",
+ "wall_s": 0.045
+}

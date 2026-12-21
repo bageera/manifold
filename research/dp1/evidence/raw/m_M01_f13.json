@@ -1,0 +1,22 @@
+{
+ "L_total": 269,
+ "exact": true,
+ "fixture": "f13",
+ "lane": "m",
+ "level": "L1",
+ "metrics": {
+  "gf_inverse_exact": true,
+  "known_exception_count": 56,
+  "model_matches_fixture_exceptions": true
+ },
+ "notes": [
+  "known-rule arm: parameters supplied a priori (population doc); blind evidence separate"
+ ],
+ "program": "MNF-DP1",
+ "rss_mb": 13.8,
+ "rung": "M01",
+ "search_count": null,
+ "sections_ok": true,
+ "status": "ok",
+ "wall_s": 0.009
+}

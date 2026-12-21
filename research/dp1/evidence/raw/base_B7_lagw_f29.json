@@ -1,0 +1,16 @@
+{
+ "L_total": null,
+ "exact": false,
+ "fixture": "f29",
+ "lane": "base",
+ "level": null,
+ "notes": [
+  "no frozen shape applicable"
+ ],
+ "program": "MNF-DP1",
+ "rss_mb": 13.6,
+ "rung": "B7_lagw",
+ "search_count": null,
+ "status": "not_triggered",
+ "wall_s": 0.001
+}

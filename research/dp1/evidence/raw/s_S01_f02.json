@@ -1,0 +1,18 @@
+{
+ "L_total": 80,
+ "exact": true,
+ "fixture": "f02",
+ "lane": "s",
+ "level": "L1",
+ "metrics": {
+  "corruption_cells": 4
+ },
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": 15.1,
+ "rung": "S01",
+ "search_count": null,
+ "sections_ok": true,
+ "status": "ok",
+ "wall_s": 0.027
+}

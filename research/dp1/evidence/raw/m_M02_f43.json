@@ -1,0 +1,24 @@
+{
+ "L_desc": 10,
+ "L_exc": 76,
+ "L_indep": 30,
+ "L_total": 148,
+ "exact": true,
+ "fixture": "f43",
+ "lane": "m",
+ "level": "L2",
+ "metrics": {
+  "S": 16,
+  "T": 6,
+  "basis_bytes": 21,
+  "exceptions": 20
+ },
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": 15.0,
+ "rung": "M02",
+ "search_count": 64,
+ "sections_ok": true,
+ "status": "ok",
+ "wall_s": 0.255
+}

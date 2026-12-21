@@ -1,0 +1,14 @@
+{
+ "L_total": null,
+ "exact": false,
+ "fixture": "f15",
+ "lane": "base",
+ "level": null,
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": 13.7,
+ "rung": "B7_dedup",
+ "search_count": null,
+ "status": "not_triggered",
+ "wall_s": 0.001
+}

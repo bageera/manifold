@@ -1,0 +1,22 @@
+{
+ "L_total": 196908,
+ "exact": true,
+ "fixture": "f30",
+ "lane": "base",
+ "level": "B",
+ "metrics": {
+  "default": 196929,
+  "mnf6": 196908,
+  "mnf8-balanced": 196912,
+  "mnf8-maximum": 196912
+ },
+ "notes": [
+  "committed v1.17.2 CLI four forms, decode re-run via CLI"
+ ],
+ "program": "MNF-DP1",
+ "rss_mb": 13.7,
+ "rung": "B6",
+ "search_count": null,
+ "status": "ok",
+ "wall_s": 27.097
+}

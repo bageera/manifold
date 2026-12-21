@@ -1,0 +1,16 @@
+{
+ "L_total": null,
+ "exact": false,
+ "fixture": "f42",
+ "lane": "s",
+ "level": null,
+ "notes": [
+  "no frozen partition yields a consistent model within caps"
+ ],
+ "program": "MNF-DP1",
+ "rss_mb": 13.6,
+ "rung": "S03",
+ "search_count": 3,
+ "status": "not_triggered",
+ "wall_s": 0.005
+}

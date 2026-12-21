@@ -1,0 +1,21 @@
+lane,class,rungs,n_exact,n_wins,best_saving_frac,median_saving_frac,exploratory_claim,class_novelty
+M,GF2 parity circuits,M02b,4,4,0.3373,0.0,False,0.25
+M,GF256 affine/separable,M02,4,4,0.6529,0.0,False,0.25
+M,Z256 affine recurrence(control),(control-bearing/none),0,0,0.0,0.0,False,0.0
+M,cross-channel affine,M03,6,6,-0.36,0.0,False,0.25
+M,patch-equality circuits,M04,11,11,0.3099,0.0,False,0.25
+S,tile-seam sharing,S02,4,4,0.6289,0.5533,True,1.0
+S,tile-const compat + affine restrictions,S02,4,4,0.6289,0.5533,True,1.0
+S,correction algebra,S02,4,4,0.6289,0.5533,True,1.0
+A,cross-channel affine mod 256,A16,5,5,0.6319,0.4205,True,0.5
+A,2-adic residue determining relations,A16,5,5,0.6319,0.4205,True,0.5
+A,GF256 tensor-mode circuits(shared-with-M),(control-bearing/none),0,0,0.0,0.0,False,0.0
+A,mixed-radix/CRT composite,(control-bearing/none),0,0,0.0,0.0,False,0.0
+R,coprime-decomposed periods(control-parity),(control-bearing/none),0,0,0.0,0.0,False,0.0
+R,windowed-phase periodicity(control-parity),(control-bearing/none),0,0,0.0,0.0,False,0.0
+R,localized periodicity(control-parity),(control-bearing/none),0,0,0.0,0.0,False,0.0
+E,scale-operator family,E12,39,25,0.0,0.0,True,0.75
+E,block-position/interaction family,E12,37,28,0.0,0.0,True,0.75
+E,flatness/equality family,E12,0,0,0.0,0.0,False,0.0
+C,cross-ratio exchange c=1,C02,3,3,0.8731,0.0,False,0.25
+C,multiplicative exchange c=0,C02,1,1,0.5813,0.0,False,0.25

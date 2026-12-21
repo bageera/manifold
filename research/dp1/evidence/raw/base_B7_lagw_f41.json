@@ -1,0 +1,20 @@
+{
+ "L_total": 552,
+ "exact": true,
+ "fixture": "f41",
+ "lane": "base",
+ "level": "B",
+ "metrics": {
+  "shape": 48,
+  "windows": 12
+ },
+ "notes": [
+  "per-window lag, estimator-picked T per window (head literals + zero-residual exactness)"
+ ],
+ "program": "MNF-DP1",
+ "rss_mb": 14.0,
+ "rung": "B7_lagw",
+ "search_count": null,
+ "status": "ok",
+ "wall_s": 1.184
+}

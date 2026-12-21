@@ -1,0 +1,59 @@
+{
+ "L_total": 336,
+ "exact": true,
+ "fixture": "f07",
+ "lane": "m",
+ "level": "L2",
+ "metrics": {
+  "per_plane": {
+   "0": {
+    "S": 10,
+    "T": 12,
+    "exceptions": 13
+   },
+   "1": {
+    "S": 10,
+    "T": 12,
+    "exceptions": 14
+   },
+   "2": {
+    "S": 10,
+    "T": 12,
+    "exceptions": 16
+   },
+   "3": {
+    "S": 10,
+    "T": 12,
+    "exceptions": 15
+   },
+   "4": {
+    "S": 10,
+    "T": 12,
+    "exceptions": 17
+   },
+   "5": {
+    "S": 10,
+    "T": 12,
+    "exceptions": 13
+   },
+   "6": {
+    "S": 10,
+    "T": 12,
+    "exceptions": 14
+   },
+   "7": {
+    "S": 10,
+    "T": 12,
+    "exceptions": 12
+   }
+  },
+  "total_exceptions": 114
+ },
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": 17.2,
+ "rung": "M02b",
+ "search_count": null,
+ "status": "ok",
+ "wall_s": 4.319
+}

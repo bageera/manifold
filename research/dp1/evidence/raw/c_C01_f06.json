@@ -1,0 +1,19 @@
+{
+ "L_total": 157,
+ "exact": true,
+ "fixture": "f06",
+ "lane": "c",
+ "level": "L1",
+ "metrics": {
+  "fallback_cells": 40,
+  "seed_bytes": 95
+ },
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": 15.0,
+ "rung": "C01",
+ "search_count": null,
+ "sections_ok": true,
+ "status": "ok",
+ "wall_s": 0.004
+}

@@ -1,0 +1,16 @@
+{
+ "L_total": null,
+ "exact": false,
+ "fixture": "f44",
+ "lane": "m",
+ "level": null,
+ "notes": [
+  "no (T,S) candidate fit within exception cap"
+ ],
+ "program": "MNF-DP1",
+ "rss_mb": 16.1,
+ "rung": "M02",
+ "search_count": 64,
+ "status": "not_triggered",
+ "wall_s": 0.418
+}

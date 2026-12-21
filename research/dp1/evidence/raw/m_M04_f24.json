@@ -1,0 +1,24 @@
+{
+ "L_total": 118,
+ "exact": true,
+ "fixture": "f24",
+ "lane": "m",
+ "level": "L2",
+ "metrics": {
+  "col": {
+   "covered": 160,
+   "unique": 40
+  },
+  "row": {
+   "covered": 120,
+   "unique": 3
+  }
+ },
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": 14.0,
+ "rung": "M04",
+ "search_count": 2,
+ "status": "ok",
+ "wall_s": 0.005
+}

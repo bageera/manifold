@@ -1,0 +1,16 @@
+{
+ "L_total": null,
+ "exact": false,
+ "fixture": "f08",
+ "lane": "c",
+ "level": null,
+ "notes": [
+  "no exchange family member within the 5% exception cap (exceptions=19881)"
+ ],
+ "program": "MNF-DP1",
+ "rss_mb": 18.0,
+ "rung": "C02",
+ "search_count": 2,
+ "status": "not_triggered",
+ "wall_s": 0.018
+}

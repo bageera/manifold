@@ -1,0 +1,18 @@
+{
+ "L_total": 85,
+ "exact": true,
+ "fixture": "f04",
+ "lane": "r",
+ "level": "L1",
+ "metrics": {
+  "component_bytes": 27
+ },
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": 13.6,
+ "rung": "R30",
+ "search_count": null,
+ "sections_ok": true,
+ "status": "ok",
+ "wall_s": 0.011
+}

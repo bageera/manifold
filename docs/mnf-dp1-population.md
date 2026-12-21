@@ -21,7 +21,8 @@ execution.
   recorded in population.json at materialization. Seeds are otherwise
   frozen literals below.
 - **KPOS(SEED, n)**: position/payload rule — draw byte pairs (b1, b2)
-  alternately from K(SEED): i = b1 mod W, j = b2 mod H; skip (i, j)
+  alternately from K(SEED): i = b1 mod H (row), j = b2 mod W (column);
+  skip (i, j)
   pairs already listed; after n positions, draw payload bytes from the
   same stream, one per declared payload item.
 - **GF(256)**: primitive polynomial x^8+x^4+x^3+x^2+1 (0x11B);

@@ -1,0 +1,23 @@
+{
+ "L_desc": 10,
+ "L_exc": 55,
+ "L_indep": 17,
+ "L_total": 114,
+ "exact": true,
+ "fixture": "f14",
+ "lane": "s",
+ "level": "L2",
+ "metrics": {
+  "T": 24,
+  "correction_note": "corrections = mismatch set; each listed cell necessary for exactness; global-section minimality NOT certified (bounded alternative search not executed) \u2014 disclosed",
+  "exceptions": 12
+ },
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": 13.6,
+ "rung": "S02",
+ "search_count": 3,
+ "sections_ok": true,
+ "status": "ok",
+ "wall_s": 0.043
+}

@@ -1,0 +1,83 @@
+{
+ "L_total": null,
+ "exact": true,
+ "fixture": "f24",
+ "lane": "e",
+ "level": "census-prequential",
+ "metrics": {
+  "baseline_bits_head": 9096.7,
+  "baseline_bits_tail": 11373.2,
+  "best_family": [
+   27.93,
+   "blk8"
+  ],
+  "null_control": "lambda=0 arm held out from candidates (gain\u22610 by construction)",
+  "per_family": {
+   "blk16": null,
+   "blk8": {
+    "gain_bits_tail": 429.0,
+    "gain_bpsym": 0.0279,
+    "gain_krow": 27.93,
+    "lambda": 0.02
+   },
+   "flat_dgNone": {
+    "gain_bits_tail": 417.2,
+    "gain_bpsym": 0.0272,
+    "gain_krow": 27.16,
+    "lambda": 0.02
+   },
+   "flat_luNone": {
+    "gain_bits_tail": 417.2,
+    "gain_bpsym": 0.0272,
+    "gain_krow": 27.16,
+    "lambda": 0.02
+   },
+   "lag1": {
+    "gain_bits_tail": 284.8,
+    "gain_bpsym": 0.0185,
+    "gain_krow": 18.54,
+    "lambda": 0.02
+   },
+   "lag16": {
+    "gain_bits_tail": 284.8,
+    "gain_bpsym": 0.0185,
+    "gain_krow": 18.54,
+    "lambda": 0.02
+   },
+   "lag2": {
+    "gain_bits_tail": 284.9,
+    "gain_bpsym": 0.0185,
+    "gain_krow": 18.55,
+    "lambda": 0.02
+   },
+   "lag32": {
+    "gain_bits_tail": 290.8,
+    "gain_bpsym": 0.0189,
+    "gain_krow": 18.93,
+    "lambda": 0.02
+   },
+   "lag4": {
+    "gain_bits_tail": 284.8,
+    "gain_bpsym": 0.0185,
+    "gain_krow": 18.54,
+    "lambda": 0.02
+   },
+   "lag8": {
+    "gain_bits_tail": 284.9,
+    "gain_bpsym": 0.0185,
+    "gain_krow": 18.55,
+    "lambda": 0.02
+   }
+  },
+  "tail_len": 15360
+ },
+ "notes": [
+  "G7: large causal gain on a negative control (overfit indicator)"
+ ],
+ "program": "MNF-DP1",
+ "rss_mb": 14.8,
+ "rung": "E12",
+ "search_count": 36,
+ "status": "defect",
+ "wall_s": 0.302
+}

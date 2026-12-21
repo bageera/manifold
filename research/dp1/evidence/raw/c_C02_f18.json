@@ -1,0 +1,24 @@
+{
+ "L_desc": 11,
+ "L_exc": 47,
+ "L_indep": 106,
+ "L_total": 196,
+ "exact": true,
+ "fixture": "f18",
+ "lane": "c",
+ "level": "L2",
+ "metrics": {
+  "c": 1,
+  "exceptions": 12,
+  "fallback_cells": 40,
+  "relation_note": "family-faithful acceptance: regen-from-seeds with declared zero-fallback; fallback/cascade covered by family, corruptions charged as exceptions"
+ },
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": 14.2,
+ "rung": "C02",
+ "search_count": 2,
+ "sections_ok": true,
+ "status": "ok",
+ "wall_s": 0.003
+}

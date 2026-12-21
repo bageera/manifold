@@ -1,0 +1,20 @@
+{
+ "L_total": null,
+ "exact": true,
+ "fixture": "f01",
+ "lane": "e",
+ "level": "gate",
+ "metrics": {
+  "bits_corr": 4.575,
+  "bits_rand": 8.03
+ },
+ "notes": [
+  "order-1 causal control separates correlated from random (sanity)"
+ ],
+ "program": "MNF-DP1",
+ "rss_mb": 14.0,
+ "rung": "E00",
+ "search_count": null,
+ "status": "ok",
+ "wall_s": 0.005
+}

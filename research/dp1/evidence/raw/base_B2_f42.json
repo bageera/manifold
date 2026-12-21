@@ -1,0 +1,18 @@
+{
+ "L_desc": 9,
+ "L_exc": 8,
+ "L_indep": 36872,
+ "L_total": 36921,
+ "exact": true,
+ "fixture": "f42",
+ "lane": "base",
+ "level": "B",
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": 13.8,
+ "rung": "B2",
+ "search_count": null,
+ "sections_ok": true,
+ "status": "ok",
+ "wall_s": 0.017
+}

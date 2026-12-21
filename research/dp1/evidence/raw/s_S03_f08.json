@@ -1,0 +1,34 @@
+{
+ "L_total": null,
+ "exact": true,
+ "fixture": "f08",
+ "lane": "s",
+ "level": "census",
+ "metrics": {
+  "T": 20,
+  "cmap": [
+   17,
+   5,
+   9
+  ],
+  "exceptions": 6,
+  "h0_dof_note": "transmitted: 1 root + 6 map bytes + T id",
+  "sh": [
+   43,
+   3,
+   11
+  ],
+  "sv": [
+   101,
+   13,
+   7
+  ]
+ },
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": 13.5,
+ "rung": "S03",
+ "search_count": 3,
+ "status": "ok",
+ "wall_s": 0.024
+}

@@ -1,0 +1,20 @@
+{
+ "L_total": null,
+ "exact": true,
+ "fixture": "all",
+ "lane": "a",
+ "level": "audit",
+ "metrics": {
+  "bz16_ban": "no backend-mixture mechanism",
+  "hp8r_ban": "no dense materialization",
+  "p2ab_ban": "probability-side factorized arms blocked (binding, P2-A/B closure)",
+  "subspace_fold_ban": "no low-rank decomposition, no dimensional reordering"
+ },
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": 13.3,
+ "rung": "A05",
+ "search_count": null,
+ "status": "ok",
+ "wall_s": 0.001
+}

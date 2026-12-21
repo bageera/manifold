@@ -1,0 +1,16 @@
+{
+ "L_total": null,
+ "exact": false,
+ "fixture": "f02",
+ "lane": "base",
+ "level": null,
+ "notes": [
+  "rec1 coverage < 95%% on every line orientation"
+ ],
+ "program": "MNF-DP1",
+ "rss_mb": 13.5,
+ "rung": "B7_genfunc",
+ "search_count": null,
+ "status": "not_triggered",
+ "wall_s": 0.004
+}

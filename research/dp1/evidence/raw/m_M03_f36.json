@@ -1,0 +1,17 @@
+{
+ "L_total": null,
+ "exact": false,
+ "fixture": "f36",
+ "lane": "m",
+ "level": null,
+ "metrics": {
+  "relations": []
+ },
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": 13.4,
+ "rung": "M03",
+ "search_count": 3,
+ "status": "not_triggered",
+ "wall_s": 0.01
+}

@@ -1,0 +1,36 @@
+{
+ "L_total": 1584,
+ "exact": true,
+ "fixture": "f03",
+ "lane": "m",
+ "level": "L2",
+ "metrics": {
+  "relations": [
+   {
+    "coverage": 1.0,
+    "exact": true,
+    "rel": "R->G=11",
+    "wire": 1584
+   },
+   {
+    "coverage": 1.0,
+    "exact": true,
+    "rel": "R->B=5",
+    "wire": 1584
+   },
+   {
+    "coverage": 1.0,
+    "exact": true,
+    "rel": "G->B=250",
+    "wire": 1585
+   }
+  ]
+ },
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": 16.4,
+ "rung": "M03",
+ "search_count": 3,
+ "status": "ok",
+ "wall_s": 0.01
+}

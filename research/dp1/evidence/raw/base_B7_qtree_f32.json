@@ -1,0 +1,17 @@
+{
+ "L_total": 44310,
+ "exact": true,
+ "fixture": "f32",
+ "lane": "base",
+ "level": "B",
+ "metrics": {
+  "shape": 16
+ },
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": 14.2,
+ "rung": "B7_qtree",
+ "search_count": null,
+ "status": "ok",
+ "wall_s": 0.044
+}

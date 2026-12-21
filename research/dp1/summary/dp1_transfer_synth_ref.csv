@@ -1,0 +1,13 @@
+table,lane,median_class_saving_frac
+synthetic,M,0.0
+synthetic,S,0.5533
+synthetic,A,0.4205
+synthetic,R,0.0
+synthetic,E,0.0
+synthetic,C,0.0
+reference,M,0.0
+reference,S,0.0
+reference,A,0.0
+reference,R,0.0
+reference,E,0.0
+reference,C,0.0

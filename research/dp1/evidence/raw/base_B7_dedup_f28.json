@@ -1,0 +1,17 @@
+{
+ "L_total": 2426,
+ "exact": true,
+ "fixture": "f28",
+ "lane": "base",
+ "level": "B",
+ "metrics": {
+  "shape": 16
+ },
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": 14.8,
+ "rung": "B7_dedup",
+ "search_count": null,
+ "status": "ok",
+ "wall_s": 0.106
+}

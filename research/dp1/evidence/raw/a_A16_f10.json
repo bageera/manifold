@@ -1,0 +1,33 @@
+{
+ "L_total": 0,
+ "exact": false,
+ "fixture": "f10",
+ "lane": "a",
+ "level": null,
+ "metrics": {
+  "channel_relations": {},
+  "per_plane": [
+   {
+    "kind": "none",
+    "plane": 0
+   }
+  ],
+  "two_adic_alignment_plane0": {
+   "1": 0.5,
+   "2": 0.25,
+   "3": 0.124,
+   "4": 0.059,
+   "5": 0.029,
+   "6": 0.016,
+   "7": 0.003,
+   "8": 0.001
+  }
+ },
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": 13.8,
+ "rung": "A16",
+ "search_count": 10,
+ "status": "not_triggered",
+ "wall_s": 0.195
+}

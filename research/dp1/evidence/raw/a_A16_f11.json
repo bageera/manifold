@@ -1,0 +1,35 @@
+{
+ "L_total": 0,
+ "exact": false,
+ "fixture": "f11",
+ "lane": "a",
+ "level": null,
+ "metrics": {
+  "channel_relations": {},
+  "per_plane": [
+   {
+    "exceptions": 19038,
+    "kind": "none",
+    "note": "exception share above the 25% cap; model rejected",
+    "plane": 0
+   }
+  ],
+  "two_adic_alignment_plane0": {
+   "1": 0.497,
+   "2": 0.262,
+   "3": 0.127,
+   "4": 0.063,
+   "5": 0.032,
+   "6": 0.016,
+   "7": 0.008,
+   "8": 0.003
+  }
+ },
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": 14.5,
+ "rung": "A16",
+ "search_count": 10,
+ "status": "not_triggered",
+ "wall_s": 0.151
+}

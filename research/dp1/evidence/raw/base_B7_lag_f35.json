@@ -1,0 +1,20 @@
+{
+ "L_total": 17676,
+ "exact": true,
+ "fixture": "f35",
+ "lane": "base",
+ "level": "B",
+ "metrics": {
+  "T": 1,
+  "axis": 2,
+  "plane": 0
+ },
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": 14.1,
+ "rung": "B7_lag",
+ "search_count": null,
+ "sections_ok": true,
+ "status": "ok",
+ "wall_s": 0.366
+}

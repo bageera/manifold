@@ -1,0 +1,19 @@
+{
+ "L_total": null,
+ "exact": true,
+ "fixture": "f06",
+ "lane": "c",
+ "level": "gate",
+ "metrics": {
+  "alpha_order_255": true,
+  "fallback_deterministic": true,
+  "inverse_exhaustive": true
+ },
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": 13.7,
+ "rung": "C00",
+ "search_count": null,
+ "status": "ok",
+ "wall_s": 0.001
+}

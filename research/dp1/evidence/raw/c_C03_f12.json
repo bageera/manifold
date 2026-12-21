@@ -1,0 +1,23 @@
+{
+ "L_total": null,
+ "exact": true,
+ "fixture": "f12",
+ "lane": "c",
+ "level": "obligation",
+ "metrics": {
+  "gf_family": "integrality structural in GF(256); Laurent obligation satisfied on the declared field domain",
+  "integer_variant": {
+   "abort_hit": true,
+   "bounded_domain_verdict": "integer variant closes at fixture scale (growth)",
+   "max_magnitude": 510,
+   "steps_before_abort": 1
+  }
+ },
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": 13.8,
+ "rung": "C03",
+ "search_count": null,
+ "status": "ok",
+ "wall_s": 0.001
+}

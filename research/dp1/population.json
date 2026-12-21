@@ -1,0 +1,584 @@
+{
+ "program": "MNF-DP1",
+ "frozen": "2026-12-20",
+ "source": "docs/mnf-dp1-population.md (frozen at the pre-registration commit)",
+ "rule": "sha256 of materialized raw planes; never edited after measurement begins",
+ "note": "raw planes row-major; RGB fixtures store R,G,B planes concatenated",
+ "seed_table": {
+  "PM01": 680202249,
+  "PM02": 23011075,
+  "PM03": 4014040197,
+  "PS03": 2466045695,
+  "PE01": 1411778774,
+  "PC01": 586975725,
+  "PC02": 2859366090,
+  "CGM1": 3034040244,
+  "CGM2": 729480679,
+  "CGM3": 1630541959,
+  "CGS3": 199523178,
+  "CGE1": 1641707971,
+  "CQM1": 3358444267,
+  "CQM2": 2001875064,
+  "CQM3": 2438466986,
+  "CQS3": 2370405918,
+  "CQE1": 3803511260,
+  "CQC1": 1090499037,
+  "CQC2": 4180843580,
+  "PTM1": 785362132,
+  "PTS3": 4027262346,
+  "PTA1": 405640978,
+  "PTR1": 2883105088,
+  "PTE1": 2001006516,
+  "PTC1": 796107212,
+  "SHR1": 135363769,
+  "SHC1": 3316841076,
+  "LZ1": 2013232688
+ },
+ "gf256_poly": "0x11B",
+ "alpha": 3,
+ "clock_started_utc": "2026-12-21T00:48:52Z",
+ "fixtures": [
+  {
+   "id": "f01",
+   "role": "dev",
+   "w": 192,
+   "h": 192,
+   "channels": 1,
+   "bytes": 36864,
+   "sha256": "f99df9406275f21d0fa78145dca3d21b91a142dbeaf66d197a928d22a84d9da4",
+   "materialization_notes": []
+  },
+  {
+   "id": "f02",
+   "role": "dev",
+   "w": 192,
+   "h": 192,
+   "channels": 1,
+   "bytes": 36864,
+   "sha256": "32a3ddba1fa6fce63f546fe8cfc49cb848d08628b867390745a745c7505234e5",
+   "materialization_notes": []
+  },
+  {
+   "id": "f03",
+   "role": "dev",
+   "w": 100,
+   "h": 100,
+   "channels": 3,
+   "bytes": 30000,
+   "sha256": "50483f41fc3fa9f707c1dff7a371a5438cd7aa2bbea4838749126c0edf0b1eb8",
+   "materialization_notes": []
+  },
+  {
+   "id": "f04",
+   "role": "dev",
+   "w": 192,
+   "h": 192,
+   "channels": 1,
+   "bytes": 36864,
+   "sha256": "9c6de43f885c7868f856a9f17749be163d639132b8c7fa0958bfc7afe9423bff",
+   "materialization_notes": []
+  },
+  {
+   "id": "f05",
+   "role": "dev",
+   "w": 192,
+   "h": 192,
+   "channels": 1,
+   "bytes": 36864,
+   "sha256": "bd1482ce81bdea01a0be08d0d71454dbb50b4dd23e4aa355c64998462741d8ac",
+   "materialization_notes": []
+  },
+  {
+   "id": "f06",
+   "role": "dev",
+   "w": 48,
+   "h": 48,
+   "channels": 1,
+   "bytes": 2304,
+   "sha256": "d9f9e39e297b95c9f2abed490b1992699aea28f967921b3f95722635e0592bef",
+   "materialization_notes": [
+    "zero_fallback_positions=40"
+   ]
+  },
+  {
+   "id": "f07",
+   "role": "dev",
+   "w": 176,
+   "h": 144,
+   "channels": 1,
+   "bytes": 25344,
+   "sha256": "d10830dc58a46b3dd5ad81b7fb51137b77b8ab8596c45826c8bc12a35533913c",
+   "materialization_notes": []
+  },
+  {
+   "id": "f08",
+   "role": "dev",
+   "w": 160,
+   "h": 160,
+   "channels": 1,
+   "bytes": 25600,
+   "sha256": "367b02a712a13fffeab7b906b416fc2c857bc0c40b4430b0152c53aea85b30eb",
+   "materialization_notes": []
+  },
+  {
+   "id": "f09",
+   "role": "dev",
+   "w": 112,
+   "h": 128,
+   "channels": 3,
+   "bytes": 43008,
+   "sha256": "fc23fa254fcbcd9af71715ce70141d63be021623ef35149dd2292e7fea67c74c",
+   "materialization_notes": []
+  },
+  {
+   "id": "f10",
+   "role": "dev",
+   "w": 160,
+   "h": 160,
+   "channels": 1,
+   "bytes": 25600,
+   "sha256": "e083718a4c32968192d2d93d3f4439a05f816797d385d745d6adf71cc2079f9c",
+   "materialization_notes": []
+  },
+  {
+   "id": "f11",
+   "role": "dev",
+   "w": 160,
+   "h": 120,
+   "channels": 1,
+   "bytes": 19200,
+   "sha256": "b6acba3ac2395a98c7e916a1da691eb47288d28dd8aa4a0ae8daa5b4b172a0a8",
+   "materialization_notes": []
+  },
+  {
+   "id": "f12",
+   "role": "dev",
+   "w": 56,
+   "h": 40,
+   "channels": 1,
+   "bytes": 2240,
+   "sha256": "cd18c2700b447341a725e47fea6743325c736e40942c862473cfd7c14ca734fa",
+   "materialization_notes": [
+    "zero_fallback_positions=50"
+   ]
+  },
+  {
+   "id": "f13",
+   "role": "dev",
+   "w": 192,
+   "h": 192,
+   "channels": 1,
+   "bytes": 36864,
+   "sha256": "60b6075c2653164b53702cb0ebf6ed907f9921820d13c55837a02420ef686738",
+   "materialization_notes": []
+  },
+  {
+   "id": "f14",
+   "role": "dev",
+   "w": 192,
+   "h": 192,
+   "channels": 1,
+   "bytes": 36864,
+   "sha256": "9c9d9135b331af4d4c59553eb27b9e900081695882a643e886d763c346cd2088",
+   "materialization_notes": []
+  },
+  {
+   "id": "f15",
+   "role": "dev",
+   "w": 100,
+   "h": 100,
+   "channels": 3,
+   "bytes": 30000,
+   "sha256": "d6ed5db814b288e82d11bedd61ab0556f993873d7c8273f65b6fe30a99cf18a7",
+   "materialization_notes": []
+  },
+  {
+   "id": "f16",
+   "role": "dev",
+   "w": 192,
+   "h": 192,
+   "channels": 1,
+   "bytes": 36864,
+   "sha256": "52a8d97941cf76c1e9e14f6fae373d4f5bccc855eb51be0206ca7259c364b004",
+   "materialization_notes": []
+  },
+  {
+   "id": "f17",
+   "role": "dev",
+   "w": 192,
+   "h": 192,
+   "channels": 1,
+   "bytes": 36864,
+   "sha256": "8d879a4ec672bdba8440064b2f8424608038b8fd09ec33a2b0fc25036762edba",
+   "materialization_notes": [
+    "g2_blocks=[9, 13, 18, 49, 97, 133]"
+   ]
+  },
+  {
+   "id": "f18",
+   "role": "dev",
+   "w": 48,
+   "h": 48,
+   "channels": 1,
+   "bytes": 2304,
+   "sha256": "e92f86f9362ec8ac2d802e4c075176a79be8fe92f062223498700bf73625f113",
+   "materialization_notes": [
+    "base_zero_fallback=40"
+   ]
+  },
+  {
+   "id": "f19",
+   "role": "dev",
+   "w": 128,
+   "h": 128,
+   "channels": 1,
+   "bytes": 16384,
+   "sha256": "497cf5b49842d8fecc2c0be3e789b62acaa1f31067e9ae66d690c28efc497f91",
+   "materialization_notes": []
+  },
+  {
+   "id": "f20",
+   "role": "dev",
+   "w": 128,
+   "h": 128,
+   "channels": 1,
+   "bytes": 16384,
+   "sha256": "753d3c404fce3ad49fc4754702f6a82bf4c930f67c49bb8347ec7d4276d6139b",
+   "materialization_notes": []
+  },
+  {
+   "id": "f21",
+   "role": "dev",
+   "w": 128,
+   "h": 128,
+   "channels": 1,
+   "bytes": 16384,
+   "sha256": "a9e3e6c3bce0342785d8ca90f000c0c877be9e80349f41abd6695014bbb9d9c4",
+   "materialization_notes": []
+  },
+  {
+   "id": "f22",
+   "role": "dev",
+   "w": 192,
+   "h": 192,
+   "channels": 1,
+   "bytes": 36864,
+   "sha256": "aa7614a3c243b1458c5b0d405c5a303e7fbd3a6df9ae676c62a2630f077e47b7",
+   "materialization_notes": [
+    "multiset of f04, layout destroyed"
+   ]
+  },
+  {
+   "id": "f23",
+   "role": "dev",
+   "w": 48,
+   "h": 48,
+   "channels": 1,
+   "bytes": 2304,
+   "sha256": "3e6544e5253194cf50c308d27a805aab9dcd09e1de84a70b5ee8c70c0abd1aa2",
+   "materialization_notes": [
+    "multiset of f06, adjacency destroyed"
+   ]
+  },
+  {
+   "id": "f24",
+   "role": "dev",
+   "w": 160,
+   "h": 120,
+   "channels": 1,
+   "bytes": 19200,
+   "sha256": "2f721c7f7487daf59d8f3ee2d4cb4e42bcc401f3642668440125f3008f5918bc",
+   "materialization_notes": []
+  },
+  {
+   "id": "f25",
+   "role": "qual",
+   "w": 128,
+   "h": 128,
+   "channels": 1,
+   "bytes": 16384,
+   "sha256": "933b33dba7703011c627de8c2da397d2fabd972e36fec80c74b837150b0e6b9c",
+   "materialization_notes": []
+  },
+  {
+   "id": "f26",
+   "role": "qual",
+   "w": 128,
+   "h": 128,
+   "channels": 1,
+   "bytes": 16384,
+   "sha256": "25ba28d31000d911233668980f293e1da2e5d9e1f90c2a02664e3b7442e80c12",
+   "materialization_notes": []
+  },
+  {
+   "id": "f27",
+   "role": "dev",
+   "w": 256,
+   "h": 256,
+   "channels": 3,
+   "bytes": 196608,
+   "sha256": "886a9c7aa8ffb7757be5861294d2ffd868252f5b6eccaf0bf5bdb8e32bf7fbca",
+   "materialization_notes": [
+    "png:color_type=2",
+    "source=testdata/solid_256x256.png"
+   ]
+  },
+  {
+   "id": "f28",
+   "role": "dev",
+   "w": 320,
+   "h": 240,
+   "channels": 3,
+   "bytes": 230400,
+   "sha256": "080d0ddb24fe1713c4516815703f2a8067c88f25a1d55b625df0cee5fc8ffde6",
+   "materialization_notes": [
+    "png:color_type=2",
+    "source=testdata/gradient_320x240.png"
+   ]
+  },
+  {
+   "id": "f29",
+   "role": "dev",
+   "w": 256,
+   "h": 256,
+   "channels": 3,
+   "bytes": 196608,
+   "sha256": "490393f8a428deb2f6d7c69fa4758c4891d336fa4fe475245358d802a7532fce",
+   "materialization_notes": [
+    "png:color_type=2",
+    "source=testdata/repeat_256x256.png"
+   ]
+  },
+  {
+   "id": "f30",
+   "role": "dev",
+   "w": 256,
+   "h": 256,
+   "channels": 3,
+   "bytes": 196608,
+   "sha256": "03acbfb20a5b6fe5c47fa2cbe6b447861ea6059b0e29e2cde8bcf11e7ebd9f69",
+   "materialization_notes": [
+    "png:color_type=2",
+    "source=testdata/noise_256x256.png"
+   ]
+  },
+  {
+   "id": "f31",
+   "role": "dev",
+   "w": 640,
+   "h": 400,
+   "channels": 3,
+   "bytes": 768000,
+   "sha256": "784aa63fefe285bc2d83a59c55e106dc8dab2fbf8c84a87597478ba7d7ea8d31",
+   "materialization_notes": [
+    "png:color_type=2",
+    "source=testdata/screenshot_640x400.png"
+   ]
+  },
+  {
+   "id": "f32",
+   "role": "dev",
+   "w": 192,
+   "h": 144,
+   "channels": 3,
+   "bytes": 82944,
+   "sha256": "44612583509335dafcf043132d4d06b5852348c35f101c1748c04325699b52f1",
+   "materialization_notes": [
+    "png:color_type=2",
+    "source=testdata/photos/autumn_192x144_s900001.png"
+   ]
+  },
+  {
+   "id": "f33",
+   "role": "dev",
+   "w": 160,
+   "h": 120,
+   "channels": 3,
+   "bytes": 57600,
+   "sha256": "0d2082596eb8eff226baacfca3d1000c5b8fd6ed9feaae3f726c6fba95ed9dfd",
+   "materialization_notes": [
+    "png:color_type=2",
+    "source=testdata/photos/dusk_160x120_s900003.png"
+   ]
+  },
+  {
+   "id": "f34",
+   "role": "dev",
+   "w": 160,
+   "h": 120,
+   "channels": 3,
+   "bytes": 57600,
+   "sha256": "40dabb50395a746d4f26b2ce78a4a307e9025ac07e7d6ee4718a85964f8856a8",
+   "materialization_notes": [
+    "png:color_type=2",
+    "source=testdata/photos/sand_160x120_s900000.png"
+   ]
+  },
+  {
+   "id": "f35",
+   "role": "dev",
+   "w": 192,
+   "h": 144,
+   "channels": 3,
+   "bytes": 82944,
+   "sha256": "a206ca51584f338b5b453703553872a712209e7a07cdc85bde7f62c0a662dffd",
+   "materialization_notes": [
+    "png:color_type=2",
+    "source=testdata/photos/slate_192x144_s900004.png"
+   ]
+  },
+  {
+   "id": "f36",
+   "role": "dev",
+   "w": 224,
+   "h": 160,
+   "channels": 3,
+   "bytes": 107520,
+   "sha256": "c59c1a40dd2103b593a24d95421edd7df6d469023477162b0484c7c8a5c1a184",
+   "materialization_notes": [
+    "png:color_type=2",
+    "source=testdata/photos/slate_224x160_s900008.png"
+   ]
+  },
+  {
+   "id": "f37",
+   "role": "dev",
+   "w": 160,
+   "h": 120,
+   "channels": 3,
+   "bytes": 57600,
+   "sha256": "f601a88f6dcba169ea76efbac1897b28286e5a390fce2df8a32eccf879dcc498",
+   "materialization_notes": [
+    "png:color_type=2",
+    "source=testdata/photos/stone_160x120_s900006.png"
+   ]
+  },
+  {
+   "id": "f38",
+   "role": "dev",
+   "w": 224,
+   "h": 160,
+   "channels": 3,
+   "bytes": 107520,
+   "sha256": "a8fe9af009e9d65b994b56942a86ec4de918db45aa0e7664d186c34ccb01aad6",
+   "materialization_notes": [
+    "png:color_type=2",
+    "source=testdata/heldout/blob_224x160.png"
+   ]
+  },
+  {
+   "id": "f39",
+   "role": "dev",
+   "w": 208,
+   "h": 144,
+   "channels": 3,
+   "bytes": 89856,
+   "sha256": "a8266dac545914b5e4e518fb1a747e1747e9e0afa36ae190fe44cd0fa0bf2176",
+   "materialization_notes": [
+    "png:color_type=2",
+    "source=testdata/heldout/poster_208x144.png"
+   ]
+  },
+  {
+   "id": "f40",
+   "role": "dev",
+   "w": 200,
+   "h": 280,
+   "channels": 3,
+   "bytes": 168000,
+   "sha256": "f263ba86c2c263816a386a9418270c5c70b261c1c2c09d6a816604c989177f7e",
+   "materialization_notes": [
+    "png:color_type=2",
+    "source=testdata/heldout/document_200x280.png"
+   ]
+  },
+  {
+   "id": "f41",
+   "role": "qual",
+   "w": 192,
+   "h": 144,
+   "channels": 3,
+   "bytes": 82944,
+   "sha256": "ad485faeb4454aa1b65259fb911ca133f4b657ba055989f805a9e081a126ff8f",
+   "materialization_notes": [
+    "png:color_type=2",
+    "source=testdata/photos/ocean_192x144_s900007.png"
+   ]
+  },
+  {
+   "id": "f42",
+   "role": "qual",
+   "w": 160,
+   "h": 120,
+   "channels": 3,
+   "bytes": 57600,
+   "sha256": "5a56b2b7fd89654e7bcc31a31043df8264127c741d4b1964cf944210976a1bbd",
+   "materialization_notes": [
+    "png:color_type=2",
+    "source=testdata/photos/terrain_160x120_s900009.png"
+   ]
+  },
+  {
+   "id": "f43",
+   "role": "qual",
+   "w": 144,
+   "h": 160,
+   "channels": 1,
+   "bytes": 23040,
+   "sha256": "e811ec775f03689d70d2b08092befba7e846aae17688ff572888f502fc6e2628",
+   "materialization_notes": []
+  },
+  {
+   "id": "f44",
+   "role": "qual",
+   "w": 192,
+   "h": 192,
+   "channels": 1,
+   "bytes": 36864,
+   "sha256": "2692f6a90043614b71d29fa0088902d00f07f910fffc5471801c92c6c89e88a7",
+   "materialization_notes": []
+  },
+  {
+   "id": "f45",
+   "role": "qual",
+   "w": 96,
+   "h": 120,
+   "channels": 3,
+   "bytes": 34560,
+   "sha256": "dab3089849202a5cb2f3895da05e667e069a09113821b6c209213b9e00ee5034",
+   "materialization_notes": []
+  },
+  {
+   "id": "f46",
+   "role": "qual",
+   "w": 176,
+   "h": 176,
+   "channels": 1,
+   "bytes": 30976,
+   "sha256": "9184073532d7c28451ba1f292e2e94ecf60ce58b2caff541da3a02bb51ccb7dc",
+   "materialization_notes": []
+  },
+  {
+   "id": "f47",
+   "role": "qual",
+   "w": 144,
+   "h": 144,
+   "channels": 1,
+   "bytes": 20736,
+   "sha256": "2c39972d416ad8bce7c1a59bd5ac229e8758d68bdd6fa27dfed47ce2334cd2cb",
+   "materialization_notes": []
+  },
+  {
+   "id": "f48",
+   "role": "qual",
+   "w": 40,
+   "h": 56,
+   "channels": 1,
+   "bytes": 2240,
+   "sha256": "f5a73df979701ce0700d6cab97351adf8dd47fe69731d84225792cf9231840de",
+   "materialization_notes": [
+    "zero_fallback_positions=0"
+   ]
+  }
+ ]
+}

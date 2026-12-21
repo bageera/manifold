@@ -1,0 +1,21 @@
+lane,class,n_wins_dev,note
+M,GF2 parity circuits,4,per-fixture economics in evidence/dp1_class_econ.csv
+M,GF256 affine/separable,4,per-fixture economics in evidence/dp1_class_econ.csv
+M,Z256 affine recurrence(control),0,per-fixture economics in evidence/dp1_class_econ.csv
+M,cross-channel affine,6,per-fixture economics in evidence/dp1_class_econ.csv
+M,patch-equality circuits,11,per-fixture economics in evidence/dp1_class_econ.csv
+S,tile-seam sharing,4,per-fixture economics in evidence/dp1_class_econ.csv
+S,tile-const compat + affine restrictions,4,per-fixture economics in evidence/dp1_class_econ.csv
+S,correction algebra,4,per-fixture economics in evidence/dp1_class_econ.csv
+A,cross-channel affine mod 256,5,per-fixture economics in evidence/dp1_class_econ.csv
+A,2-adic residue determining relations,5,per-fixture economics in evidence/dp1_class_econ.csv
+A,GF256 tensor-mode circuits(shared-with-M),0,per-fixture economics in evidence/dp1_class_econ.csv
+A,mixed-radix/CRT composite,0,per-fixture economics in evidence/dp1_class_econ.csv
+R,coprime-decomposed periods(control-parity),0,per-fixture economics in evidence/dp1_class_econ.csv
+R,windowed-phase periodicity(control-parity),0,per-fixture economics in evidence/dp1_class_econ.csv
+R,localized periodicity(control-parity),0,per-fixture economics in evidence/dp1_class_econ.csv
+E,scale-operator family,25,per-fixture economics in evidence/dp1_class_econ.csv
+E,block-position/interaction family,28,per-fixture economics in evidence/dp1_class_econ.csv
+E,flatness/equality family,0,per-fixture economics in evidence/dp1_class_econ.csv
+C,cross-ratio exchange c=1,3,per-fixture economics in evidence/dp1_class_econ.csv
+C,multiplicative exchange c=0,1,per-fixture economics in evidence/dp1_class_econ.csv

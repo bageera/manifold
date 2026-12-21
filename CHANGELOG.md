@@ -1,4 +1,26 @@
 # Changelog
+## Research — MNF-DP1 EXECUTED + CLOSED: six-lane mathematical discovery gauntlet (2026-12-20)
+
+- Battery executed research-only per the frozen pre-registration: 48-fixture
+  population materialized + digested; all six lane entry gates passed;
+  ~795 arm rows with in-arm meter and byte-exact reconstruction; zero
+  censors; G7 clean on all eight negative controls.
+- DP1-07 composite: S 0.911 > E 0.508 > A 0.397 > M 0.395 > C 0.363 > R
+  0.000. S = exploratory class claim (sheaf compatibility: 80-114 B wires
+  vs 215-256 B controls, qual transfer +62.9%); E = exploratory firing
+  surfaces (causal, vs a disclosed order-1 comparator); A = exact
+  determining-relation class wins on constructed content; M and C =
+  Levels 1-2 blind witnesses with Level 3 control-dominance losses; R =
+  closed at control parity with the lag classifier.
+- Reference-image transfer: 0.0 median for every lane — constructed-class
+  wins did not transfer, recorded as the Level 4 boundary.
+- Instrument-fix sequence + budget-clock imperfection disclosed verbatim
+  in docs/mnf-dp1-record.md; artifacts + SHA-256 MANIFEST under
+  research/dp1/; ledger amendment in docs/mnf-research-ledger.md.
+- The composite is a research-priority indicator ONLY: no native
+  implementation, no DP2/XM-3/R4/FC2, no production authorization;
+  production HOLD, v1.17.2, wire parity, P3 OFF, all closures intact.
+
 ## Research — MNF-DP1 pre-registered RETURN-ONLY: Mathematical Dependency Discovery and Research Prioritization (2026-12-20)
 
 - Six Frontier B/C lanes pre-registered in docs/mnf-dp1-protocol.md:

@@ -1,0 +1,81 @@
+{
+ "L_total": null,
+ "exact": true,
+ "fixture": "f42",
+ "lane": "e",
+ "level": "census-prequential",
+ "metrics": {
+  "baseline_bits_head": 26114.9,
+  "baseline_bits_tail": 88855.5,
+  "best_family": [
+   83.18,
+   "flat_dgNone"
+  ],
+  "null_control": "lambda=0 arm held out from candidates (gain\u22610 by construction)",
+  "per_family": {
+   "blk16": null,
+   "blk8": {
+    "gain_bits_tail": 269.5,
+    "gain_bpsym": 0.0175,
+    "gain_krow": 17.55,
+    "lambda": 0.02
+   },
+   "flat_dgNone": {
+    "gain_bits_tail": 1277.7,
+    "gain_bpsym": 0.0832,
+    "gain_krow": 83.18,
+    "lambda": 0.2
+   },
+   "flat_luNone": {
+    "gain_bits_tail": 1268.2,
+    "gain_bpsym": 0.0826,
+    "gain_krow": 82.56,
+    "lambda": 0.2
+   },
+   "lag1": {
+    "gain_bits_tail": 187.7,
+    "gain_bpsym": 0.0122,
+    "gain_krow": 12.22,
+    "lambda": 0.02
+   },
+   "lag16": {
+    "gain_bits_tail": 243.7,
+    "gain_bpsym": 0.0159,
+    "gain_krow": 15.86,
+    "lambda": 0.02
+   },
+   "lag2": {
+    "gain_bits_tail": 192.0,
+    "gain_bpsym": 0.0125,
+    "gain_krow": 12.5,
+    "lambda": 0.02
+   },
+   "lag32": {
+    "gain_bits_tail": 268.9,
+    "gain_bpsym": 0.0175,
+    "gain_krow": 17.51,
+    "lambda": 0.02
+   },
+   "lag4": {
+    "gain_bits_tail": 207.4,
+    "gain_bpsym": 0.0135,
+    "gain_krow": 13.5,
+    "lambda": 0.02
+   },
+   "lag8": {
+    "gain_bits_tail": 229.9,
+    "gain_bpsym": 0.015,
+    "gain_krow": 14.97,
+    "lambda": 0.02
+   }
+  },
+  "tail_len": 15360
+ },
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": 16.8,
+ "rung": "E12",
+ "search_count": 36,
+ "status": "ok",
+ "wall_s": 0.318
+}

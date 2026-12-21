@@ -1,0 +1,22 @@
+{
+ "L_total": 180,
+ "exact": true,
+ "fixture": "f40",
+ "lane": "r",
+ "level": "L2",
+ "metrics": {
+  "deflation_census": {},
+  "search_count_window": 2730,
+  "shape": 40,
+  "windows": 35
+ },
+ "notes": [
+  "per-window lag wire (same class as the lag control); deflation census records coprime sub-structure; compact separable solve belongs to lane M's family (cross-lane rule)"
+ ],
+ "program": "MNF-DP1",
+ "rss_mb": 14.4,
+ "rung": "R20",
+ "search_count": null,
+ "status": "ok",
+ "wall_s": 0.406
+}

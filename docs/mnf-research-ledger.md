@@ -556,6 +556,40 @@ production HOLD; v1.17.2 wire compatibility; P3 OFF; every prior
 closure preserved; NOT an R4/XM-3/FC2; no experiments, no generators
 materialized and no production mechanisms until separately authorized.
 
+MNF-DP1 EXECUTED and CLOSED (2026-12-20; protocol docs/mnf-dp1-protocol.md,
+record docs/mnf-dp1-record.md): the six-lane mathematical discovery gauntlet
+ran research-only to completion — 48 frozen fixtures materialized and
+digested, all six lane gates passed their entry hypotheses, ~795 arm rows
+recorded with in-arm meter + byte-exact reconstruction assertions, zero
+censored arms, G7 clean on all eight negative controls after two disclosed
+instrument-correctness fixes (lane C family-faithful acceptance; lane A
+25% vacuousness cap; sequence verbatim in the record). DP1-07 final
+composite: S 0.911 > E 0.508 > A 0.397 > M 0.395 > C 0.363 > R 0.000.
+Verdicts: S Positive (exploratory class claim: blind discovery 3/3, wire
+80-114 B vs C* 215-256 on the constructed tile class, dev median +55.3%,
+qual +62.9%, reference transfer 0.0); E Positive (exploratory firing
+surfaces: scale-operator + block-position families CI-clear the frozen
+0.01 b/sym floor vs the DISCLOSED order-1 causal comparator — production
+P0 substitution recorded, no wire; two NEG-guard overfit indicators
+recorded on f23/f24 as required); A Positive (exploratory claim on
+constructed classes: exact determining relations, e.g. f03 full-RGB 186 B
+vs C* 390; reference transfer 0.0); M Positive (Levels 1-2 witness,
+Level 3 not met: 4/5 classes blind-exact, wins f07 +65% / qual f43 +54%,
+loses to the per-window-lag control on f01/f13 — no exploratory claim);
+C Positive (Levels 1-2 witness: exchange family exact on f06/f12/f48 incl.
+the zero-fallback semantics, wins f12 +87% / qual f48 +58%, loses to lagw
+on f06/f18); R Not met (wire parity with the frozen lag control; the
+no-novelty-from-lag-captured-periods rule held — R30's known-rule
+component-table +79% and the Ramanujan rankings retained as instruments
+only). Pareto + synthetic/reference split recorded (reference medians 0.0
+everywhere — the Level 4 boundary held for every lane). The composite is a
+research-priority indicator only: NO native implementation, wire change,
+profile promotion, DP2/XM-3/R4/FC2 successor, or production authorization
+follows; recommended priorities for any FUTURE separately-authorized
+protocol: S, then E (production-model instrument route separately
+required), A, M, C; R closed control-parity. Production HOLD, v1.17.2 wire
+compatibility, P3 OFF, and every prior closure preserved intact.
+
 MNF-FC1 PRE-REGISTERED, RETURN-ONLY (2026-12-05; protocol
 docs/mnf-fc1-protocol.md): Foundations of Computational Compression —
 a Frontier B/C mathematical gauntlet of four independent tracks,

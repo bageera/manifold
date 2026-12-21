@@ -1,0 +1,18 @@
+{
+ "L_total": null,
+ "exact": true,
+ "fixture": "f01",
+ "lane": "r",
+ "level": "gate",
+ "metrics": {
+  "identity_verified_qmax": 64,
+  "phi_bounds_ok": true
+ },
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": 13.5,
+ "rung": "R00",
+ "search_count": null,
+ "status": "ok",
+ "wall_s": 0.021
+}

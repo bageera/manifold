@@ -1,0 +1,37 @@
+[
+ {
+  "fixture": "f05",
+  "best_family": "blk16",
+  "gain_krow": 12.53
+ },
+ {
+  "fixture": "f11",
+  "best_family": "lag1",
+  "gain_krow": 29.1
+ },
+ {
+  "fixture": "f17",
+  "best_family": "blk16",
+  "gain_krow": 12.29
+ },
+ {
+  "fixture": "f47",
+  "best_family": "lag1",
+  "gain_krow": 30.04
+ },
+ {
+  "fixture": "f27",
+  "best_family": "blk16",
+  "gain_krow": 17.28
+ },
+ {
+  "fixture": "f30",
+  "best_family": "lag16",
+  "gain_krow": -13.06
+ },
+ {
+  "fixture": "f31",
+  "best_family": "blk16",
+  "gain_krow": 20.47
+ }
+]
