@@ -1,0 +1,18 @@
+{
+ "L_total": null,
+ "accepted_discoveries": [],
+ "candidates_evaluated": 10,
+ "discovery_note": "discovery-first census; never qualification",
+ "exact": false,
+ "fixture": "f18",
+ "lane": "d2",
+ "level": null,
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": null,
+ "rung": "census",
+ "search_count": null,
+ "status": "ok",
+ "tier": "D-census (development only, R1)",
+ "wall_s": null
+}

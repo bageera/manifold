@@ -1,0 +1,25 @@
+{
+ "L_total": null,
+ "accepted": [
+  {
+   "T": 8,
+   "desc_sha": "2697140145e469f27e9cd1bcd587da9590fc5826ed14f15d1d27302b24cc9a3b",
+   "family": "tile-const",
+   "plane": 0
+  }
+ ],
+ "candidates_evaluated": 10,
+ "exact": false,
+ "false_discoveries_rejected": false,
+ "fixture": "PT-05",
+ "lane": "d2",
+ "level": null,
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": null,
+ "rung": "blind",
+ "search_count": null,
+ "separation": "blind candidates reported separately from known-rule declarations (population doc)",
+ "status": "ok",
+ "wall_s": null
+}

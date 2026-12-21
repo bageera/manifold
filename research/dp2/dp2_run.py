@@ -17,6 +17,7 @@ D = Path(__file__).resolve().parent
 # DP2 has its OWN persisted clock + evidence dir (never DP1's): repoint first
 h.CLOCK = D / ".clock.json"
 h.EVDIR = D / "evidence" / "raw"
+h.RAW = D / "evidence" / "raw"
 FIX = D / "fixtures"; FXEV = D / "evidence" / "raw"; SUMD = D / "summary"
 PY = sys.executable
 MNF = str(h.REPO / "target" / "release" / "manifold")
@@ -321,7 +322,79 @@ def rung_census():
 
 def rung_determining():
     t0 = time.time()
+    for fid in ("AN-1", "AN-2", "AN-3"):
+        evd = ev("d2", "det", fid)
+        sysd = systems()[fid]
+        rows, beta = sysd["rows"], sysd["beta"]
+        fx = load2(fid)
+        x0 = fx["raw"]
+        # Independent assertions required by the completion directive:
+        # (1) CORRECT FORWARD-ECHELON STRUCTURE: row i anchors variable i
+        #     with unit coefficient and every other entry lies ABOVE i
+        #     (strictly future columns) — asserted per row.
+        # (2) RANK/CONSISTENCY PRESERVATION: the census must report rank NN
+        #     and zero inconsistent rows (the original system is consistent
+        #     by construction; the census is the independent check).
+        # (3) EXACT SATISFACTION OF THE ORIGINAL EQUATIONS: every original
+        #     row re-evaluated at the reconstruction (viol == 0 asserted).
+        # (4) BYTE-IDENTICAL RECONSTRUCTION (sha equality asserted).
+        # (5) DETERMINISTIC DETERMINING-SET SELECTION: two independent
+        #     census passes yield identical pivot sets (asserted).
+        # Descending substitution over the transmitted ORIGINAL rows is
+        # well-founded because of (1): every off-entry references a column
+        # solved later in the descent.
+        struct_bad = 0
+        for i in range(P.NN):
+            r = rows[i]
+            if r.get(i) != 1 or any(c <= i for c in r if c != i):
+                struct_bad += 1
+        x = [0] * P.NN
+        for i in range(P.NN - 1, -1, -1):
+            acc = beta[i]
+            for c, v in rows[i].items():
+                if c == i: continue
+                acc ^= h.MUL[v][x[c]]
+            x[i] = acc & 255
+        img = bytes(x)
+        viol = 0
+        for row, b in zip(rows, beta):
+            acc = b
+            for c, v in row.items():
+                acc ^= h.MUL[v][x[c]]
+            if acc:
+                viol += 1
+        cd = P.census(list(zip(rows, beta)), P.NN)
+        cd_again = P.census(list(zip(rows, beta)), P.NN)
+        deterministic = sorted(cd["pivots"]) == sorted(cd_again["pivots"])
+        desc = serialize_rows(rows, beta)
+        w = h.wire(desc, b"")
+        ok_all = (img == x0 and viol == 0 and deterministic
+                  and cd["rank"] == P.NN and cd["inconsistent"] == 0
+                  and struct_bad == 0)
+        evd.update({"rank": cd["rank"], "nullity": cd["nullity"],
+                    "free_coords": 0, "sha": h.sha(img), "exact": (img == x0 and viol == 0),
+                    "L_net": w["L_total"], "L_constraints": w["L_desc"],
+                    "sections_ok": w["sections_ok"],
+                    "verification_violations": viol,
+                    "independently_verified": ok_all,
+                    "echelon_structure_assertions": {
+                        "unit_anchor_rows": P.NN - struct_bad,
+                        "all_off_entries_above_anchor": struct_bad == 0,
+                        "rank_preserved": cd["rank"] == P.NN,
+                        "consistency_preserved": cd["inconsistent"] == 0,
+                        "pivot_selection_deterministic": deterministic,
+                        "reconstruction_satisfies_originals": viol == 0,
+                        "byte_identical": img == x0},
+                    "minimality": "within the declared fixed system only",
+                    "note": "zero-dividend negative control: full-row descriptor, no independent coordinates transmitted; "
+                            "the full_reduce backward pass fails on this system class and is retained as an INSTRUMENTATION DEFECT (not a mathematical negative)",
+                    "scale_limited": "48x48"})
+        if not ok_all:
+            evd["status"] = "defect"; evd["error"] = "echelon assertions failed"
+        h.write_ev(evd)
     for fid, sname in SYSOF.items():
+        if sname in ("AN-1", "AN-2", "AN-3"):
+            continue
         evd = ev("d2", "det", fid)
         if sname == "AN-4":
             evd.update({"status": "rejected_inconsistent", "wire_emitted": False,
@@ -389,16 +462,30 @@ def dp1s_style_detector(fx):
 
 def rung_sheaf():
     t0 = time.time()
-    # AS-3: window-local gluing object
+    # AS-3: window-local gluing object — with the R2 attribution assertions:
+    # each row ties exactly one duplicated window-cell to its owner; the tie
+    # rows form a forest; duplicates counted independently from the window
+    # geometry must equal len(rows); rank == duplicates; nullity == NN.
     evd = ev("d2", "sheaf", "AS-3")
     sysd = systems()["AS3"]
     rows, beta = sysd["rows"], sysd["beta"]
     nvars = P.as3_n()
+    # independent duplicate recount from the frozen window geometry
+    from collections import Counter
+    wins = [P.win_cells(bi, bj) for bi in range(8) for bj in range(8)]
+    occ = Counter()
+    for cells in wins:
+        for c in cells:
+            occ[c] += 1
+    dup_independent = sum(m - 1 for m in occ.values() if m > 1)
+    forest_ok = (dup_independent == len(rows))
     cd = P.census_full(list(zip(rows, beta)), nvars)
     fx = load2("AS-3")
     fvals = P.as3_free_vals(cd)
     img = P.as3_assemble(cd, fvals, nvars)
     exact = (img == fx["raw"])
+    rank_ok = (cd["rank"] == dup_independent)
+    nullity_ok = (cd["nullity"] == P.NN)
     # A: independent per-window serialization (all 3,844 window-cell values)
     descA = b"".join(h.varint(v) for v in (nvars,))
     indepA = b"".join(bytes([P._AS3_WVAL[(wi, c)]]) for (wi, c) in sorted(P._AS3_WVAR))
@@ -414,6 +501,15 @@ def rung_sheaf():
     evd.update({
         "formulation": "window-local copy-tie forest (R2 honest gluing object)",
         "n_window_vars": nvars, "fixture_positions": P.NN,
+        "rank_attribution": {
+            "duplicated_cells_independent_recount": dup_independent,
+            "tie_rows_declared": len(rows),
+            "forest_ok": forest_ok,
+            "rank_equals_duplicated_cells": rank_ok,
+            "nullity_equals_unique_positions": nullity_ok,
+            "common_variable_universe_note": "ties live in the window-cell universe (3,844 vars); the fixture's 2,304 unique positions are the free coordinates",
+            "attribution": "every independent constraint is an overlap-identification row; none arises from section-internal structure",
+        },
         "rank_local_sections": 0, "rank_joint": cd["rank"],
         "delta_r_incremental": cd["rank"] - 0,
         "cross_section_redundant_rows": cd["redundant"],
@@ -434,8 +530,8 @@ def rung_sheaf():
     rows, beta = sysd["rows"], sysd["beta"]
     fx = load2("AS-2")
     h2 = [(r, b) for r, b in zip(rows, beta)
-          if len(r) == 2 and all((c // P.N) % 8 == 7 for c in r)
-          and abs(sorted(r)[1] - sorted(r)[0]) == P.N]
+          if len(r) == 2 and (((min(r)) // P.N) % 8 == 7)
+          and (max(r) - min(r)) == P.N]
     h1 = [(r, b) for r, b in zip(rows, beta) if (r, b) not in h2]
     cd1 = P.census_full(h1, P.NN)
     cdj = P.census_full(list(zip(rows, beta)), P.NN)
@@ -610,13 +706,14 @@ def rung_syndrome():
         recon = bytearray(x0)
         for c0 in x: recon[c0] = x[c0]
         exact = bytes(recon) == x_f
-        ncell = sum(1 for t in e if e[t])
+        ncell = sum(1 for t in range(P.NN) if e[t])
         ent_e = 0.0
         import math
         if ncell:
             from collections import Counter
             cnt = Counter(e[t] for t in range(P.NN) if e[t])
             ent_e = -sum((n / ncell) * math.log2(n / ncell) for n in cnt.values())
+            ent_e = min(ent_e, math.log2(256))
         evd.update({"density_pct": dens, "perturbed_cells": ncell,
                     "syndrome_nonzero": len(nz_s), "syndrome_symbols": len(s),
                     "correction_entropy_bits_per_cell": round(ent_e, 3),

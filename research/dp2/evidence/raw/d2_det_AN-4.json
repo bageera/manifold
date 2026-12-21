@@ -1,0 +1,17 @@
+{
+ "L_net": null,
+ "L_total": null,
+ "exact": false,
+ "fixture": "AN-4",
+ "lane": "d2",
+ "level": null,
+ "note": "R3 hard rejection: exact-system arm refuses consistent serialization on an inconsistent system",
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": null,
+ "rung": "det",
+ "search_count": null,
+ "status": "rejected_inconsistent",
+ "wall_s": null,
+ "wire_emitted": false
+}

@@ -1,0 +1,51 @@
+{
+ "L_total": null,
+ "accepted_discoveries": [
+  {
+   "T": 4,
+   "desc_sha": "c17fea36c93b45db97a796b17074cd3c93d541ea098aee40500e4261f364b48e",
+   "family": "tile-const",
+   "plane": 0
+  },
+  {
+   "cov": 1.0,
+   "family": "window-overlap",
+   "stride": 4
+  },
+  {
+   "a": 1,
+   "c_modal": 0,
+   "cov": 0.987,
+   "family": "affine-dx",
+   "plane": 0
+  },
+  {
+   "a": 1,
+   "c_modal": 0,
+   "cov": 0.987,
+   "family": "affine-dx",
+   "plane": 1
+  },
+  {
+   "a": 1,
+   "c_modal": 0,
+   "cov": 0.987,
+   "family": "affine-dx",
+   "plane": 2
+  }
+ ],
+ "candidates_evaluated": 9,
+ "discovery_note": "discovery-first census; never qualification",
+ "exact": false,
+ "fixture": "f31",
+ "lane": "d2",
+ "level": null,
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": null,
+ "rung": "census",
+ "search_count": null,
+ "status": "ok",
+ "tier": "D-census (development only, R1)",
+ "wall_s": null
+}

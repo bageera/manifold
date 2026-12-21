@@ -1,0 +1,26 @@
+{
+ "L_total": null,
+ "accepted": [
+  {
+   "a": 1,
+   "c_modal": 0,
+   "cov": 0.994,
+   "family": "affine-dx",
+   "plane": 0
+  }
+ ],
+ "candidates_evaluated": 9,
+ "exact": false,
+ "false_discoveries_rejected": false,
+ "fixture": "NQ-3",
+ "lane": "d2",
+ "level": null,
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": null,
+ "rung": "blind",
+ "search_count": null,
+ "separation": "blind candidates reported separately from known-rule declarations (population doc)",
+ "status": "ok",
+ "wall_s": null
+}

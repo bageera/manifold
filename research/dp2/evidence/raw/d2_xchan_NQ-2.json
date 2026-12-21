@@ -1,0 +1,18 @@
+{
+ "B_from_R_GF256": null,
+ "L_total": null,
+ "arp_distinct": false,
+ "dp1a_control": "constant-offset (a=1) relations are DP1-A's measured object; a<>1 is GF(256)-distinct",
+ "exact": false,
+ "fixture": "NQ-2",
+ "found_count": 0,
+ "lane": "d2",
+ "level": null,
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": null,
+ "rung": "xchan",
+ "search_count": null,
+ "status": "ok",
+ "wall_s": null
+}

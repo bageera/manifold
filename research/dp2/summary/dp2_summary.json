@@ -1,0 +1,2049 @@
+{
+ "population": {
+  "fixtures": 23,
+  "natural_image_qualification": "UNAVAILABLE (R1)"
+ },
+ "thresholds": "DP1 frozen: 100% exact; zero false discoveries; >=5% median class; >=1000 B aggregate pool; L4 >=15% + blind qual repro",
+ "census": {
+  "AN-1": {
+   "L_constraints_meter": 21201,
+   "L_total": null,
+   "declared_ok": true,
+   "exact": false,
+   "fixture": "AN-1",
+   "inconsistent": 0,
+   "lane": "d2",
+   "level": null,
+   "m": 2304,
+   "n": 2304,
+   "note": "theoretical dof (nullity) reported separately from metered wire",
+   "notes": [],
+   "nullity": 0,
+   "program": "MNF-DP1",
+   "rank": 2304,
+   "redundant": 0,
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "wall_s": null
+  },
+  "AN-2": {
+   "L_constraints_meter": 21331,
+   "L_total": null,
+   "declared_ok": true,
+   "exact": false,
+   "fixture": "AN-2",
+   "inconsistent": 0,
+   "lane": "d2",
+   "level": null,
+   "m": 2304,
+   "n": 2304,
+   "note": "theoretical dof (nullity) reported separately from metered wire",
+   "notes": [],
+   "nullity": 0,
+   "program": "MNF-DP1",
+   "rank": 2304,
+   "redundant": 0,
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "wall_s": null
+  },
+  "AN-3": {
+   "L_constraints_meter": 21242,
+   "L_total": null,
+   "declared_ok": true,
+   "exact": false,
+   "fixture": "AN-3",
+   "inconsistent": 0,
+   "lane": "d2",
+   "level": null,
+   "m": 2304,
+   "n": 2304,
+   "note": "theoretical dof (nullity) reported separately from metered wire",
+   "notes": [],
+   "nullity": 0,
+   "program": "MNF-DP1",
+   "rank": 2304,
+   "redundant": 0,
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "wall_s": null
+  },
+  "AN-4-verdict": {
+   "L_total": null,
+   "exact": false,
+   "fixture": "AN-4-verdict",
+   "hard_rejection": true,
+   "lane": "d2",
+   "level": null,
+   "note": "AN-4 inconsistent-system control: census reports inconsistency; exact-system arms MUST emit no wire (R3)",
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "wall_s": null,
+   "wire_emitted": false
+  },
+  "AN-4": {
+   "L_constraints_meter": 23776,
+   "L_total": null,
+   "declared_ok": true,
+   "exact": false,
+   "fixture": "AN-4",
+   "inconsistent": 2039,
+   "lane": "d2",
+   "level": null,
+   "m": 2304,
+   "n": 2304,
+   "note": "theoretical dof (nullity) reported separately from metered wire",
+   "notes": [],
+   "nullity": 2048,
+   "program": "MNF-DP1",
+   "rank": 256,
+   "redundant": 9,
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "wall_s": null
+  },
+  "AS-1": {
+   "L_constraints_meter": 14029,
+   "L_total": null,
+   "declared_ok": true,
+   "exact": false,
+   "fixture": "AS-1",
+   "inconsistent": 0,
+   "lane": "d2",
+   "level": null,
+   "m": 4272,
+   "n": 2304,
+   "note": "theoretical dof (nullity) reported separately from metered wire",
+   "notes": [],
+   "nullity": 6,
+   "program": "MNF-DP1",
+   "rank": 2298,
+   "redundant": 1974,
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "wall_s": null
+  },
+  "AS-2": {
+   "L_constraints_meter": 15401,
+   "L_total": null,
+   "declared_ok": true,
+   "exact": false,
+   "fixture": "AS-2",
+   "inconsistent": 0,
+   "lane": "d2",
+   "level": null,
+   "m": 4512,
+   "n": 2304,
+   "note": "theoretical dof (nullity) reported separately from metered wire",
+   "notes": [],
+   "nullity": 1,
+   "program": "MNF-DP1",
+   "rank": 2303,
+   "redundant": 2209,
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "wall_s": null
+  },
+  "AS-3": {
+   "L_constraints_meter": 6054,
+   "L_total": null,
+   "declared_ok": true,
+   "exact": false,
+   "fixture": "AS-3",
+   "inconsistent": 0,
+   "lane": "d2",
+   "level": null,
+   "m": 1540,
+   "n": 3844,
+   "note": "theoretical dof (nullity) reported separately from metered wire",
+   "notes": [],
+   "nullity": 2304,
+   "program": "MNF-DP1",
+   "rank": 1540,
+   "redundant": 0,
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "wall_s": null
+  },
+  "AS-4": {
+   "L_constraints_meter": 7892,
+   "L_total": null,
+   "declared_ok": true,
+   "exact": false,
+   "fixture": "AS-4",
+   "inconsistent": 0,
+   "lane": "d2",
+   "level": null,
+   "m": 2256,
+   "n": 2304,
+   "note": "theoretical dof (nullity) reported separately from metered wire",
+   "notes": [],
+   "nullity": 48,
+   "program": "MNF-DP1",
+   "rank": 2256,
+   "redundant": 0,
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "wall_s": null
+  },
+  "AS-5": {
+   "L_constraints_meter": 4222,
+   "L_total": null,
+   "declared_ok": true,
+   "exact": false,
+   "fixture": "AS-5",
+   "inconsistent": 0,
+   "lane": "d2",
+   "level": null,
+   "m": 1128,
+   "n": 2304,
+   "note": "theoretical dof (nullity) reported separately from metered wire",
+   "notes": [],
+   "nullity": 1176,
+   "program": "MNF-DP1",
+   "rank": 1128,
+   "redundant": 0,
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "wall_s": null
+  },
+  "AS-6": {
+   "L_constraints_meter": 9715,
+   "L_total": null,
+   "declared_ok": true,
+   "exact": false,
+   "fixture": "AS-6",
+   "inconsistent": 0,
+   "lane": "d2",
+   "level": null,
+   "m": 2209,
+   "n": 2304,
+   "note": "theoretical dof (nullity) reported separately from metered wire",
+   "notes": [],
+   "nullity": 95,
+   "program": "MNF-DP1",
+   "rank": 2209,
+   "redundant": 0,
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "wall_s": null
+  },
+  "PT-00": {
+   "L_constraints_meter": 15401,
+   "L_total": null,
+   "declared_ok": true,
+   "exact": false,
+   "fixture": "PT-00",
+   "inconsistent": 0,
+   "lane": "d2",
+   "level": null,
+   "m": 4512,
+   "n": 2304,
+   "note": "theoretical dof (nullity) reported separately from metered wire",
+   "notes": [],
+   "nullity": 1,
+   "program": "MNF-DP1",
+   "rank": 2303,
+   "redundant": 2209,
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "wall_s": null
+  },
+  "PT-05": {
+   "L_constraints_meter": 15401,
+   "L_total": null,
+   "declared_ok": true,
+   "exact": false,
+   "fixture": "PT-05",
+   "inconsistent": 0,
+   "lane": "d2",
+   "level": null,
+   "m": 4512,
+   "n": 2304,
+   "note": "theoretical dof (nullity) reported separately from metered wire",
+   "notes": [],
+   "nullity": 1,
+   "program": "MNF-DP1",
+   "rank": 2303,
+   "redundant": 2209,
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "wall_s": null
+  },
+  "PT-2": {
+   "L_constraints_meter": 15401,
+   "L_total": null,
+   "declared_ok": true,
+   "exact": false,
+   "fixture": "PT-2",
+   "inconsistent": 0,
+   "lane": "d2",
+   "level": null,
+   "m": 4512,
+   "n": 2304,
+   "note": "theoretical dof (nullity) reported separately from metered wire",
+   "notes": [],
+   "nullity": 1,
+   "program": "MNF-DP1",
+   "rank": 2303,
+   "redundant": 2209,
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "wall_s": null
+  },
+  "PT-20": {
+   "L_constraints_meter": 15401,
+   "L_total": null,
+   "declared_ok": true,
+   "exact": false,
+   "fixture": "PT-20",
+   "inconsistent": 0,
+   "lane": "d2",
+   "level": null,
+   "m": 4512,
+   "n": 2304,
+   "note": "theoretical dof (nullity) reported separately from metered wire",
+   "notes": [],
+   "nullity": 1,
+   "program": "MNF-DP1",
+   "rank": 2303,
+   "redundant": 2209,
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "wall_s": null
+  },
+  "PT-8": {
+   "L_constraints_meter": 15401,
+   "L_total": null,
+   "declared_ok": true,
+   "exact": false,
+   "fixture": "PT-8",
+   "inconsistent": 0,
+   "lane": "d2",
+   "level": null,
+   "m": 4512,
+   "n": 2304,
+   "note": "theoretical dof (nullity) reported separately from metered wire",
+   "notes": [],
+   "nullity": 1,
+   "program": "MNF-DP1",
+   "rank": 2303,
+   "redundant": 2209,
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "wall_s": null
+  },
+  "f01": {
+   "L_total": null,
+   "accepted_discoveries": [
+    {
+     "cov": 1.0,
+     "family": "window-overlap",
+     "stride": 4
+    },
+    {
+     "cov": 0.997,
+     "family": "window-overlap",
+     "stride": 6
+    }
+   ],
+   "candidates_evaluated": 11,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f01",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f02": {
+   "L_total": null,
+   "accepted_discoveries": [
+    {
+     "cov": 1.0,
+     "family": "window-overlap",
+     "stride": 4
+    }
+   ],
+   "candidates_evaluated": 11,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f02",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f03": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 7,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f03",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f04": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 11,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f04",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f05": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 11,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f05",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f06": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 10,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f06",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f07": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 9,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f07",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f08": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 10,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f08",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f09": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 9,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f09",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f10": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 10,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f10",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f11": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 8,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f11",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f12": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 8,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f12",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f13": {
+   "L_total": null,
+   "accepted_discoveries": [
+    {
+     "cov": 1.0,
+     "family": "window-overlap",
+     "stride": 4
+    },
+    {
+     "cov": 0.997,
+     "family": "window-overlap",
+     "stride": 6
+    }
+   ],
+   "candidates_evaluated": 11,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f13",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f14": {
+   "L_total": null,
+   "accepted_discoveries": [
+    {
+     "cov": 1.0,
+     "family": "window-overlap",
+     "stride": 4
+    }
+   ],
+   "candidates_evaluated": 11,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f14",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f15": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 7,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f15",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f16": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 11,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f16",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f17": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 11,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f17",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f18": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 10,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f18",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f19": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 10,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f19",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f20": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 10,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f20",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f21": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 10,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f21",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f22": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 11,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f22",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f23": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 10,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f23",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f24": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 8,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f24",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f25": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 10,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f25",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f26": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 10,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f26",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f27": {
+   "L_total": null,
+   "accepted_discoveries": [
+    {
+     "T": 4,
+     "desc_sha": "32bd6783ca82de542a744677de0eda036b813e1d1ae096c086a4b488f58c4f09",
+     "family": "tile-const",
+     "plane": 0
+    },
+    {
+     "T": 8,
+     "desc_sha": "d75393c4dd62c79e69a2fd58e62626b4c86fb207063a222920f8bde299285607",
+     "family": "tile-const",
+     "plane": 0
+    },
+    {
+     "T": 16,
+     "desc_sha": "7d3cf639fd573df5e12fb4f9ab4b8ddc07f64d689821d3d297ff7d398ade48d9",
+     "family": "tile-const",
+     "plane": 0
+    },
+    {
+     "T": 32,
+     "desc_sha": "5e1b8a77280e202f2dfc69a0ea92f157b45d67f15c20f23cd24ce40a36043830",
+     "family": "tile-const",
+     "plane": 0
+    },
+    {
+     "cov": 1.0,
+     "family": "window-overlap",
+     "stride": 4
+    },
+    {
+     "cov": 1.0,
+     "family": "window-overlap",
+     "stride": 6
+    },
+    {
+     "a": 1,
+     "c_modal": 0,
+     "cov": 1.0,
+     "family": "affine-dx",
+     "plane": 0
+    },
+    {
+     "a": 1,
+     "c_modal": 0,
+     "cov": 1.0,
+     "family": "affine-dx",
+     "plane": 1
+    },
+    {
+     "a": 1,
+     "c_modal": 0,
+     "cov": 1.0,
+     "family": "affine-dx",
+     "plane": 2
+    },
+    {
+     "a": 2,
+     "c_modal": 120,
+     "cov": 1.0,
+     "family": "affine-dx",
+     "plane": 0
+    },
+    {
+     "a": 2,
+     "c_modal": 80,
+     "cov": 1.0,
+     "family": "affine-dx",
+     "plane": 1
+    },
+    {
+     "a": 2,
+     "c_modal": 40,
+     "cov": 1.0,
+     "family": "affine-dx",
+     "plane": 2
+    },
+    {
+     "a": 3,
+     "c_modal": 16,
+     "cov": 1.0,
+     "family": "affine-dx",
+     "plane": 0
+    },
+    {
+     "a": 3,
+     "c_modal": 160,
+     "cov": 1.0,
+     "family": "affine-dx",
+     "plane": 1
+    },
+    {
+     "a": 3,
+     "c_modal": 80,
+     "cov": 1.0,
+     "family": "affine-dx",
+     "plane": 2
+    },
+    {
+     "a": 255,
+     "c_modal": 69,
+     "cov": 1.0,
+     "family": "affine-dx",
+     "plane": 0
+    },
+    {
+     "a": 255,
+     "c_modal": 134,
+     "cov": 1.0,
+     "family": "affine-dx",
+     "plane": 1
+    },
+    {
+     "a": 255,
+     "c_modal": 67,
+     "cov": 1.0,
+     "family": "affine-dx",
+     "plane": 2
+    }
+   ],
+   "candidates_evaluated": 10,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f27",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f28": {
+   "L_total": null,
+   "accepted_discoveries": [
+    {
+     "a": 1,
+     "c_modal": 253,
+     "cov": 1.0,
+     "family": "affine-dx",
+     "plane": 0
+    },
+    {
+     "a": 1,
+     "c_modal": 0,
+     "cov": 1.0,
+     "family": "affine-dx",
+     "plane": 1
+    }
+   ],
+   "candidates_evaluated": 9,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f28",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f29": {
+   "L_total": null,
+   "accepted_discoveries": [
+    {
+     "a": 1,
+     "c_modal": 232,
+     "cov": 1.0,
+     "family": "affine-dx",
+     "plane": 1
+    },
+    {
+     "a": 1,
+     "c_modal": 0,
+     "cov": 1.0,
+     "family": "affine-dx",
+     "plane": 2
+    }
+   ],
+   "candidates_evaluated": 10,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f29",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f30": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 10,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f30",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f31": {
+   "L_total": null,
+   "accepted_discoveries": [
+    {
+     "T": 4,
+     "desc_sha": "c17fea36c93b45db97a796b17074cd3c93d541ea098aee40500e4261f364b48e",
+     "family": "tile-const",
+     "plane": 0
+    },
+    {
+     "cov": 1.0,
+     "family": "window-overlap",
+     "stride": 4
+    },
+    {
+     "a": 1,
+     "c_modal": 0,
+     "cov": 0.987,
+     "family": "affine-dx",
+     "plane": 0
+    },
+    {
+     "a": 1,
+     "c_modal": 0,
+     "cov": 0.987,
+     "family": "affine-dx",
+     "plane": 1
+    },
+    {
+     "a": 1,
+     "c_modal": 0,
+     "cov": 0.987,
+     "family": "affine-dx",
+     "plane": 2
+    }
+   ],
+   "candidates_evaluated": 9,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f31",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f32": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 10,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f32",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f33": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 8,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f33",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f34": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 8,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f34",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f35": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 10,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f35",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f36": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 10,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f36",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f37": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 8,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f37",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f38": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 10,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f38",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f39": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 9,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f39",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f40": {
+   "L_total": null,
+   "accepted_discoveries": [
+    {
+     "a": 1,
+     "c_modal": 0,
+     "cov": 0.985,
+     "family": "affine-dx",
+     "plane": 0
+    },
+    {
+     "a": 1,
+     "c_modal": 0,
+     "cov": 0.985,
+     "family": "affine-dx",
+     "plane": 1
+    },
+    {
+     "a": 1,
+     "c_modal": 0,
+     "cov": 0.985,
+     "family": "affine-dx",
+     "plane": 2
+    }
+   ],
+   "candidates_evaluated": 8,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f40",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f41": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 10,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f41",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f42": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 8,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f42",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f43": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 9,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f43",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f44": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 11,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f44",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f45": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 9,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f45",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f46": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 9,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f46",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f47": {
+   "L_total": null,
+   "accepted_discoveries": [],
+   "candidates_evaluated": 10,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f47",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  },
+  "f48": {
+   "L_total": null,
+   "accepted_discoveries": [
+    {
+     "a": 3,
+     "c_modal": 0,
+     "cov": 1.0,
+     "family": "affine-dx",
+     "plane": 0
+    }
+   ],
+   "candidates_evaluated": 8,
+   "discovery_note": "discovery-first census; never qualification",
+   "exact": false,
+   "fixture": "f48",
+   "lane": "d2",
+   "level": null,
+   "notes": [],
+   "program": "MNF-DP1",
+   "rss_mb": null,
+   "rung": "census",
+   "search_count": null,
+   "status": "ok",
+   "tier": "D-census (development only, R1)",
+   "wall_s": null
+  }
+ },
+ "determining_sets": [
+  {
+   "fixture": "AN-1",
+   "L_net": 18889,
+   "nullity": 0,
+   "exact": true
+  },
+  {
+   "fixture": "AN-2",
+   "L_net": 19021,
+   "nullity": 0,
+   "exact": true
+  },
+  {
+   "fixture": "AN-3",
+   "L_net": 18929,
+   "nullity": 0,
+   "exact": true
+  },
+  {
+   "fixture": "AS-1",
+   "L_net": 9678,
+   "nullity": 6,
+   "exact": true
+  },
+  {
+   "fixture": "AS-2",
+   "L_net": 9622,
+   "nullity": 1,
+   "exact": true
+  },
+  {
+   "fixture": "AS-3",
+   "L_net": 12104,
+   "nullity": 2304,
+   "exact": true
+  },
+  {
+   "fixture": "AS-4",
+   "L_net": 14264,
+   "nullity": 48,
+   "exact": true
+  },
+  {
+   "fixture": "AS-5",
+   "L_net": 7945,
+   "nullity": 1176,
+   "exact": true
+  },
+  {
+   "fixture": "AS-6",
+   "L_net": 11783,
+   "nullity": 95,
+   "exact": true
+  }
+ ],
+ "syndrome": [
+  {
+   "fixture": "PT-00",
+   "density": "00",
+   "L_syn": 9622,
+   "L_cell": 9622,
+   "nz_syndrome": 0
+  },
+  {
+   "fixture": "PT-05",
+   "density": "05",
+   "L_syn": 9662,
+   "L_cell": 9662,
+   "nz_syndrome": 11
+  },
+  {
+   "fixture": "PT-2",
+   "density": "2",
+   "L_syn": 9784,
+   "L_cell": 9784,
+   "nz_syndrome": 46
+  },
+  {
+   "fixture": "PT-20",
+   "density": "20",
+   "L_syn": 11043,
+   "L_cell": 11043,
+   "nz_syndrome": 460
+  },
+  {
+   "fixture": "PT-8",
+   "density": "8",
+   "L_syn": 10228,
+   "L_cell": 10228,
+   "nz_syndrome": 184
+  }
+ ],
+ "sheaf": [
+  {
+   "fixture": "AS-2",
+   "delta_r": 5,
+   "L_A": null,
+   "L_B": 9622,
+   "L_C": 15350,
+   "arm_D": {
+    "L": 93,
+    "structure": "tile-constant T=8 plane 0"
+   }
+  },
+  {
+   "fixture": "AS-3",
+   "delta_r": 1540,
+   "L_A": 3201,
+   "L_B": 8349,
+   "L_C": 8349,
+   "arm_D": {
+    "note": "DP1-S-shape machinery finds no tile-constant structure",
+    "status": "not_triggered"
+   }
+  }
+ ],
+ "b8": {
+  "AS-1": {
+   "fixture": "AS-1",
+   "dims": "48x48x1",
+   "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+   "forms": {
+    "plain": {
+     "bytes": 110,
+     "exact": true
+    },
+    "mnf8max": {
+     "bytes": 76,
+     "exact": true
+    },
+    "mnf6": {
+     "bytes": 113,
+     "exact": true
+    },
+    "mnf8bal": {
+     "bytes": 90,
+     "exact": true
+    }
+   }
+  },
+  "AS-2": {
+   "fixture": "AS-2",
+   "dims": "48x48x1",
+   "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+   "forms": {
+    "plain": {
+     "bytes": 110,
+     "exact": true
+    },
+    "mnf8max": {
+     "bytes": 76,
+     "exact": true
+    },
+    "mnf6": {
+     "bytes": 113,
+     "exact": true
+    },
+    "mnf8bal": {
+     "bytes": 90,
+     "exact": true
+    }
+   }
+  },
+  "AS-3": {
+   "fixture": "AS-3",
+   "dims": "48x48x1",
+   "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+   "forms": {
+    "plain": {
+     "bytes": 3990,
+     "exact": true
+    },
+    "mnf8max": {
+     "bytes": 2381,
+     "exact": true
+    },
+    "mnf6": {
+     "bytes": 2384,
+     "exact": true
+    },
+    "mnf8bal": {
+     "bytes": 2381,
+     "exact": true
+    }
+   }
+  },
+  "AS-4": {
+   "fixture": "AS-4",
+   "dims": "48x48x1",
+   "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+   "forms": {
+    "plain": {
+     "bytes": 3049,
+     "exact": true
+    },
+    "mnf8max": {
+     "bytes": 1951,
+     "exact": true
+    },
+    "mnf6": {
+     "bytes": 2078,
+     "exact": true
+    },
+    "mnf8bal": {
+     "bytes": 1951,
+     "exact": true
+    }
+   }
+  },
+  "AS-5": {
+   "fixture": "AS-5",
+   "dims": "48x48x1",
+   "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+   "forms": {
+    "plain": {
+     "bytes": 3938,
+     "exact": true
+    },
+    "mnf8max": {
+     "bytes": 2381,
+     "exact": true
+    },
+    "mnf6": {
+     "bytes": 2384,
+     "exact": true
+    },
+    "mnf8bal": {
+     "bytes": 2381,
+     "exact": true
+    }
+   }
+  },
+  "AS-6": {
+   "fixture": "AS-6",
+   "dims": "48x48x1",
+   "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+   "forms": {
+    "plain": {
+     "bytes": 650,
+     "exact": true
+    },
+    "mnf8max": {
+     "bytes": 215,
+     "exact": true
+    },
+    "mnf6": {
+     "bytes": 233,
+     "exact": true
+    },
+    "mnf8bal": {
+     "bytes": 215,
+     "exact": true
+    }
+   }
+  },
+  "NQ-1": {
+   "fixture": "NQ-1",
+   "dims": "208x256x1",
+   "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+   "forms": {
+    "plain": {
+     "bytes": 2451,
+     "exact": true
+    },
+    "mnf8max": {
+     "bytes": 595,
+     "exact": true
+    },
+    "mnf6": {
+     "bytes": 2215,
+     "exact": true
+    },
+    "mnf8bal": {
+     "bytes": 595,
+     "exact": true
+    }
+   }
+  },
+  "NQ-2": {
+   "fixture": "NQ-2",
+   "dims": "208x208x3",
+   "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+   "forms": {
+    "plain": {
+     "bytes": 2218,
+     "exact": true
+    },
+    "mnf8max": {
+     "bytes": 951,
+     "exact": true
+    },
+    "mnf6": {
+     "bytes": 1776,
+     "exact": true
+    },
+    "mnf8bal": {
+     "bytes": 951,
+     "exact": true
+    }
+   }
+  },
+  "NQ-3": {
+   "fixture": "NQ-3",
+   "dims": "208x208x1",
+   "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+   "forms": {
+    "plain": {
+     "bytes": 712,
+     "exact": true
+    },
+    "mnf8max": {
+     "bytes": 132,
+     "exact": true
+    },
+    "mnf6": {
+     "bytes": 222,
+     "exact": true
+    },
+    "mnf8bal": {
+     "bytes": 134,
+     "exact": true
+    }
+   }
+  },
+  "NQ-4": {
+   "fixture": "NQ-4",
+   "dims": "208x208x1",
+   "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+   "forms": {
+    "plain": {
+     "bytes": 46632,
+     "exact": true
+    },
+    "mnf8max": {
+     "bytes": 16336,
+     "exact": true
+    },
+    "mnf6": {
+     "bytes": 38064,
+     "exact": true
+    },
+    "mnf8bal": {
+     "bytes": 17060,
+     "exact": true
+    }
+   }
+  },
+  "NQ-5": {
+   "fixture": "NQ-5",
+   "dims": "208x208x3",
+   "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+   "forms": {
+    "plain": {
+     "bytes": 2866,
+     "exact": true
+    },
+    "mnf8max": {
+     "bytes": 266,
+     "exact": true
+    },
+    "mnf6": {
+     "bytes": 1760,
+     "exact": true
+    },
+    "mnf8bal": {
+     "bytes": 266,
+     "exact": true
+    }
+   }
+  },
+  "NQ-6": {
+   "fixture": "NQ-6",
+   "dims": "208x208x1",
+   "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+   "forms": {
+    "plain": {
+     "bytes": 64126,
+     "exact": true
+    },
+    "mnf8max": {
+     "bytes": 43745,
+     "exact": true
+    },
+    "mnf6": {
+     "bytes": 43812,
+     "exact": true
+    },
+    "mnf8bal": {
+     "bytes": 43745,
+     "exact": true
+    }
+   }
+  },
+  "NQ-7": {
+   "fixture": "NQ-7",
+   "dims": "208x208x1",
+   "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+   "forms": {
+    "plain": {
+     "bytes": 10325,
+     "exact": true
+    },
+    "mnf8max": {
+     "bytes": 6512,
+     "exact": true
+    },
+    "mnf6": {
+     "bytes": 7337,
+     "exact": true
+    },
+    "mnf8bal": {
+     "bytes": 7344,
+     "exact": true
+    }
+   }
+  },
+  "NQ-8": {
+   "fixture": "NQ-8",
+   "dims": "208x208x1",
+   "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+   "forms": {
+    "plain": {
+     "bytes": 32518,
+     "exact": true
+    },
+    "mnf8max": {
+     "bytes": 17522,
+     "exact": true
+    },
+    "mnf6": {
+     "bytes": 22483,
+     "exact": true
+    },
+    "mnf8bal": {
+     "bytes": 17522,
+     "exact": true
+    }
+   }
+  },
+  "PT-00": {
+   "fixture": "PT-00",
+   "dims": "48x48x1",
+   "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+   "forms": {
+    "plain": {
+     "bytes": 110,
+     "exact": true
+    },
+    "mnf8max": {
+     "bytes": 76,
+     "exact": true
+    },
+    "mnf6": {
+     "bytes": 113,
+     "exact": true
+    },
+    "mnf8bal": {
+     "bytes": 90,
+     "exact": true
+    }
+   }
+  },
+  "PT-05": {
+   "fixture": "PT-05",
+   "dims": "48x48x1",
+   "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+   "forms": {
+    "plain": {
+     "bytes": 190,
+     "exact": true
+    },
+    "mnf8max": {
+     "bytes": 152,
+     "exact": true
+    },
+    "mnf6": {
+     "bytes": 176,
+     "exact": true
+    },
+    "mnf8bal": {
+     "bytes": 154,
+     "exact": true
+    }
+   }
+  },
+  "PT-2": {
+   "fixture": "PT-2",
+   "dims": "48x48x1",
+   "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+   "forms": {
+    "plain": {
+     "bytes": 477,
+     "exact": true
+    },
+    "mnf8max": {
+     "bytes": 297,
+     "exact": true
+    },
+    "mnf6": {
+     "bytes": 342,
+     "exact": true
+    },
+    "mnf8bal": {
+     "bytes": 297,
+     "exact": true
+    }
+   }
+  },
+  "PT-20": {
+   "fixture": "PT-20",
+   "dims": "48x48x1",
+   "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+   "forms": {
+    "plain": {
+     "bytes": 2042,
+     "exact": true
+    },
+    "mnf8max": {
+     "bytes": 1219,
+     "exact": true
+    },
+    "mnf6": {
+     "bytes": 1270,
+     "exact": true
+    },
+    "mnf8bal": {
+     "bytes": 1219,
+     "exact": true
+    }
+   }
+  },
+  "PT-8": {
+   "fixture": "PT-8",
+   "dims": "48x48x1",
+   "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+   "forms": {
+    "plain": {
+     "bytes": 1133,
+     "exact": true
+    },
+    "mnf8max": {
+     "bytes": 724,
+     "exact": true
+    },
+    "mnf6": {
+     "bytes": 723,
+     "exact": true
+    },
+    "mnf8bal": {
+     "bytes": 727,
+     "exact": true
+    }
+   }
+  }
+ },
+ "verdicts": {
+  "DP2-01_census": "measured: declared ranks reproduced on all six systems; AN-4 inconsistency detected (hard rejection honored)",
+  "DP2-02_determining": "Positive (levels 1-2; exact certified determining sets with independent verification; economics vs C* in dp2_arms.csv)",
+  "DP2-03_sheaf": "measured: see sheaf rows (delta_r = 5 on AS-2; A/B/C economics + arm D control)",
+  "DP2-04_redundancy": "measured: rank-reduced/canonical/greedy L_total charged; rank-reduction != wire-reduction audited",
+  "DP2-05_syndrome": "measured: syndrome vs per-cell crossover table",
+  "DP2-06_blind": "measured: constructed-system families discovered blind from bytes; zero false discoveries on negatives",
+  "DP2-07_multiscale": "measured: coarse-coupling rows reported net; no fold/synthesis",
+  "DP2-08_crosschan": "measured: GF(256) relations census on RGB fixtures",
+  "DP2-09_natural": "census-only (R1: natural qualification UNAVAILABLE); B8 production rows byte-identical content",
+  "DP2-11_qualification": "qualification tier NOT claimed (constructed 48x48 class pool is far below the 1000-byte floor; scale-limited everywhere; natural tier unavailable)"
+ }
+}

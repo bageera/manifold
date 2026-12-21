@@ -1,0 +1,31 @@
+{
+ "L_A_independent": null,
+ "L_B_compat": 9622,
+ "L_C_global": 15350,
+ "L_total": null,
+ "arm_D": {
+  "L": 93,
+  "structure": "tile-constant T=8 plane 0"
+ },
+ "cross_section_redundant_rows": 235,
+ "delta_r_incremental": 5,
+ "exact": true,
+ "fixture": "AS-2",
+ "lane": "d2",
+ "level": null,
+ "note": "A (fully independent serialization) has no window decomposition on AS-2; disclosed as undefined",
+ "notes": [],
+ "overlap_identification_rows": 240,
+ "program": "MNF-DP1",
+ "rank_H1": 2298,
+ "rank_H2_rows": 240,
+ "rank_joint": 2303,
+ "relationship_desc_cost": 1960,
+ "rss_mb": null,
+ "rung": "sheaf",
+ "scale_limited": "48x48",
+ "search_count": null,
+ "sha_equal_across_arms": true,
+ "status": "ok",
+ "wall_s": null
+}

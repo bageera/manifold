@@ -1,0 +1,137 @@
+{
+ "L_total": null,
+ "accepted_discoveries": [
+  {
+   "T": 4,
+   "desc_sha": "32bd6783ca82de542a744677de0eda036b813e1d1ae096c086a4b488f58c4f09",
+   "family": "tile-const",
+   "plane": 0
+  },
+  {
+   "T": 8,
+   "desc_sha": "d75393c4dd62c79e69a2fd58e62626b4c86fb207063a222920f8bde299285607",
+   "family": "tile-const",
+   "plane": 0
+  },
+  {
+   "T": 16,
+   "desc_sha": "7d3cf639fd573df5e12fb4f9ab4b8ddc07f64d689821d3d297ff7d398ade48d9",
+   "family": "tile-const",
+   "plane": 0
+  },
+  {
+   "T": 32,
+   "desc_sha": "5e1b8a77280e202f2dfc69a0ea92f157b45d67f15c20f23cd24ce40a36043830",
+   "family": "tile-const",
+   "plane": 0
+  },
+  {
+   "cov": 1.0,
+   "family": "window-overlap",
+   "stride": 4
+  },
+  {
+   "cov": 1.0,
+   "family": "window-overlap",
+   "stride": 6
+  },
+  {
+   "a": 1,
+   "c_modal": 0,
+   "cov": 1.0,
+   "family": "affine-dx",
+   "plane": 0
+  },
+  {
+   "a": 1,
+   "c_modal": 0,
+   "cov": 1.0,
+   "family": "affine-dx",
+   "plane": 1
+  },
+  {
+   "a": 1,
+   "c_modal": 0,
+   "cov": 1.0,
+   "family": "affine-dx",
+   "plane": 2
+  },
+  {
+   "a": 2,
+   "c_modal": 120,
+   "cov": 1.0,
+   "family": "affine-dx",
+   "plane": 0
+  },
+  {
+   "a": 2,
+   "c_modal": 80,
+   "cov": 1.0,
+   "family": "affine-dx",
+   "plane": 1
+  },
+  {
+   "a": 2,
+   "c_modal": 40,
+   "cov": 1.0,
+   "family": "affine-dx",
+   "plane": 2
+  },
+  {
+   "a": 3,
+   "c_modal": 16,
+   "cov": 1.0,
+   "family": "affine-dx",
+   "plane": 0
+  },
+  {
+   "a": 3,
+   "c_modal": 160,
+   "cov": 1.0,
+   "family": "affine-dx",
+   "plane": 1
+  },
+  {
+   "a": 3,
+   "c_modal": 80,
+   "cov": 1.0,
+   "family": "affine-dx",
+   "plane": 2
+  },
+  {
+   "a": 255,
+   "c_modal": 69,
+   "cov": 1.0,
+   "family": "affine-dx",
+   "plane": 0
+  },
+  {
+   "a": 255,
+   "c_modal": 134,
+   "cov": 1.0,
+   "family": "affine-dx",
+   "plane": 1
+  },
+  {
+   "a": 255,
+   "c_modal": 67,
+   "cov": 1.0,
+   "family": "affine-dx",
+   "plane": 2
+  }
+ ],
+ "candidates_evaluated": 10,
+ "discovery_note": "discovery-first census; never qualification",
+ "exact": false,
+ "fixture": "f27",
+ "lane": "d2",
+ "level": null,
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": null,
+ "rung": "census",
+ "search_count": null,
+ "status": "ok",
+ "tier": "D-census (development only, R1)",
+ "wall_s": null
+}

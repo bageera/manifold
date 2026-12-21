@@ -1,0 +1,19 @@
+{
+ "L_coarse_transmit": 10827,
+ "L_fine_raw9": 37434,
+ "L_total": null,
+ "exact": false,
+ "fixture": "NQ-4",
+ "lane": "d2",
+ "level": null,
+ "net": -26607,
+ "note": "coarse plane derived from fine: transmitting it ADDS bytes unless it buys determined fine coordinates",
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": null,
+ "rung": "mscale",
+ "scale_limited": "208x208",
+ "search_count": null,
+ "status": "ok",
+ "wall_s": null
+}

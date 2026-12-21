@@ -104,9 +104,14 @@ and this population pair measures both. (Prepared-validated.)
   f21 xorshift) as the variable vector (declared 48×48 crops), under a
   random declared sparse H with FULL RANK BY CONSTRUCTION (row i carries a
   unit anchor on variable i plus 1–2 random off entries with random
-  GF(256) coefficients; columns drawn as (hi·256 + lo) mod 2,304) and
-  b = H·x computed from the crop. The census must report rank 2,304 / 0
-  redundant / 0 inconsistent with ZERO determining dividend — the
+  GF(256) coefficients taken from the grid NEIGHBORHOOD of i (right/down
+  grid neighbors only — banded by construction, which bounds RREF fill;
+  *(amended pre-execution, disclosed: arbitrary random off-entries caused
+  catastrophic fill-in and effectively unbounded elimination time; the
+  banded form preserves the full-rank-by-construction and zero-dividend
+  properties)*); columns beyond the neighborhood are excluded by
+  construction and b = H·x computed from the crop. The census must report
+  rank 2,304 / 0 redundant / 0 inconsistent with ZERO determining dividend — the
   discovering rungs must find nothing (G7 inherited).
   *(Amended pre-execution, disclosed: the original 8-bit random-column
   formulation cannot reach full rank; the diagonal anchor is the honest

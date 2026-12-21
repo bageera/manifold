@@ -11,21 +11,30 @@ REPO = Path("/Users/jbilla/projects/blacktech/manifold")
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
-def build(post_exec=False):
+def build(post_exec=True):
     lines = ["# MNF-DP2 SHA-256 MANIFEST", "",
-             "Preparation manifest (pre-execution): covers the frozen docs and the",
-             "probe module. Evidence/, population.json and .clock.json join at the",
-             "post-execution manifest.", ""]
+             "POST-EXECUTION manifest: frozen docs, probes, population.json,",
+             "persisted clock, per-arm evidence JSONs and summary artifacts.",
+             "(The fixtures/*.bin and PNG twins are regenerable via the",
+             "committed instrument and are digested in population.json.)", ""]
     items = []
-    for rel in ["dp2_probes.py", "manifest.py"]:
+    for rel in ["dp2_probes.py", "dp2_run.py", "manifest.py"]:
         p = D / rel
         if p.exists():
             items.append(("research/dp2/" + rel, sha(p)))
     for rel in ["docs/mnf-dp2-protocol.md", "docs/mnf-dp2-distinctness.md",
-                "docs/mnf-dp2-population.md"]:
+                "docs/mnf-dp2-population.md", "docs/mnf-dp2-record.md"]:
         p = REPO / rel
         if p.exists():
             items.append((rel, sha(p)))
+    for rel in ["research/dp2/population.json", "research/dp2/.clock.json"]:
+        p = REPO / rel
+        if p.exists():
+            items.append((rel, sha(p)))
+    for p in sorted((D / "evidence" / "raw").glob("d2_*.json")):
+        items.append(("research/dp2/evidence/raw/" + p.name, sha(p)))
+    for p in sorted((D / "summary").glob("*")):
+        items.append(("research/dp2/summary/" + p.name, sha(p)))
     lines += ["| artifact | sha256 |", "| --- | --- |"]
     for name, s in items:
         lines.append("| %s | %s |" % (name, s))

@@ -1,0 +1,40 @@
+{
+ "L_total": null,
+ "accepted_discoveries": [
+  {
+   "a": 1,
+   "c_modal": 0,
+   "cov": 0.985,
+   "family": "affine-dx",
+   "plane": 0
+  },
+  {
+   "a": 1,
+   "c_modal": 0,
+   "cov": 0.985,
+   "family": "affine-dx",
+   "plane": 1
+  },
+  {
+   "a": 1,
+   "c_modal": 0,
+   "cov": 0.985,
+   "family": "affine-dx",
+   "plane": 2
+  }
+ ],
+ "candidates_evaluated": 8,
+ "discovery_note": "discovery-first census; never qualification",
+ "exact": false,
+ "fixture": "f40",
+ "lane": "d2",
+ "level": null,
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": null,
+ "rung": "census",
+ "search_count": null,
+ "status": "ok",
+ "tier": "D-census (development only, R1)",
+ "wall_s": null
+}

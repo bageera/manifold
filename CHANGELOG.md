@@ -1,4 +1,34 @@
 # Changelog
+## Research — MNF-DP2 EXECUTED + CLOSED: sheaf compatibility refuted at tested scale for description economics (2026-12-21)
+
+- Battery closed under the completion directive with zero defects across
+  119 evidence rows; instrument threads resolved and disclosed verbatim
+  (arithmetic-domain correction, AN descending-substitution repair with
+  five echelon assertions, AS-2/AS-3 rank reconciliation, PT diagnostics;
+  full_reduce's banded-class failure stands recorded as an instrumentation
+  defect).
+- Verdicts: certified determining sets + redundancy + blind discovery
+  Positive at Levels 1-2 (exact, byte-only, zero false discoveries); sheaf
+  compatibility Measured negative on the meter (AS-3 +161% cost vs
+  independent locals; AS-2 arm-D 93 B dominates; Delta r 5/1,540 honestly
+  attributed); syndrome and multiscale Measured negative for the tested
+  regime; cross-channel not triggered; natural qualification UNAVAILABLE
+  (R1) with B8 production comparability exact on 19 fixtures.
+- Qualification tier not earned under the unmodified DP1 thresholds.
+  Headline: constraint independence and compression efficiency are
+  different mathematical objectives — DP2 identifies independent
+  constraints exactly and blindly, and the identification still costs more
+  than it saves at every tested point.
+- No DP3, no native implementation, no wire change; production HOLD,
+  v1.17.2, wire parity, P3 OFF, all prior closures intact.
+
+## Research — MNF-DP2 PRE-REGISTERED, RETURN-ONLY (2026-12-21)
+
+- Sheaf Compatibility and Matroid Independence: eleven frozen rungs,
+  R1-R4 review amendments before materialization, selftest-validated
+  declared ranks, unexecuted probes returned for review (commits e44e576,
+  62baf24, 423fc44).
+
 ## Research — MNF-DP1 ACCEPTED and CLOSED: sheaf compatibility emerges as the prioritized research direction (2026-12-20)
 
 - Operator acceptance recorded: DP1 completes the mathematical discovery

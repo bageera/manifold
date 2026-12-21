@@ -502,6 +502,67 @@ release publication is authorized. Future mathematical interests may
 be recorded independently of development authorization. FC1 is
 complete; closure accepted.
 
+MNF-DP2 EXECUTED and CLOSED (2026-12-21; protocol docs/mnf-dp2-protocol.md,
+record docs/mnf-dp2-record.md): the sheaf-compatibility/matroid-
+independence gauntlet ran research-only to closure under the operator's
+Completion Directive — 23 frozen fixtures + 48 census-reuse fixtures,
+119 final evidence rows with ZERO defects, all instrument threads resolved
+and disclosed verbatim in the record (instrument-fix sequence: DP2-owned
+clock/evidence paths; the GF(256) arithmetic-domain correction 423fc44
+with a fresh DP2-00 re-materialization; the AS-3 window-local copy-tie
+formalization; AN full-rank/deficient constructions with the banded
+future-column edge fix; the AN descending-substitution repair carrying the
+directive's five independent echelon assertions; the AS-2 H1/H2
+discriminator fix reconciling Delta r = 5; the AS-3 independent geometry
+recount verifying rank 1,540 == duplicated cells; the PT-8/PT-20
+diagnostic-field fix; the full_reduce backward-pass beta corruption on
+the banded AN class RETAINED as an instrumentation defect, not a
+mathematical negative). Final verdicts: DP2-01 census Positive as the
+instrument layer (declared ranks reproduced; AN-4 inconsistency
+hard-rejected); DP2-02 certified determining sets Positive at Levels 1-2
+within declared systems, Level 3 not met (descriptors dominate: AS-1
+9,678 vs C* 37); DP2-03 sheaf compatibility Mixed then Measured negative
+at tested scale — exact gluing and honest rank attribution established
+(Delta r 1,540 on AS-3 = the duplicated-cell population; 5 on AS-2 with
+235 cross-section redundant rows) but compatibility DELIVERS NO
+SERIALIZED ADVANTAGE (AS-3 +161% cost vs independent locals 3,201; AS-2
+arm-D at 93 B dominates) — constraint independence and compression
+efficiency are different mathematical objectives; DP2-04 redundancy
+Positive WITHIN the constraint representation (AS-1 canonical-vs-full
+-55.9%) and explicitly NOT a saving against matched content controls;
+DP2-05 syndrome correction Measured negative for the tested regime
+(syndrome support equals the perturbation support cell-locally; exact
+reconstruction at all five densities); DP2-06 blind discovery Positive on
+constructed families with ZERO false discoveries (G7 clean); DP2-07
+multiscale Measured negative (coarse coupling determines only the derived
+coarse plane; net ~0; NQ-4 accounting -26,607 B); DP2-08 cross-channel
+not triggered on tested fixtures; DP2-09 natural-image qualification
+UNAVAILABLE (R1 audit) with B8 production comparability established —
+v1.17.2 CLI byte-exact on all 19 PNG-bearing fixtures and stronger than
+the research controls everywhere it applies; DP2-11 qualification NOT
+EARNED under the unmodified DP1 thresholds (sub-1,000-byte pools,
+scale-limited, no natural tier). The DP2 hypothesis is refuted at the
+tested scale for description economics: identifying independent
+constraints exactly and blindly is achievable, but the identification and
+its description cost more than the information they saved at every tested
+point. No DP3, no native implementation, no wire change, no release
+change; production HOLD, v1.17.2, wire parity, P3 OFF, all prior closures
+intact.
+
+MNF-DP2 PRE-REGISTERED, RETURN-ONLY (2026-12-21; protocol
+docs/mnf-dp2-protocol.md): Sheaf Compatibility and Matroid Independence —
+DP2-01 GF(256) constraint-rank census, DP2-02 certified determining sets,
+DP2-03 overlapping-section A/B/C/D arms vs the DP1-S control, DP2-04
+redundancy/basis selection, DP2-05 syndrome correction sweep, DP2-06
+blind structural discovery, DP2-07 multiscale exact linear coupling,
+DP2-08 GF(256)-distinct cross-channel, DP2-09 discovery-first natural
+census with B8 production rows, DP2-11 DP1-thresholds qualification.
+Review amendments R1-R4 incorporated before materialization (three
+evidence tiers; natural-image audit => qualification UNAVAILABLE; joint-
+rank attribution without double counting; independent correction
+verification + AN-4 hard rejection; byte-identical production comparisons
++ scale-limited tags). Population selftest-validated before freezing.
+
 MNF-DP1 PRE-REGISTERED, RETURN-ONLY (2026-12-20; protocol
 docs/mnf-dp1-protocol.md): Mathematical Dependency Discovery and
 Research Prioritization — an independent Frontier B/C discovery

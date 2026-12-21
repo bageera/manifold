@@ -1,0 +1,23 @@
+{
+ "L_constraints_meter": 6054,
+ "L_total": null,
+ "declared_ok": true,
+ "exact": false,
+ "fixture": "AS-3",
+ "inconsistent": 0,
+ "lane": "d2",
+ "level": null,
+ "m": 1540,
+ "n": 3844,
+ "note": "theoretical dof (nullity) reported separately from metered wire",
+ "notes": [],
+ "nullity": 2304,
+ "program": "MNF-DP1",
+ "rank": 1540,
+ "redundant": 0,
+ "rss_mb": null,
+ "rung": "census",
+ "search_count": null,
+ "status": "ok",
+ "wall_s": null
+}

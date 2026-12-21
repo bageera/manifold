@@ -1,0 +1,439 @@
+{
+ "AS-1": {
+  "fixture": "AS-1",
+  "dims": "48x48x1",
+  "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+  "forms": {
+   "plain": {
+    "bytes": 110,
+    "exact": true
+   },
+   "mnf8max": {
+    "bytes": 76,
+    "exact": true
+   },
+   "mnf6": {
+    "bytes": 113,
+    "exact": true
+   },
+   "mnf8bal": {
+    "bytes": 90,
+    "exact": true
+   }
+  }
+ },
+ "AS-2": {
+  "fixture": "AS-2",
+  "dims": "48x48x1",
+  "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+  "forms": {
+   "plain": {
+    "bytes": 110,
+    "exact": true
+   },
+   "mnf8max": {
+    "bytes": 76,
+    "exact": true
+   },
+   "mnf6": {
+    "bytes": 113,
+    "exact": true
+   },
+   "mnf8bal": {
+    "bytes": 90,
+    "exact": true
+   }
+  }
+ },
+ "AS-3": {
+  "fixture": "AS-3",
+  "dims": "48x48x1",
+  "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+  "forms": {
+   "plain": {
+    "bytes": 3990,
+    "exact": true
+   },
+   "mnf8max": {
+    "bytes": 2381,
+    "exact": true
+   },
+   "mnf6": {
+    "bytes": 2384,
+    "exact": true
+   },
+   "mnf8bal": {
+    "bytes": 2381,
+    "exact": true
+   }
+  }
+ },
+ "AS-4": {
+  "fixture": "AS-4",
+  "dims": "48x48x1",
+  "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+  "forms": {
+   "plain": {
+    "bytes": 3049,
+    "exact": true
+   },
+   "mnf8max": {
+    "bytes": 1951,
+    "exact": true
+   },
+   "mnf6": {
+    "bytes": 2078,
+    "exact": true
+   },
+   "mnf8bal": {
+    "bytes": 1951,
+    "exact": true
+   }
+  }
+ },
+ "AS-5": {
+  "fixture": "AS-5",
+  "dims": "48x48x1",
+  "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+  "forms": {
+   "plain": {
+    "bytes": 3938,
+    "exact": true
+   },
+   "mnf8max": {
+    "bytes": 2381,
+    "exact": true
+   },
+   "mnf6": {
+    "bytes": 2384,
+    "exact": true
+   },
+   "mnf8bal": {
+    "bytes": 2381,
+    "exact": true
+   }
+  }
+ },
+ "AS-6": {
+  "fixture": "AS-6",
+  "dims": "48x48x1",
+  "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+  "forms": {
+   "plain": {
+    "bytes": 650,
+    "exact": true
+   },
+   "mnf8max": {
+    "bytes": 215,
+    "exact": true
+   },
+   "mnf6": {
+    "bytes": 233,
+    "exact": true
+   },
+   "mnf8bal": {
+    "bytes": 215,
+    "exact": true
+   }
+  }
+ },
+ "NQ-1": {
+  "fixture": "NQ-1",
+  "dims": "208x256x1",
+  "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+  "forms": {
+   "plain": {
+    "bytes": 2451,
+    "exact": true
+   },
+   "mnf8max": {
+    "bytes": 595,
+    "exact": true
+   },
+   "mnf6": {
+    "bytes": 2215,
+    "exact": true
+   },
+   "mnf8bal": {
+    "bytes": 595,
+    "exact": true
+   }
+  }
+ },
+ "NQ-2": {
+  "fixture": "NQ-2",
+  "dims": "208x208x3",
+  "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+  "forms": {
+   "plain": {
+    "bytes": 2218,
+    "exact": true
+   },
+   "mnf8max": {
+    "bytes": 951,
+    "exact": true
+   },
+   "mnf6": {
+    "bytes": 1776,
+    "exact": true
+   },
+   "mnf8bal": {
+    "bytes": 951,
+    "exact": true
+   }
+  }
+ },
+ "NQ-3": {
+  "fixture": "NQ-3",
+  "dims": "208x208x1",
+  "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+  "forms": {
+   "plain": {
+    "bytes": 712,
+    "exact": true
+   },
+   "mnf8max": {
+    "bytes": 132,
+    "exact": true
+   },
+   "mnf6": {
+    "bytes": 222,
+    "exact": true
+   },
+   "mnf8bal": {
+    "bytes": 134,
+    "exact": true
+   }
+  }
+ },
+ "NQ-4": {
+  "fixture": "NQ-4",
+  "dims": "208x208x1",
+  "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+  "forms": {
+   "plain": {
+    "bytes": 46632,
+    "exact": true
+   },
+   "mnf8max": {
+    "bytes": 16336,
+    "exact": true
+   },
+   "mnf6": {
+    "bytes": 38064,
+    "exact": true
+   },
+   "mnf8bal": {
+    "bytes": 17060,
+    "exact": true
+   }
+  }
+ },
+ "NQ-5": {
+  "fixture": "NQ-5",
+  "dims": "208x208x3",
+  "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+  "forms": {
+   "plain": {
+    "bytes": 2866,
+    "exact": true
+   },
+   "mnf8max": {
+    "bytes": 266,
+    "exact": true
+   },
+   "mnf6": {
+    "bytes": 1760,
+    "exact": true
+   },
+   "mnf8bal": {
+    "bytes": 266,
+    "exact": true
+   }
+  }
+ },
+ "NQ-6": {
+  "fixture": "NQ-6",
+  "dims": "208x208x1",
+  "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+  "forms": {
+   "plain": {
+    "bytes": 64126,
+    "exact": true
+   },
+   "mnf8max": {
+    "bytes": 43745,
+    "exact": true
+   },
+   "mnf6": {
+    "bytes": 43812,
+    "exact": true
+   },
+   "mnf8bal": {
+    "bytes": 43745,
+    "exact": true
+   }
+  }
+ },
+ "NQ-7": {
+  "fixture": "NQ-7",
+  "dims": "208x208x1",
+  "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+  "forms": {
+   "plain": {
+    "bytes": 10325,
+    "exact": true
+   },
+   "mnf8max": {
+    "bytes": 6512,
+    "exact": true
+   },
+   "mnf6": {
+    "bytes": 7337,
+    "exact": true
+   },
+   "mnf8bal": {
+    "bytes": 7344,
+    "exact": true
+   }
+  }
+ },
+ "NQ-8": {
+  "fixture": "NQ-8",
+  "dims": "208x208x1",
+  "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+  "forms": {
+   "plain": {
+    "bytes": 32518,
+    "exact": true
+   },
+   "mnf8max": {
+    "bytes": 17522,
+    "exact": true
+   },
+   "mnf6": {
+    "bytes": 22483,
+    "exact": true
+   },
+   "mnf8bal": {
+    "bytes": 17522,
+    "exact": true
+   }
+  }
+ },
+ "PT-00": {
+  "fixture": "PT-00",
+  "dims": "48x48x1",
+  "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+  "forms": {
+   "plain": {
+    "bytes": 110,
+    "exact": true
+   },
+   "mnf8max": {
+    "bytes": 76,
+    "exact": true
+   },
+   "mnf6": {
+    "bytes": 113,
+    "exact": true
+   },
+   "mnf8bal": {
+    "bytes": 90,
+    "exact": true
+   }
+  }
+ },
+ "PT-05": {
+  "fixture": "PT-05",
+  "dims": "48x48x1",
+  "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+  "forms": {
+   "plain": {
+    "bytes": 190,
+    "exact": true
+   },
+   "mnf8max": {
+    "bytes": 152,
+    "exact": true
+   },
+   "mnf6": {
+    "bytes": 176,
+    "exact": true
+   },
+   "mnf8bal": {
+    "bytes": 154,
+    "exact": true
+   }
+  }
+ },
+ "PT-2": {
+  "fixture": "PT-2",
+  "dims": "48x48x1",
+  "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+  "forms": {
+   "plain": {
+    "bytes": 477,
+    "exact": true
+   },
+   "mnf8max": {
+    "bytes": 297,
+    "exact": true
+   },
+   "mnf6": {
+    "bytes": 342,
+    "exact": true
+   },
+   "mnf8bal": {
+    "bytes": 297,
+    "exact": true
+   }
+  }
+ },
+ "PT-20": {
+  "fixture": "PT-20",
+  "dims": "48x48x1",
+  "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+  "forms": {
+   "plain": {
+    "bytes": 2042,
+    "exact": true
+   },
+   "mnf8max": {
+    "bytes": 1219,
+    "exact": true
+   },
+   "mnf6": {
+    "bytes": 1270,
+    "exact": true
+   },
+   "mnf8bal": {
+    "bytes": 1219,
+    "exact": true
+   }
+  }
+ },
+ "PT-8": {
+  "fixture": "PT-8",
+  "dims": "48x48x1",
+  "R4": "byte-identical content/dims/channels (same-content PNG twin)",
+  "forms": {
+   "plain": {
+    "bytes": 1133,
+    "exact": true
+   },
+   "mnf8max": {
+    "bytes": 724,
+    "exact": true
+   },
+   "mnf6": {
+    "bytes": 723,
+    "exact": true
+   },
+   "mnf8bal": {
+    "bytes": 727,
+    "exact": true
+   }
+  }
+ }
+}

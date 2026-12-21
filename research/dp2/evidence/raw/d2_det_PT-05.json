@@ -1,0 +1,16 @@
+{
+ "L_total": null,
+ "exact": false,
+ "fixture": "PT-05",
+ "lane": "d2",
+ "level": null,
+ "note": "perturbed fixture: exact-system arm not applicable; DP2-05 syndrome rung owns the correction-bearing classification (R3)",
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": null,
+ "rung": "det",
+ "search_count": null,
+ "status": "not_eligible",
+ "wall_s": null,
+ "wire_emitted": false
+}

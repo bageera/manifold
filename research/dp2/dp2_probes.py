@@ -249,6 +249,22 @@ def as3_var_of_cell():
     return owner
 
 
+def solve_ins_rev(cd, free_vals):
+    """DESC-COL-order substitution over forward-reduced pivots: every pivot
+    row's non-pivot entries are at columns strictly greater than its own
+    pivot (forward elimination removes all smaller pivot cols), so solving
+    pivots from the largest column down is well-founded."""
+    x = dict(free_vals)
+    for c0 in sorted(cd["pivots"], reverse=True):
+        pr, pb = cd["pivots"][c0]
+        s = pb
+        for c, v in pr.items():
+            if c == c0: continue
+            s = s ^ h.MUL[v][x.get(c, 0)]
+        x[c0] = s & 255
+    return x
+
+
 def solve_reduced(cd, free_vals):
     """Decode: reduced rows + free values -> dict var->byte (GF evaluation)."""
     x = dict(free_vals)
@@ -348,10 +364,26 @@ def build_AN(which):
         row = {}
         if which in (1, 2, 3):
             row[i] = 1
+            # neighborhood off-entries (banded => bounded RREF fill; full
+            # rank by construction; zero dividend) -- disclosed amendment.
+            # fallbacks draw FUTURE columns only (> i) so every row's
+            # off-entries stay above its anchor: descending substitution and
+            # the unit-upper-triangular (forward-echelon w.r.t. row order)
+            # structure are guaranteed by construction.
+            neigh = []
+            if i % N != N - 1: neigh.append(i + 1)
+            if i + N < NN: neigh.append(i + N)
+            span = NN - 1 - i  # number of future columns available
             for _ in range(1 + ks.byte() % 2):
-                for _try in range(16):
-                    c2 = (ks.byte() * 256 + ks.byte()) % NN
-                    if c2 != i and c2 not in row:
+                if span < 1 and not neigh:
+                    ks.byte(); ks.byte()
+                    continue  # last row: unit anchor only
+                for _try in range(8):
+                    if not neigh:
+                        c2 = i + 1 + (ks.byte() * 256 + ks.byte()) % span
+                    else:
+                        c2 = neigh[ks.byte() % len(neigh)]
+                    if c2 != i and c2 > i and c2 < NN and c2 not in row:
                         row[c2] = 1 + ks.byte() % 255
                         break
                     ks.byte(); ks.byte()

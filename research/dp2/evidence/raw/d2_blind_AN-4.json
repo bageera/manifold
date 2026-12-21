@@ -1,0 +1,18 @@
+{
+ "L_total": null,
+ "accepted": [],
+ "candidates_evaluated": 10,
+ "exact": false,
+ "false_discoveries_rejected": true,
+ "fixture": "AN-4",
+ "lane": "d2",
+ "level": null,
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": null,
+ "rung": "blind",
+ "search_count": null,
+ "separation": "blind candidates reported separately from known-rule declarations (population doc)",
+ "status": "ok",
+ "wall_s": null
+}

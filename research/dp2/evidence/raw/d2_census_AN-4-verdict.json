@@ -1,0 +1,17 @@
+{
+ "L_total": null,
+ "exact": false,
+ "fixture": "AN-4-verdict",
+ "hard_rejection": true,
+ "lane": "d2",
+ "level": null,
+ "note": "AN-4 inconsistent-system control: census reports inconsistency; exact-system arms MUST emit no wire (R3)",
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": null,
+ "rung": "census",
+ "search_count": null,
+ "status": "ok",
+ "wall_s": null,
+ "wire_emitted": false
+}

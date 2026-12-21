@@ -1,0 +1,314 @@
+{
+ "program": "MNF-DP2",
+ "frozen": "2026-12-21",
+ "amended": "e44e576 (R1..R4)",
+ "rule": "sha256 of materialized raw planes",
+ "gf256_poly": "0x11B",
+ "evidence_tiers": {
+  "constructed": "AS,AN,PT",
+  "synth-qual": "NQ",
+  "natural-image-qual": "UNAVAILABLE (R1 audit in docs/mnf-dp2-population.md \u00a77)"
+ },
+ "nq_unused_crosscheck_all_clear": true,
+ "nq_cross": {
+  "NQ-1": false,
+  "NQ-2": false,
+  "NQ-3": false,
+  "NQ-4": false,
+  "NQ-5": false,
+  "NQ-6": false,
+  "NQ-7": false,
+  "NQ-8": false
+ },
+ "clock_started_utc": "2026-12-21T14:51:39Z",
+ "fixtures": [
+  {
+   "id": "AS-1",
+   "w": 48,
+   "h": 48,
+   "channels": 1,
+   "bytes": 2304,
+   "sha256": "f0554ad938a87b3463ee855bf3d8ae5bcf5391462cfe7693e0938dcbc9273763",
+   "png_writes": "same-content PNG twin (DP2-R4)",
+   "materialization_notes": [
+    "band-head chains; horizontal anchors only",
+    "rows=4272",
+    "system_vars=2304"
+   ]
+  },
+  {
+   "id": "AS-2",
+   "w": 48,
+   "h": 48,
+   "channels": 1,
+   "bytes": 2304,
+   "sha256": "f0554ad938a87b3463ee855bf3d8ae5bcf5391462cfe7693e0938dcbc9273763",
+   "png_writes": "same-content PNG twin (DP2-R4)",
+   "materialization_notes": [
+    "",
+    "rows=4512",
+    "system_vars=2304"
+   ]
+  },
+  {
+   "id": "AS-3",
+   "w": 48,
+   "h": 48,
+   "channels": 1,
+   "bytes": 2304,
+   "sha256": "22fac7485779df5727fbf9d95363663f5e84c5cf6ac6c8848f4faae9c0bb44e6",
+   "png_writes": "same-content PNG twin (DP2-R4)",
+   "materialization_notes": [
+    "window-local copy-tie forest; duplicate count 1540",
+    "rows=1540",
+    "system_vars=3844"
+   ]
+  },
+  {
+   "id": "AS-4",
+   "w": 48,
+   "h": 48,
+   "channels": 1,
+   "bytes": 2304,
+   "sha256": "ad4fa6c741b782370af67163c4b0f10ed2c0eb87304f9e7a5bd34bba9d538a06",
+   "png_writes": "same-content PNG twin (DP2-R4)",
+   "materialization_notes": [
+    "",
+    "rows=2256",
+    "system_vars=2304"
+   ]
+  },
+  {
+   "id": "AS-5",
+   "w": 48,
+   "h": 48,
+   "channels": 1,
+   "bytes": 2304,
+   "sha256": "8448c41b3aa3a900946beca9d4ec058a9f91a855514e1493ede2a2206b098f46",
+   "png_writes": "same-content PNG twin (DP2-R4)",
+   "materialization_notes": [
+    "",
+    "rows=1128",
+    "system_vars=2304"
+   ]
+  },
+  {
+   "id": "AS-6",
+   "w": 48,
+   "h": 48,
+   "channels": 1,
+   "bytes": 2304,
+   "sha256": "29a74ce90361220afd14295d35bcf6715c882e4a0db7dd6dbc0baaf08352205f",
+   "png_writes": "same-content PNG twin (DP2-R4)",
+   "materialization_notes": [
+    "DP1 separable 19-dof family is a subspace of this 95-dof set",
+    "rows=2209",
+    "system_vars=2304"
+   ]
+  },
+  {
+   "id": "AN-1",
+   "w": 48,
+   "h": 48,
+   "channels": 1,
+   "bytes": 2304,
+   "sha256": "a07ce8ddb4396d941e1b6097a51ef600fc59145161df396e00aa10e579a1885d",
+   "png_writes": "same-content PNG twin (DP2-R4)",
+   "materialization_notes": [
+    "crop48 of DP1 f19; variable vector for random-H systems"
+   ]
+  },
+  {
+   "id": "AN-2",
+   "w": 48,
+   "h": 48,
+   "channels": 1,
+   "bytes": 2304,
+   "sha256": "75260c0550bd6edb3ed2cdaa6ffdf26fc465d8a1366617bd0883f15c8e8aabf5",
+   "png_writes": "same-content PNG twin (DP2-R4)",
+   "materialization_notes": [
+    "crop48 of DP1 f20; variable vector for random-H systems"
+   ]
+  },
+  {
+   "id": "AN-3",
+   "w": 48,
+   "h": 48,
+   "channels": 1,
+   "bytes": 2304,
+   "sha256": "2ecb6be9eb2c92c5178a0e2bbe835a3dff597613511776d5b8367465bac2d59c",
+   "png_writes": "same-content PNG twin (DP2-R4)",
+   "materialization_notes": [
+    "crop48 of DP1 f21; variable vector for random-H systems"
+   ]
+  },
+  {
+   "id": "AN-4",
+   "w": 48,
+   "h": 48,
+   "channels": 1,
+   "bytes": 2304,
+   "sha256": "a07ce8ddb4396d941e1b6097a51ef600fc59145161df396e00aa10e579a1885d",
+   "png_writes": "same-content PNG twin (DP2-R4)",
+   "materialization_notes": [
+    "same variable vector as AN-1; system b-side random (inconsistent)"
+   ]
+  },
+  {
+   "id": "PT-00",
+   "w": 48,
+   "h": 48,
+   "channels": 1,
+   "bytes": 2304,
+   "sha256": "f0554ad938a87b3463ee855bf3d8ae5bcf5391462cfe7693e0938dcbc9273763",
+   "png_writes": "same-content PNG twin (DP2-R4)",
+   "materialization_notes": [
+    "AS-2 system; perturbation density 00%; positions 0"
+   ]
+  },
+  {
+   "id": "PT-05",
+   "w": 48,
+   "h": 48,
+   "channels": 1,
+   "bytes": 2304,
+   "sha256": "cae86b5e127e39eb4e6a9576d831a2d472846526b7e3c922fa5c17e7d669504f",
+   "png_writes": "same-content PNG twin (DP2-R4)",
+   "materialization_notes": [
+    "AS-2 system; perturbation density 05%; positions 11"
+   ]
+  },
+  {
+   "id": "PT-2",
+   "w": 48,
+   "h": 48,
+   "channels": 1,
+   "bytes": 2304,
+   "sha256": "7d24c416ff303c69b0fed2bc49f6b8b3edb7a9ede273aba7f6c9417cee4d1d57",
+   "png_writes": "same-content PNG twin (DP2-R4)",
+   "materialization_notes": [
+    "AS-2 system; perturbation density 2%; positions 46"
+   ]
+  },
+  {
+   "id": "PT-8",
+   "w": 48,
+   "h": 48,
+   "channels": 1,
+   "bytes": 2304,
+   "sha256": "e94279d8977f995a3e23dec7ebe3f193393a483adcdadd4cd0fabf0a4780fd5d",
+   "png_writes": "same-content PNG twin (DP2-R4)",
+   "materialization_notes": [
+    "AS-2 system; perturbation density 8%; positions 184"
+   ]
+  },
+  {
+   "id": "PT-20",
+   "w": 48,
+   "h": 48,
+   "channels": 1,
+   "bytes": 2304,
+   "sha256": "6029a18eafe5729de8e4673e95be0c92eda1e1f8174a61b769dfea720ad3d0f9",
+   "png_writes": "same-content PNG twin (DP2-R4)",
+   "materialization_notes": [
+    "AS-2 system; perturbation density 20%; positions 460"
+   ]
+  },
+  {
+   "id": "NQ-1",
+   "w": 208,
+   "h": 256,
+   "channels": 1,
+   "bytes": 53248,
+   "sha256": "b7b12a1145a2680bf17779fa5f535bf53dabe43fec2b593613e33ee76a78138e",
+   "png_writes": "same-content PNG twin (DP2-R4)",
+   "materialization_notes": [
+    "natural-class synthesizer document (Group E, previously unused)"
+   ]
+  },
+  {
+   "id": "NQ-2",
+   "w": 208,
+   "h": 208,
+   "channels": 3,
+   "bytes": 129792,
+   "sha256": "6f627f893f79166b0e834277f38b7d0fd3bcff32b745e23531b12d912c941992",
+   "png_writes": "same-content PNG twin (DP2-R4)",
+   "materialization_notes": [
+    "natural-class synthesizer graphic (Group E, previously unused)"
+   ]
+  },
+  {
+   "id": "NQ-3",
+   "w": 208,
+   "h": 208,
+   "channels": 1,
+   "bytes": 43264,
+   "sha256": "1221c37b920a6242388188a579d0b21ac6860a50dc000169ca9f77bc764b83d1",
+   "png_writes": "same-content PNG twin (DP2-R4)",
+   "materialization_notes": [
+    "natural-class synthesizer screenshot (Group E, previously unused)"
+   ]
+  },
+  {
+   "id": "NQ-4",
+   "w": 208,
+   "h": 208,
+   "channels": 1,
+   "bytes": 43264,
+   "sha256": "6fabc94e5d8e60e09c785e739cfc9e122462839a0b6d1a26865d7ee999254724",
+   "png_writes": "same-content PNG twin (DP2-R4)",
+   "materialization_notes": [
+    "natural-class synthesizer photo-noise (Group E, previously unused)"
+   ]
+  },
+  {
+   "id": "NQ-5",
+   "w": 208,
+   "h": 208,
+   "channels": 3,
+   "bytes": 129792,
+   "sha256": "b42c8326995a3875190dd84baee768599c30ade223c733ccdc965cb4728c13c2",
+   "png_writes": "same-content PNG twin (DP2-R4)",
+   "materialization_notes": [
+    "natural-class synthesizer grad-edge (Group E, previously unused)"
+   ]
+  },
+  {
+   "id": "NQ-6",
+   "w": 208,
+   "h": 208,
+   "channels": 1,
+   "bytes": 43264,
+   "sha256": "2af1350e108bfe0675b32219548a605f6a9e5d56ab5f3fab12f4c480b14645b2",
+   "png_writes": "same-content PNG twin (DP2-R4)",
+   "materialization_notes": [
+    "natural-class synthesizer noise (Group E, previously unused)"
+   ]
+  },
+  {
+   "id": "NQ-7",
+   "w": 208,
+   "h": 208,
+   "channels": 1,
+   "bytes": 43264,
+   "sha256": "f38c7b7de0398dbedfeb835696ff4cef2d26d2e13406ea8a6b1b8dd6840f5abb",
+   "png_writes": "same-content PNG twin (DP2-R4)",
+   "materialization_notes": [
+    "natural-class synthesizer texture-jitter (Group E, previously unused)"
+   ]
+  },
+  {
+   "id": "NQ-8",
+   "w": 208,
+   "h": 208,
+   "channels": 1,
+   "bytes": 43264,
+   "sha256": "a47d8af9961b18449569091840426d39a0759a5154e9ef208077db576bd518b5",
+   "png_writes": "same-content PNG twin (DP2-R4)",
+   "materialization_notes": [
+    "natural-class synthesizer hybrid (Group E, previously unused)"
+   ]
+  }
+ ]
+}

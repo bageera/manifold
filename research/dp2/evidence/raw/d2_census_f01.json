@@ -1,0 +1,29 @@
+{
+ "L_total": null,
+ "accepted_discoveries": [
+  {
+   "cov": 1.0,
+   "family": "window-overlap",
+   "stride": 4
+  },
+  {
+   "cov": 0.997,
+   "family": "window-overlap",
+   "stride": 6
+  }
+ ],
+ "candidates_evaluated": 11,
+ "discovery_note": "discovery-first census; never qualification",
+ "exact": false,
+ "fixture": "f01",
+ "lane": "d2",
+ "level": null,
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": null,
+ "rung": "census",
+ "search_count": null,
+ "status": "ok",
+ "tier": "D-census (development only, R1)",
+ "wall_s": null
+}

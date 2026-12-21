@@ -1,0 +1,29 @@
+{
+ "L_total": null,
+ "accepted": [
+  {
+   "cov": 1.0,
+   "family": "window-overlap",
+   "stride": 4
+  },
+  {
+   "cov": 1.0,
+   "family": "window-overlap",
+   "stride": 6
+  }
+ ],
+ "candidates_evaluated": 10,
+ "exact": false,
+ "false_discoveries_rejected": false,
+ "fixture": "AS-6",
+ "lane": "d2",
+ "level": null,
+ "notes": [],
+ "program": "MNF-DP1",
+ "rss_mb": null,
+ "rung": "blind",
+ "search_count": null,
+ "separation": "blind candidates reported separately from known-rule declarations (population doc)",
+ "status": "ok",
+ "wall_s": null
+}
