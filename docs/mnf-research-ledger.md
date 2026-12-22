@@ -549,6 +549,40 @@ point. No DP3, no native implementation, no wire change, no release
 change; production HOLD, v1.17.2, wire parity, P3 OFF, all prior closures
 intact.
 
+MNF-DP4 PRE-REGISTERED, RETURN-ONLY (2026-12-22; protocol
+docs/mnf-dp4-protocol.md + docs/mnf-dp4-distinctness.md +
+docs/mnf-dp4-population.md; instrument research/dp4/{dp4_arith,
+dp4_run,manifest}.py; PRE-EXECUTION SHA-256 manifest): nonlinear
+algebraic representation and arithmetic discovery per the operator
+charter — four compared arithmetic domains (GF(256) 0x11B via DP2's
+kernels; Z/256 with measured zero-divisor structure; Z/2^k congruence
+hierarchies; bounded-integer budgeting), six frozen candidate families
+F1..F6 (F1 ring-linear = declared CONTROL; F2 bilinear; F3 degree-2
+sparse; F4 congruence hierarchy with a mandatory retirement test vs
+bit-slicing; F5 cross-channel nonlinear invariants gated against DP2's
+measured-none linear xchan; F6 singular exchange = literature-only
+until the distinctness gate passes; blind-discovery admits new families
+only via the same table), solution-set cardinality census + exact
+rank/unrank representation discipline, perturbation densities
+0/0.5/2/8/20% incl. a misleading near-fit control (>=95% fit then
+diverges), population tiers per DP4-10 (natural-image qualification
+UNAVAILABLE per the inherited DP2-R1 audit; production comparison on
+identical content via each fixture's own PNG), inherited DP1
+qualification thresholds (15% exploratory / 5% + 1,000 B qualification,
+120 s arm deadline, 3 h global budget, 100% exact reconstruction). The
+returned self-test evidence: exhaustive identity census 12/12 PASS
+(GF x^256=x, order-255 group, Frobenius; Z/256 distributivity +
+(x+y)(x-y) == x^2-y^2 over all 65,536 pairs; odd units x^64 == 1;
+zero-divisor census GF 511 vs ring 1,280 pairs for xy == 0; xy == 1
+solution gap GF 255 vs ring 128; field/ring product differs on 63,812
+of 65,536 pairs) with ONE PRE-REGISTRATION INSTRUMENT FIX DISCLOSED
+in-place: the first table build assumed 0x02 as generator — WRONG (order
+51 in the 0x11B field; the Rijndael S-box uses 3 for exactly this
+reason); tables rebuilt from the VERIFIED order-255 generator g = 3 with
+shift-add multiplication matching DP2's committed gmul. Rungs are
+EXECUTION-GATED (no measurement; marker-file authorization required).
+No DP5, no native implementation, no release authorization.
+
 MNF-DP3 EXECUTED and CLOSED (2026-12-21; protocol docs/mnf-dp3-protocol.md,
 record docs/mnf-dp3-record.md): the effective-operator program ran to
 closure under the operator's conditional authorization (R1-R5 incorporated

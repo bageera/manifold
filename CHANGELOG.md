@@ -1,4 +1,19 @@
 # Changelog
+## Research — MNF-DP4 PRE-REGISTERED, RETURN-ONLY (2026-12-22)
+
+- Nonlinear algebraic representation and arithmetic discovery: four
+  arithmetic domains (GF(256)/Z/256/Z-2^k/bounded-int) with an exhaustive
+  identity census as self-test evidence (12/12 PASS — including the
+  measured field/ring gap: xy≡1 has 255 solutions in GF(256) vs 128 in
+  Z/256; zero-divisor census 511 vs 1,280).
+- One instrument fix disclosed pre-measurement: 0x02 is not a generator
+  of the 0x11B field (order 51 — the reason the Rijndael S-box uses 3);
+  tables rebuilt from the verified order-255 generator with DP2-style
+  shift-add multiplication.
+- Six frozen candidate families (F1 declared control; F6 literature-only
+  pending the distinctness gate); rungs execution-gated pending separate
+  operator authorization.
+
 ## Release — v1.17.3 (2026-12-21): crates.io publication, research-record lineage
 
 - Published to crates.io at the operator's direction. **Codec source is

@@ -1,0 +1,43 @@
+{
+ "L_total": null,
+ "bounds": {
+  "coef_domain": 256,
+  "deg": 2,
+  "grid": 48,
+  "tuple": 2
+ },
+ "exact": false,
+ "families": {
+  "F1": "a*x + b*y == c (mod 256); control (ring-linear)",
+  "F2": "x*y == c (mod 256); (x+y)*z == c' (mod 256); bilinear",
+  "F3": "x^2 (+) e*y^2 (+) a*x (+) b*y == c  [GF xor / mod 256]; deg-2",
+  "F4": "mod-2^k congruence hierarchy refinement trees",
+  "F5": "s == q(x1, x2), q in {bilinear, quadratic}; cross-channel",
+  "F6": "exchange with singular denominators (literature-only gate)"
+ },
+ "fixture": "declared",
+ "generator": 3,
+ "lane": "d4",
+ "level": null,
+ "notes": [],
+ "pert_densities": [
+  0,
+  0.005,
+  0.02,
+  0.08,
+  0.2
+ ],
+ "program": "MNF-DP1",
+ "rss_mb": null,
+ "rung": "census",
+ "search_count": null,
+ "status": "ok",
+ "thresholds": {
+  "arm_deadline_s": 120,
+  "explo_median": 0.15,
+  "global_budget_s": 10800,
+  "pool_bytes": 1000,
+  "qual_median": 0.05
+ },
+ "wall_s": null
+}

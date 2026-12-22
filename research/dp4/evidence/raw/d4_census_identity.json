@@ -1,0 +1,20 @@
+{
+ "L_total": null,
+ "check": "f2 gap xy==1: gf=255 units, ring measured",
+ "exact": false,
+ "fixture": "identity",
+ "lane": "d4",
+ "level": null,
+ "notes": [],
+ "ok": true,
+ "program": "MNF-DP1",
+ "rss_mb": null,
+ "rung": "census",
+ "search_count": null,
+ "status": "ok",
+ "value": [
+  255,
+  128
+ ],
+ "wall_s": null
+}
