@@ -9,11 +9,12 @@ summary.
 | research/dp3/dp3_probes.py | 2bc489a86caba43456c47ed17b8fc8699429c39c04732ee6436efb60e7958699 |
 | research/dp3/dp3_run.py | 932f92d8441f475e8cfc0a1857ff2e1fa26b95855155e89415b53f94fd2d583f |
 | research/dp3/dp3_rungs.py | 4579a89c923ca7432b66711c76be29def07864660ce35483f9dc04d606ded3e7 |
-| research/dp3/manifest.py | 96e102bf9b2616a71e043168b5a7154f344707877c0078bf14a686e8381b61de |
+| research/dp3/manifest.py | b8c60127377572f1a8c0a5f1fbb75cfe25586fd92263332c3547bcaaf7b4c243 |
+| research/dp3/regression_checks.py | b35df70f59675bbe6a625152541668934cce50d1bf0db6bb25af04b00f2d63f6 |
 | docs/mnf-dp3-protocol.md | 7ca4a0234946555cbbc7c1c3be06bfee175cdfed18cee0cbbb8de66adb48dbd7 |
 | docs/mnf-dp3-distinctness.md | c7237a4194a2db84783764efd83ca1cea03265460cfd3b240d4c5b005e762fc0 |
 | docs/mnf-dp3-population.md | a1986df48331de0ba7e4b58b61072a644829bf72c9dc5d75305b35e74f761f0e |
-| docs/mnf-dp3-record.md | af328536a7b7a9896e2c1545953d1129853eaf9232e05a4cd84c155db1f9a5a0 |
+| docs/mnf-dp3-record.md | a43935faaee4069fded3cff0b04b6caa9387043f8f5bc579bc0f7439bfdf6e9f |
 | research/dp3/population.json | 5ca7c72f838d836ea054d16d5e573664d13b257648c978b86614f216535f1302 |
 | research/dp3/.clock.json | 90e7b371f1e0fc1d87ad4b2eae45caab69022a5025af2361fb81841c15058334 |
 | research/dp3/evidence/raw/d3_census_AS-1.json | af6e995e2cced781b7681a50cc5cf09789760ab1727253d5e6b0a6c8991c18e6 |
@@ -138,4 +139,4 @@ summary.
 | research/dp3/dumps/terrain_224x160_s900005.vec | 4a3053fb647ab0f8a209cb42bc381a7d1199ed55259374a70ecf5a27f0a436b5 |
 | research/dp3/dumps/ledger.csv | bee349be11acf171c4c989f6f3cb620853f9952814418a5de8db71c1403a4f80 |
 
-Generated 2026-12-21T21:40:09Z (utc) — POST-EXECUTION manifest
+Generated 2026-12-22T13:03:12Z (utc) — POST-EXECUTION manifest

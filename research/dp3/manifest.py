@@ -17,7 +17,8 @@ def build():
              "population.json + .clock.json + production dumps + evidence +",
              "summary.", ""]
     items = []
-    for rel in ["dp3_probes.py", "dp3_run.py", "dp3_rungs.py", "manifest.py"]:
+    for rel in ["dp3_probes.py", "dp3_run.py", "dp3_rungs.py", "manifest.py",
+                "regression_checks.py"]:
         p = D / rel
         if p.exists():
             items.append(("research/dp3/" + rel, sha(p)))

@@ -78,6 +78,55 @@ selection half with losses counted, picked **α = 0.0 — the operators
 selected themselves OFF**; the degradation evidence at α ≥ 0.1 (0.08–
 0.16 b/sym loss) stands as the measured finding.
 
+## 3a. R4 sign-convention reconciliation (closure-review item 1)
+
+The closure review flagged that R4's approved definition is
+G = Σ_t log2(p_t(x_t)/q_t(x_t)) with **p = the CANDIDATE probability**
+and **q = the PRODUCTION probability**, giving
+G = L_production − L_candidate = Σ_t (log2 p_t − log2 q_t). The record's
+prose (and the first battery's code) used the letters REVERSED — "p"
+for production, "q" for the candidate — which reads as the opposite
+sign while describing the same quantities. Reconciliation, symbol by
+symbol:
+
+- The implementation's final expression is
+  g_t = log2(q_op) − log2(p_prod), where `p_prod` is the PRODUCTION
+  probability (= R4's q) and `q_op` is the CANDIDATE's probability
+  (= R4's p). Substituting into R4's formula:
+  log2(p_cand) − log2(q_prod) ≡ log2(q_op) − log2(p_prod). **Identical.**
+- The implementation `p_prod`/`q_op` are the R4 `q`/`p` respectively;
+  the record's §3 prose used my letters. The first battery computed
+  log2(p_prod) − log2(q_op) = log2(q_R4/p_R4) = **−G**: the inversion
+  diagnosis stands unchanged (the first battery reported −G as "gains").
+- Regression checks (R4 lettering: q = production, p = candidate), run
+  against the shipped expression log2(q_op) − log2(p_prod):
+  * q = 0.25, p = 0.50 → log2(0.50) − log2(0.25) = **+1 bit** ✓
+  * q = 0.50, p = 0.25 → **−1 bit** ✓
+  * q = p → **0 bits** ✓
+- α = 0 reproduces production exactly: aug() returns p_prod unchanged at
+  α = 0 (the mixture term drops out), and the gate's measured
+  `gross_bits = 0.0` on 1,012,537 symbols is the empirical confirmation
+  (Σ log2(p_cand/q_prod) ≡ 0 to float precision).
+- The reported family figure IS L_production − L_candidate (verified by
+  the α = 0 identity above: the code's per-symbol term equals
+  L_prod − L_cand term-by-term).
+- Selection maximizes TRUE net saving: `alpha = max(dev_by_alpha)` over
+  the dev selection half, where dev_by_alpha values are the summed
+  savings (losses included); on this evidence every α > 0 LOST, so
+  selection chose the α that maximizes saving — 0.0.
+- NC-6's saving cannot exceed its 229.26-bit baseline: with the selected
+  α = 0, NC-6's saving is exactly 0 ≤ 229.26 ✓; the first battery's
+  7,953-bit figure was the INVERTED quantity (a 7,953-bit LOSS), whose
+  impossibility-as-a-saving was the control's alarm. The bound holds by
+  construction in the corrected ledger (no per-symbol gain can exceed
+  the comparator's own cost for that symbol, and the fixture sum is
+  bounded above by L_production).
+
+Conclusion: **variable-naming discrepancy only; the arithmetic and the
+closure verdicts are consistent with R4 as approved.** No re-measurement
+required; no family verdict changes (the closure-review table's
+provisional dispositions are adopted as final in §4/§5).
+
 ## 4. Final gate (sign-repaired battery, R4 accounting)
 
 All-symbol walk: 1,012,537 symbols over 32 eligible fixtures (dev +
