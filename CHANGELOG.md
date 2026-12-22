@@ -1,4 +1,24 @@
 # Changelog
+## Release — v1.17.3 (2026-12-21): crates.io publication, research-record lineage
+
+- Published to crates.io at the operator's direction. **Codec source is
+  unchanged since v1.17.2** — this release ships the research-record
+  lineage produced since then: MNF-DP1 (mathematical dependency discovery
+  and research prioritization: sheaf compatibility emerges as the
+  exploratory direction), MNF-DP2 (sheaf compatibility and matroid
+  independence: measured negative at tested scale — constraint
+  independence and compression efficiency are different objectives),
+  MNF-DP3 (effective operators vs the exact production posterior:
+  measured negative — DP1-E firing surfaces were comparator-relative and
+  do not survive production). All records under docs/ + research/ with
+  SHA-256 manifests, per-program evidence, and ledger/CHANGELOG entries.
+- Wire compatibility: MNF5/MNF6/MNF7/MNF8 formats unchanged; decoder
+  unchanged; error enum and limits unchanged (v1.x semver commitment per
+  [package.metadata.notes]).
+- Production HOLD remains in force for future codec development; the
+  v1.17.2 binary's behavior is byte-identical to the v1.17.3 binary's
+  (cargo test --release gate re-run at publication).
+
 ## Research — MNF-DP3 EXECUTED + CLOSED: DP1-E firing surfaces do not survive the production comparator (2026-12-21)
 
 - Effective-operator program closed at the discovery gate per the decision
